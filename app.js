@@ -30,7 +30,7 @@ const UI_DEFAULTS = {
   gender_m: "m.", gender_f: "f.", load_error: "The course could not be opened.",
   serve_hint: "Run this site through a local web server (python -m http.server) rather than opening index.html directly.",
   listen_chapter: "Listen to this chapter", audio_minutes: "{n} min",
-  gender_n: "n.", course_select: "Course", stress_marks: "Stress marks", workbook: "Workbook", obrazec: "Example",
+  gender_n: "n.", course_select: "Course", workbook: "Workbook", obrazec: "Example",
   skip_exercise: "Skip", skipped: "Skipped", unskip: "Undo", correct_yo: "Correct! (ё)", ending_hint: "Almost! The ending?",
   aspect_hint: "Almost! Aspect?", lookalike_warning: "Latin letters ({chars}) were replaced by Cyrillic ones.",
   latin_warning: "Latin letters: {chars}. Switch the keyboard layout?", pronunciation: "Pronunciation",
@@ -70,7 +70,7 @@ const POS_EN = {
 const state = {
   baseUrl: null, course: null, lessons: new Map(), lexicon: undefined, current: null,
   notesHidden: false, oral: false, drafts: new Map(), activeField: null, view: null,
-  index: null, indexEntry: null, rereadView: null, book: "chapter", navBook: null, known: undefined, primer: null
+  index: null, indexEntry: null, book: "chapter", navBook: null, known: undefined, primer: null
 };
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -235,67 +235,6 @@ function cyrillicCourse() {
   return script ? /^cyrl/i.test(script) : ["ru", "uk", "be", "bg", "sr", "mk"].includes(targetLang());
 }
 
-// Stress (design §7.4): stored stressed, shown through a toggle remembered per Часть so the
-// default fade (on through `default_on_through_part`, then off) still happens.
-const STRESS_TOGGLED = ["story", "exercises", "pensa", "words_with_history"];
-function stressConfig() { return state.course?.stress || null; }
-function lessonPart(lesson) {
-  const own = lesson?.part ?? lesson?.chast ?? lesson?.rhan ?? lesson?._entry?.part ?? lesson?._entry?.chast ?? lesson?._entry?.rhan;
-  if (own !== undefined) return Number(own);
-  const part = partOf(lesson);
-  return part && part.number !== "" ? Number(part.number) : 1;
-}
-function stressDefault(lesson) {
-  const through = stressConfig()?.default_on_through_part;
-  return through === undefined || through === null ? true : lessonPart(lesson) <= Number(through);
-}
-function stressOn(lesson = state.current) {
-  if (!stressConfig()) return true;
-  if (lesson && state.rereadView === lesson.id) return false; // Перечитать: off for this view only
-  const saved = store(courseKey(`stress:part-${lessonPart(lesson)}`));
-  return saved === null ? stressDefault(lesson) : saved === "1";
-}
-// `stress.strip_everywhere`: with the toggle off, no rendered text anywhere (titles, grammar
-// tables, glosses, vocabulary, feedback) shows an acute. A MutationObserver strips U+0301 from
-// text as it is added; the stored data keeps its stress. Turning the toggle on
-// re-renders, and the observer then leaves the new text alone.
-const ACUTE_RE = /\u0301/g;
-const STRESS_KEPT = ".bridge-language, .stress-kept";
-function stressHiddenEverywhere() {
-  const config = stressConfig();
-  return Boolean(config?.strip_everywhere) && !stressOn(state.current || null);
-}
-function stripStressNodes(root) {
-  // A target-language display preference must not alter a known-language reference, nor
-  // the primer, which teaches stress (STRESS_KEPT).
-  if ((root.nodeType === Node.TEXT_NODE ? root.parentElement : root)?.closest?.(STRESS_KEPT)) return;
-  if (root.nodeType === Node.TEXT_NODE) { if (root.nodeValue.includes(ACUTE)) root.nodeValue = root.nodeValue.replace(ACUTE_RE, ""); return; }
-  if (root.nodeType !== Node.ELEMENT_NODE) return;
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  let node;
-  while ((node = walker.nextNode())) if (!node.parentElement?.closest(STRESS_KEPT) && node.nodeValue.includes(ACUTE)) node.nodeValue = node.nodeValue.replace(ACUTE_RE, "");
-}
-function installStressStripper() {
-  if (typeof MutationObserver === "undefined") return;
-  const observer = new MutationObserver((records) => {
-    if (!stressHiddenEverywhere()) return;
-    for (const record of records) {
-      if (record.type === "characterData") stripStressNodes(record.target);
-      else for (const node of record.addedNodes) stripStressNodes(node);
-    }
-  });
-  observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-}
-
-// Text for a surface: stress stripped when the toggle is off and the surface is toggled.
-function disp(text, area = "story") {
-  if (text === undefined || text === null) return text;
-  const config = stressConfig();
-  if (!config || stressOn()) return text;
-  const toggled = config.toggle_applies_to || STRESS_TOGGLED;
-  return toggled.includes(area) ? stripStress(text).text : text;
-}
-
 function resolve(path) { return new URL(path, state.baseUrl).href; }
 
 async function loadJSON(url) {
@@ -381,8 +320,8 @@ function toast(message, lang) {
 
 const ACUTE = "\u0301";
 
-// Display text without stress marks, plus map[i] = source index of display character i
-// (map[display.length] = source.length), so anchors found in either text resolve in both.
+// Match stress-free text, with map[i] giving the corresponding UTF-16 offset
+// in the original (including the end of the text).
 function stripStress(source) {
   const text = String(source ?? "");
   if (!text.includes(ACUTE)) {
@@ -578,6 +517,14 @@ function parts() {
 function partOf(lessonOrEntry) {
   const id = lessonOrEntry?.id;
   return parts().find((part) => part.members.some(({ entry }) => entry.id === id));
+}
+
+// Russian rubric text defaults to English through Part 2.
+function lessonPart(lesson) {
+  const own = lesson?.part ?? lesson?.chast ?? lesson?.rhan ?? lesson?._entry?.part ?? lesson?._entry?.chast ?? lesson?._entry?.rhan;
+  if (own !== undefined) return Number(own);
+  const part = partOf(lesson);
+  return part && part.number !== "" ? Number(part.number) : 1;
 }
 
 function applyChrome() {
@@ -880,7 +827,7 @@ async function showPrimer(focus, seq = routeSeq) {
     item?.en ? h("span", { class: "primer-practice-en", lang: "en" }, ` — ${item.en}`) : null,
     item?.note_en ? h("span", { class: "primer-practice-note", lang: "en" }, ` (${item.note_en})`) : null))) : null;
   $("#primer").replaceChildren(
-    h("div", { class: "intro-card primer-card stress-kept", lang: "en" },
+    h("div", { class: "intro-card primer-card", lang: "en" },
       h("p", { class: "eyebrow", lang }, state.course.title || ""),
       h("h1", { id: "primer-title" }, primerTitle()),
       primer.lead_en ? h("p", { class: "primer-lead" }, primer.lead_en) : null,
@@ -1106,7 +1053,6 @@ async function openLesson(entry, focus = true, stepId = null, seq = routeSeq) {
     const lesson = await fetchLesson(entry);
     if (seq !== routeSeq || hash !== location.hash) return;
     state.current = lesson;
-    state.rereadView = null;
     // A workbook URL of a chapter without a workbook (old or shared link) opens the chapter.
     const wantsWorkbook = exerciseBook(state.course) && isWorkbookStep(stepId);
     const workbook = wantsWorkbook && hasWorkbook(lesson, state.course, Core);
@@ -1149,10 +1095,11 @@ function renderLesson(lesson) {
   article.replaceChildren(...[
     renderLessonHeader(lesson, order, part),
     renderChapterPreview(lesson),
-    renderToolbar(lesson),
+    renderToolbar(),
     renderChapterAudio(lesson),
     renderStepper(lesson),
     renderCover(lesson),
+    renderReadingHeadnote(lesson.reading),
     renderStory(lesson),
     renderWordsWithHistory(lesson),
     renderGrammar(lesson),
@@ -1171,7 +1118,7 @@ function renderLesson(lesson) {
 
 // One recording per chapter: lesson.chapter_audio, which only build.mjs writes (from a
 // validated LanguageBooks manifest). The <audio> element is reused when the same chapter
-// re-renders (stress marks, English, re-read), so playback continues; it pauses whenever
+// re-renders, so playback continues; it pauses whenever
 // the reader leaves the chapter (another chapter, contents, intro, workbook).
 let chapterPlayer = null;
 const CHAPTER_AUDIO_PREFIX = "https://github.com/CharlesR-W/illustrated-input-audio/releases/download/";
@@ -1309,11 +1256,22 @@ function renderChapterPreview(lesson) {
   return h("p", { class: "chapter-preview", lang: "en" },
     "Introduced this chapter: ",
     parts.label ? h("strong", null, parts.label) : null,
-    parts.example ? [parts.label ? " — " : null, h("span", { class: "chapter-preview-example", lang: targetLang() }, disp(parts.example, "story"))] : null,
+    parts.example ? [parts.label ? " — " : null, h("span", { class: "chapter-preview-example", lang: targetLang() }, parts.example)] : null,
     parts.example && parts.exampleEn ? ` (${parts.exampleEn})` : null);
 }
 
-function renderToolbar(lesson) {
+function renderReadingHeadnote(reading) {
+  if (!reading) return null;
+  const headnote = typeof reading.headnote_en === "string" ? paragraphsOf(reading.headnote_en, "en") : [];
+  const sources = (Array.isArray(reading.sources) ? reading.sources : []).map(source => {
+    const details = [source?.work, source?.edition, source?.pages]
+      .map(value => typeof value === "string" || typeof value === "number" ? String(value).trim() : "").filter(Boolean);
+    return details.length ? h("p", { class: "reading-source" }, `Source: ${details.join(" · ")}`) : null;
+  }).filter(Boolean);
+  return headnote.length || sources.length ? h("div", { class: "reading-headnote", lang: "en" }, headnote, sources) : null;
+}
+
+function renderToolbar() {
   const notesButton = h("button", { type: "button", class: "pill", id: "notes-toggle", "aria-pressed": String(state.notesHidden),
     title: "Hide the margin notes and underlines for a clean re-read" });
   const setLabel = () => {
@@ -1331,23 +1289,7 @@ function renderToolbar(lesson) {
     setLabel();
     scheduleAlign();
   });
-  return h("div", { class: "lesson-toolbar" }, notesButton, renderStressToggle(lesson));
-}
-
-function renderStressToggle(lesson) {
-  if (!stressConfig()) return null;
-  const on = stressOn(lesson);
-  const button = h("button", { type: "button", class: "pill", id: "stress-toggle", "aria-pressed": String(on) },
-    h("span", { "aria-hidden": "true" }, "´ "), ui("span", "stress_marks"));
-  button.addEventListener("click", () => {
-    store(courseKey(`stress:part-${lessonPart(lesson)}`), stressOn(lesson) ? "0" : "1");
-    state.rereadView = null;
-    const scroll = window.scrollY;
-    renderLesson(lesson);
-    window.scrollTo(0, scroll);
-    $("#stress-toggle")?.focus();
-  });
-  return button;
+  return h("div", { class: "lesson-toolbar" }, notesButton);
 }
 
 function mediaImage(aid, kind) {
@@ -1382,9 +1324,9 @@ function renderPronunciationNote(note) {
   const words = (note.words || []).filter(Boolean);
   return h("p", { class: "pronunciation-note", role: "note" },
     ui("span", "pronunciation", { class: "note-label" }), " ",
-    h("span", { lang: note.rule_lang || "en" }, disp(note.rule, "glosses")),
-    words.length ? h("span", { class: "pronunciation-words", lang: targetLang() }, ": ", words.map((word) => disp(word, "glosses")).join(", ")) : null,
-    note.note ? h("span", { class: "pronunciation-extra", lang: note.rule_lang || "en" }, " ", disp(note.note, "glosses")) : null);
+    h("span", { lang: note.rule_lang || "en" }, note.rule),
+    words.length ? h("span", { class: "pronunciation-words", lang: targetLang() }, ": ", words.join(", ")) : null,
+    note.note ? h("span", { class: "pronunciation-extra", lang: note.rule_lang || "en" }, " ", note.note) : null);
 }
 
 function renderStory(lesson) {
@@ -1421,7 +1363,7 @@ function renderStory(lesson) {
     }
     const heading = section.title
       ? h("h2", { class: "section-title", id: `${section.id || `section-${sectionIndex}`}-title`, lang: targetLang() },
-        h("span", { class: "section-number", "aria-hidden": "true" }, `${ROMAN[sectionIndex] || sectionIndex + 1}.`), ` ${disp(section.title)}`)
+        h("span", { class: "section-number", "aria-hidden": "true" }, `${ROMAN[sectionIndex] || sectionIndex + 1}.`), ` ${section.title}`)
       : null;
     return h("section", { class: "story-section", id: section.id || `section-${sectionIndex + 1}`, "aria-labelledby": heading ? heading.id : null, "data-section": String(sectionIndex + 1) },
       heading,
@@ -1435,24 +1377,15 @@ function renderStory(lesson) {
 
 const MARGIN = new Set(["margin_gloss", "margin_vignette", "margin_diagram"]);
 
-// Anchor lookup for a segment. Courses with a stress block match on the stress-free text
-// (anchors may be written with or without marks) and map back through the offset map when
-// stress is shown; other courses use the plain lookup unchanged. `map[i]` is the source
-// offset of display character i, so tapped words resolve in the stored (stressed) text.
-function anchorLocator(source) {
-  const same = Array.from({ length: source.length + 1 }, (_, i) => i);
-  if (!stressConfig()) return { text: source, map: same, find: (anchor) => Core.findAnchor(source, anchor, state.course) };
+// A raw development lesson can still carry stress. Match its margin anchors without
+// acute marks, then return the original offsets (published text is already stress-free).
+function findStoryAnchor(source, anchor) {
+  if (!state.course?.stress || (!source.includes(ACUTE) && !anchor.includes(ACUTE))) {
+    return Core.findAnchor(source, anchor, state.course);
+  }
   const stripped = stripStress(source);
-  const shown = disp(source, "story") !== source || !source.includes(ACUTE) ? "plain" : "stressed";
-  return {
-    text: shown === "plain" ? stripped.text : source,
-    map: shown === "plain" ? stripped.map : same,
-    find: (anchor) => {
-      const found = Core.findAnchor(stripped.text, stripStress(anchor).text, state.course);
-      if (!found || shown === "plain") return found;
-      return { start: stripped.map[found.start], end: stripped.map[found.end] };
-    }
-  };
+  const found = Core.findAnchor(stripped.text, stripStress(anchor).text, state.course);
+  return found && { start: stripped.map[found.start], end: stripped.map[found.end] };
 }
 
 // Several sentences of one subsection may carry the same margin gloss for the same word
@@ -1465,7 +1398,7 @@ function marginGlossKey(aid) {
 
 // Display text [from, to) as word spans (docs/reader-glosses.md tokens) and the text between
 // them. data-at is the word's source offset, which the dictionary popup looks up.
-function wordNodes(text, from, to, words, map) {
+function wordNodes(text, from, to, words) {
   const nodes = [];
   let cursor = from;
   for (const word of words) {
@@ -1474,7 +1407,7 @@ function wordNodes(text, from, to, words, map) {
     const end = Math.min(word.end, to);
     if (start > cursor) nodes.push(text.slice(cursor, start));
     nodes.push(h("span", { class: "w", role: "button", tabindex: "-1", "aria-haspopup": "dialog",
-      "aria-describedby": "gloss-keys", "data-at": String(map[word.start]) }, text.slice(start, end)));
+      "aria-describedby": "gloss-keys", "data-at": String(word.start) }, text.slice(start, end)));
     cursor = end;
   }
   if (cursor < to) nodes.push(text.slice(cursor, to));
@@ -1485,7 +1418,7 @@ function wordNodes(text, from, to, words, map) {
 // Ruby ranges are the outer partition; the existing word/anchor renderer is reused
 // inside each base. An anchor crossing a ruby boundary has linked fragments, never
 // duplicate IDs. Every .w retains its exact original source offset and text.
-function japaneseStoryNodes(text, words, map, ranges, readings) {
+function japaneseStoryNodes(text, words, ranges, readings) {
   const pieces = new Map();
   const base = (from, to) => {
     const nodes = [];
@@ -1493,17 +1426,17 @@ function japaneseStoryNodes(text, words, map, ranges, readings) {
     for (const range of ranges) {
       if (range.end <= from || range.start >= to) continue;
       const start = Math.max(from, range.start), end = Math.min(to, range.end);
-      if (cursor < start) nodes.push(...wordNodes(text, cursor, start, words, map));
+      if (cursor < start) nodes.push(...wordNodes(text, cursor, start, words));
       const part = pieces.get(range.anchorId) || 0;
       pieces.set(range.anchorId, part + 1);
       const anchor = h("span", { class: "anchor", id: part ? `${range.anchorId}-p${part}` : range.anchorId,
-        "data-note-anchor": range.anchorId }, wordNodes(text, start, end, words, map));
+        "data-note-anchor": range.anchorId }, wordNodes(text, start, end, words));
       for (const word of anchor.querySelectorAll(".w")) word.setAttribute("aria-describedby", ["gloss-keys", ...range.noteEls.map(note => note.id)].join(" "));
       wireAnchor(anchor, range.noteEls);
       nodes.push(anchor);
       cursor = end;
     }
-    if (cursor < to) nodes.push(...wordNodes(text, cursor, to, words, map));
+    if (cursor < to) nodes.push(...wordNodes(text, cursor, to, words));
     return nodes;
   };
   const nodes = [];
@@ -1519,8 +1452,7 @@ function japaneseStoryNodes(text, words, map, ranges, readings) {
 }
 
 function renderSegment(segment, lesson, seenGlosses = null) {
-  const locator = anchorLocator(segment.text || "");
-  const text = locator.text;
+  const text = segment.text || "";
   const words = Core.glossTokens(text, state.course);
   const aids = Core.presentedAids(segment);
   const spans = [];
@@ -1530,7 +1462,7 @@ function renderSegment(segment, lesson, seenGlosses = null) {
     const key = seenGlosses ? marginGlossKey(aid) : null;
     if (key && seenGlosses.has(key)) return;
     if (key) seenGlosses.add(key);
-    const found = aid.anchor_text ? locator.find(aid.anchor_text) : null;
+    const found = aid.anchor_text ? findStoryAnchor(text, aid.anchor_text) : null;
     const item = { aid, index };
     if (!found) { loose.push(item); return; }
     spans.push({ ...found, items: [item] });
@@ -1549,7 +1481,7 @@ function renderSegment(segment, lesson, seenGlosses = null) {
   };
   if (capability("segment_annotations")) {
     if (segment.receptive) sentence.classList.add("receptive");
-    if (segment.preview) notes.push(h("a", { class: "note preview-marker", href: "#grammar", "data-anchor": segment.id,
+    if (segment.preview && (!lesson.reading || lesson.grammar || lesson.grammar_observation)) notes.push(h("a", { class: "note preview-marker", href: "#grammar", "data-anchor": segment.id,
       onclick: (event) => { event.preventDefault(); document.getElementById("grammar")?.scrollIntoView({ behavior: "smooth" }); } }, "→ ", ui("span", "grammar")));
   }
   const readings = state.course?.lang === "ja" ? (Core.japaneseReadings?.(segment)?.spans || []) : [];
@@ -1561,24 +1493,24 @@ function renderSegment(segment, lesson, seenGlosses = null) {
       stripNotes(range.items, anchorId);
       return { ...range, anchorId, noteEls };
     });
-    sentence.append(...japaneseStoryNodes(text, words, locator.map, anchored, readings));
+    sentence.append(...japaneseStoryNodes(text, words, anchored, readings));
   } else {
   let cursor = 0;
   ranges.forEach((range, k) => {
-    if (range.start > cursor) sentence.append(...wordNodes(text, cursor, range.start, words, locator.map));
+    if (range.start > cursor) sentence.append(...wordNodes(text, cursor, range.start, words));
     const anchorId = `${segment.id}-a${k}`;
     const noteEls = range.items.map(({ aid, index }) => buildNote(aid, `${segment.id}-n${index}`, anchorId));
     notes.push(...noteEls);
     stripNotes(range.items, anchorId);
     // Not a button: its words are the tap targets; tapping one opens the dictionary and
     // lights its note (wireStoryWords). The words carry the note as their description.
-    const anchor = h("span", { class: "anchor", id: anchorId }, wordNodes(text, range.start, range.end, words, locator.map));
+    const anchor = h("span", { class: "anchor", id: anchorId }, wordNodes(text, range.start, range.end, words));
     for (const word of anchor.querySelectorAll(".w")) word.setAttribute("aria-describedby", ["gloss-keys", ...noteEls.map((note) => note.id)].join(" "));
     wireAnchor(anchor, noteEls);
     sentence.append(anchor);
     cursor = range.end;
   });
-  if (cursor < text.length) sentence.append(...wordNodes(text, cursor, text.length, words, locator.map));
+  if (cursor < text.length) sentence.append(...wordNodes(text, cursor, text.length, words));
   }
   if (loose.length) {
     const markerId = `${segment.id}-m`;
@@ -1613,10 +1545,10 @@ function buildNote(aid, id, anchorId, inline = false, tag = "div") {
   const lang = targetLang();
   if (aid.presentation === "margin_gloss") {
     const bridge = Core.isBridgeReference(state.course, aid.lang, aid.gloss);
-    return h(tag, { class: `note note-gloss gloss-${aid.gloss_kind || "note"}${bridge ? " bridge-language" : ""}`, id: inline ? null : id, "data-anchor": anchorId, lang: bridge ? aid.lang : lang }, glossContent(bridge ? aid.gloss : disp(aid.gloss || aid.text, "glosses")), capability("gloss_reveal") && aid.reveal_en ? revealEnglish(aid.reveal_en) : null);
+    return h(tag, { class: `note note-gloss gloss-${aid.gloss_kind || "note"}${bridge ? " bridge-language" : ""}`, id: inline ? null : id, "data-anchor": anchorId, lang: bridge ? aid.lang : lang }, glossContent(bridge ? aid.gloss : aid.gloss || aid.text), capability("gloss_reveal") && aid.reveal_en ? revealEnglish(aid.reveal_en) : null);
   }
   const kind = aid.presentation === "margin_vignette" ? "vignette" : "diagram";
-  const label = disp(aid.label || "", "glosses");
+  const label = aid.label || "";
   if (tag === "span") return h("span", { class: "note note-gloss", "data-anchor": anchorId, lang }, label || aid.alt || "");
   const caption = label ? h("figcaption", { lang }, label) : null;
   const figure = h("figure", { class: `note note-${kind}`, id: inline ? null : id, "data-anchor": anchorId });
@@ -1707,6 +1639,18 @@ function lessonGlosses(lesson) {
   });
 }
 
+function glossLookup(text, at, data, id) {
+  const layer = data.segments[id];
+  const overrides = layer?.gloss_overrides;
+  if (layer?.text === text && overrides && Object.hasOwn(overrides, at)) {
+    const exact = overrides[at];
+    if (exact?.main) return exact;
+    const fallback = Core.glossAt(text, at, data.forms, null, state.course);
+    return exact && fallback ? { ...fallback, phrase: exact.phrase } : exact || fallback;
+  }
+  return Core.glossAt(text, at, data.forms, layer, state.course);
+}
+
 function wireStoryWords(story, lesson) {
   story.prepend(ui("p", "gloss_keys", { id: "gloss-keys", class: "visually-hidden" }));
   const first = story.querySelector(".w");
@@ -1760,7 +1704,7 @@ async function openWord(word, lesson) {
   if (seq !== glossSeq || !data || !word.isConnected) return;
   word.closest(".story")?.classList.add("has-glosses");
   const segment = (lesson._segmentIndex ||= Core.segmentIndex(lesson)).get(sentence.dataset.segment);
-  const found = segment ? Core.glossAt(segment.text || "", Number(word.dataset.at), data.forms, data.segments[segment.id], state.course) : null;
+  const found = segment ? glossLookup(segment.text || "", Number(word.dataset.at), data, segment.id) : null;
   if (found) {
     const readings = state.course?.lang === "ja" ? (Core.japaneseReadings?.(segment)?.spans || []).filter(span => span.start <= Number(word.dataset.at) && span.end > Number(word.dataset.at)).map(span => ({ ...span, text: segment.text.slice(span.start, span.end) })) : [];
     showGloss(word, sentence, found, readings);
@@ -1773,8 +1717,8 @@ function glossEntry(analysis, surface, extra = "") {
   const grammar = [analysis.pos, analysis.form].filter(Boolean).join(" ");
   return h("div", { class: `gloss-entry${extra}` },
     h("p", { class: "gloss-head" },
-      h("span", { class: "gloss-word", lang }, disp(surface)),
-      lemma ? [" ", h("span", { class: "gloss-lemma", lang }, disp(lemma, "glosses"))] : null,
+      h("span", { class: "gloss-word", lang }, surface),
+      lemma ? [" ", h("span", { class: "gloss-lemma", lang }, lemma)] : null,
       grammar ? [" ", h("span", { class: "gloss-pos", lang: "en" }, grammar)] : null),
     analysis.en ? h("p", { class: "gloss-en", lang: "en" }, analysis.en) : null,
     analysis.note ? h("p", { class: "gloss-note", lang: "en" }, analysis.note) : null);
@@ -1786,11 +1730,11 @@ function showGloss(word, sentence, found, readings = []) {
   const to = found.phrase?.end ?? found.end;
   const active = [...sentence.querySelectorAll(".w")].filter((w) => Number(w.dataset.at) >= from && Number(w.dataset.at) < to);
   for (const w of active) w.classList.add("w-active");
-  const pop = h("div", { class: "gloss-pop", id: "gloss-pop", role: "dialog", "aria-label": disp(found.phrase?.text || found.word), onkeydown: popupKeys },
+  const pop = h("div", { class: "gloss-pop", id: "gloss-pop", role: "dialog", "aria-label": found.phrase?.text || found.word, onkeydown: popupKeys },
     found.phrase ? glossEntry(found.phrase, found.phrase.text, " gloss-phrase") : null,
     found.main ? glossEntry(found.main, found.word) : null,
     found.alternatives.length ? h("ul", { class: "gloss-alts" }, found.alternatives.map((alt) => h("li", null,
-      h("span", { class: "gloss-lemma", lang }, disp(alt.lemma || "", "glosses")), " ",
+      h("span", { class: "gloss-lemma", lang }, alt.lemma || ""), " ",
       h("span", { class: "gloss-pos", lang: "en" }, [alt.pos, alt.form].filter(Boolean).join(" ")), " ",
       h("span", { lang: "en" }, alt.en || "")))) : null);
   if (readings.length) pop.prepend(...readings.map(reading => h("p", { class: "gloss-reading", lang }, h("span", null, reading.text), " — ", h("span", null, reading.reading))));
@@ -1859,9 +1803,8 @@ function earliestOccurrence(lesson, data, analysis, until = null) {
   if (!data) return null;
   for (const section of lesson?.story?.sections || []) for (const segment of section?.segments || []) {
     if (!segment?.id || typeof segment.text !== "string") continue;
-    const locator = anchorLocator(segment.text);
-    for (const word of Core.glossTokens(locator.text, state.course)) {
-      const found = Core.glossAt(segment.text, locator.map[word.start], data.forms, data.segments?.[segment.id], state.course);
+    for (const word of Core.glossTokens(segment.text, state.course)) {
+      const found = glossLookup(segment.text, word.start, data, segment.id);
       if (sameLexeme(found?.main, analysis)) return segment;
     }
     if (segment.id === until) return null;
@@ -1886,7 +1829,7 @@ async function firstMet(analysis, lesson, tappedSegmentId) {
       const word = glossPop?.word;
       closeGloss();
       jumpWithReturn(segment.id, word);
-    } }, h("span", { lang: "en" }, "this chapter · "), h("span", { lang: targetLang() }, `«${openingWords(disp(segment.text, "story"), 5)}»`)));
+    } }, h("span", { lang: "en" }, "this chapter · "), h("span", { lang: targetLang() }, `«${openingWords(segment.text, 5)}»`)));
   }
   const order = entryOrder(entry, list.indexOf(entry));
   const currentIndex = list.findIndex((item) => item.id === lesson.id);
@@ -1900,7 +1843,7 @@ async function firstMet(analysis, lesson, tappedSegmentId) {
     const segment = earliestOccurrence(other, await lessonGlosses(other), analysis);
     if (!segment?.text) return;
     link.setAttribute("href", `#${encodeURIComponent(entry.id)}/${encodeURIComponent(segment.id)}`);
-    quote.textContent = ` «${openingWords(disp(segment.text, "story"), 5)}»`;
+    quote.textContent = ` «${openingWords(segment.text, 5)}»`;
     placeGloss();
   }).catch(() => {});
   return h("p", { class: "gloss-met" }, label, link);
@@ -2067,20 +2010,15 @@ function stepTarget(stepId) {
   return null;
 }
 
-// Re-reading shows the chapter without stress for this view only; the saved toggle stays unchanged.
 function enterStep(lesson, stepId, { restoreY = null } = {}) {
-  const reread = stepId === "reread";
-  const wanted = reread && stressConfig() ? lesson.id : null;
   const book = exerciseBook(state.course) && isWorkbookStep(stepId) ? "workbook" : "chapter";
   if (book === "workbook" && !hasWorkbook(lesson, state.course, Core)) return false; // route() normalises it
   closeNav(false);
-  if ((state.rereadView || null) !== wanted || state.book !== book) {
-    const switching = state.book !== book;
-    state.rereadView = wanted;
+  if (state.book !== book) {
     state.book = book;
     state.navBook = null;
     renderLesson(lesson);
-    if (switching) { setLessonTitle(lesson); renderNav(); window.scrollTo(0, 0); }
+    setLessonTitle(lesson); renderNav(); window.scrollTo(0, 0);
   }
   if (typeof restoreY === "number") { window.scrollTo(0, restoreY); return true; }
   const scrolled = scrollToStep(stepId);
@@ -2256,14 +2194,14 @@ function renderStoryPeek(segment, lesson, origin) {
     .map((aid) => {
       const note = buildNote(aid, null, segment.id, true, "span");
       if (!note.textContent.trim()) return null;
-      return h("li", null, aid.anchor_text ? [h("span", { class: "peek-anchor", lang }, disp(aid.anchor_text, "story")), h("span", { "aria-hidden": "true" }, " · ")] : null, note);
+      return h("li", null, aid.anchor_text ? [h("span", { class: "peek-anchor", lang }, aid.anchor_text), h("span", { "aria-hidden": "true" }, " · ")] : null, note);
     }).filter(Boolean);
   const go = h("a", { class: "peek-go", href: `#${encodeURIComponent(lesson.id)}/${encodeURIComponent(segment.id)}`, lang: "en", onclick: (event) => {
     event.preventDefault();
     if (state.book === "workbook") jumpToStory(lesson, segment.id); else jumpWithReturn(segment.id, origin);
   } }, "Go to it in the story", h("span", { "aria-hidden": "true" }, " ↑"));
   return h("div", { class: "story-peek", role: "group", "aria-label": t("in_story") },
-    h("p", { class: "peek-sentence", lang }, disp(segment.text || "", "story")),
+    h("p", { class: "peek-sentence", lang }, segment.text || ""),
     notes.length ? h("ul", { class: "peek-notes" }, notes) : null,
     h("p", { class: "peek-actions" }, go));
 }
@@ -2272,7 +2210,7 @@ function revealSource(lesson, segmentId) {
   const segment = segmentId ? segmentOf(lesson, segmentId) : null;
   if (!segment?.text) return null;
   return h("p", { class: "reveal-source" }, ui("span", "in_story", { class: "answer-label" }), " ",
-    h("span", { lang: targetLang() }, disp(segment.text, "story")));
+    h("span", { lang: targetLang() }, segment.text));
 }
 
 // A jump from the grammar or an exercise to a story sentence leaves a floating button that
@@ -2477,15 +2415,15 @@ function bindAccentBar(section) {
   // between mousedown and click, so the click lands on the wrong button or none.
 }
 
-function renderObrazec(example, area) {
+function renderObrazec(example) {
   if (!example) return null;
   const prompt = typeof example === "string" ? example : example.prompt;
   const answer = typeof example === "string" ? "" : example.answer;
   const rule = typeof example === "string" ? "" : example.rule;
   return h("div", { class: "enghraifft" },
     ui("span", inflectingCourse() ? "obrazec" : "example", { class: "enghraifft-label" }),
-    h("span", { lang: targetLang() }, rule ? [disp(rule, area), h("br")] : null,
-      disp(prompt, area), answer ? [" ", h("strong", null, disp(answer, area))] : null));
+    h("span", { lang: targetLang() }, rule ? [rule, h("br")] : null,
+      prompt, answer ? [" ", h("strong", null, answer)] : null));
 }
 
 // Pensa are oral (owner, 2026-12-03): each item is said aloud, then "Show answer" reveals
@@ -2497,7 +2435,7 @@ function renderPensa(lesson) {
   if (!groups.length) return null;
   const aids = Core.lessonAidIndex(lesson);
   const wordBank = (words) => words?.length
-    ? h("ul", { class: "word-bank", "aria-label": t("word_bank") }, words.map((word) => h("li", { class: "chip", lang: targetLang() }, disp(word, "pensa"))))
+    ? h("ul", { class: "word-bank", "aria-label": t("word_bank") }, words.map((word) => h("li", { class: "chip", lang: targetLang() }, word)))
     : null;
   return h("section", { class: "pensa", id: "pensa", "aria-labelledby": "pensa-title" },
     h("header", { class: "pensa-head" }, ui("h2", "pensa", { id: "pensa-title" })),
@@ -2508,19 +2446,19 @@ function renderPensa(lesson) {
       let counter = 0;
       return h("section", { class: "pensum", id: groupId, "aria-labelledby": `${groupId}-title` },
         h("header", { class: "pensum-head" },
-          h("h3", { id: `${groupId}-title`, lang: targetLang() }, disp(group.title, "pensa") || `Pensum ${group.key}`),
+          h("h3", { id: `${groupId}-title`, lang: targetLang() }, group.title || `Pensum ${group.key}`),
           hint ? h("p", { class: "en-hint", lang: "en" }, hint) : null),
-        group.instruction ? h("p", { class: "pensum-instruction", lang: group.instruction_lang || null }, disp(group.instruction, "pensa")) : null,
+        group.instruction ? h("p", { class: "pensum-instruction", lang: group.instruction_lang || null }, group.instruction) : null,
         wordBank(group.word_bank),
-        renderObrazec(group.obrazec || group.enghraifft, "pensa"),
+        renderObrazec(group.obrazec || group.enghraifft),
         blocks.map((block) => {
           const start = counter + 1;
           const items = (block.items || []).map((item) => renderPensaItem(item, group, ++counter, aids, lesson));
           // A block may carry its own directions (which transformation, which forms).
           return [
-            block.instruction ? h("p", { class: "pensum-instruction block-instruction", lang: block.instruction_lang || null }, disp(block.instruction, "pensa")) : null,
+            block.instruction ? h("p", { class: "pensum-instruction block-instruction", lang: block.instruction_lang || null }, block.instruction) : null,
             block.hint_en ? h("p", { class: "en-hint block-hint", lang: "en" }, block.hint_en) : null,
-            renderObrazec(block.enghraifft || block.obrazec, "pensa"), wordBank(block.word_bank),
+            renderObrazec(block.enghraifft || block.obrazec), wordBank(block.word_bank),
             h("ol", { class: "items", start: String(start) }, items)];
         }));
     }));
@@ -2535,16 +2473,16 @@ function renderPensaItem(item, group, number, aids, lesson) {
   const aid = item.aid_ref ? aids.get(item.aid_ref) : null;
   if (aid) li.append(renderScene(aid, "exercise"));
   // A cloze gap is a visible blank.
-  const parts = Core.promptParts(item.prompt || item.question || "").map((part) => disp(part, "pensa"));
+  const parts = Core.promptParts(item.prompt || item.question || "");
   li.append(h("p", { class: "prompt", lang }, parts.flatMap((part, i) =>
     i < parts.length - 1 ? [part, h("span", { class: "gap", role: "img", "aria-label": t("blank", { n: i + 1 }) }, "_____")] : [part])));
   // Owner, 2026-10-23: one-word answers are never picked from a word bank.
   const choices = (item.choices || []).map((choice) => (typeof choice === "string" ? choice : choice.text || ""));
   if (mode === "choice" && choices.length && !choices.every((text) => !/\s/.test(text.trim()))) {
-    li.append(h("ul", { class: "choices", "aria-label": t("word_bank") }, choices.map((text) => h("li", { class: "chip", lang }, disp(text, "pensa")))));
+    li.append(h("ul", { class: "choices", "aria-label": t("word_bank") }, choices.map((text) => h("li", { class: "chip", lang }, text))));
   }
   const reveal = h("div", { class: "reveal", id: `${baseId}-answer`, hidden: true });
-  const answers = Core.revealAnswers(item).map((answer) => disp(answer, "pensa"));
+  const answers = Core.revealAnswers(item);
   if (answers.length) {
     reveal.append(h("p", { class: "answer" }, ui("span", mode === "self_check" ? "model_answer" : "answer", { class: "answer-label" }), " ", h("span", { lang }, answers.join(" / "))));
   }
@@ -2552,7 +2490,7 @@ function renderPensaItem(item, group, number, aids, lesson) {
     const rubricLang = item.rubric_lang || (lessonPart(lesson) <= 2 ? "en" : lang);
     reveal.append(h("p", { class: "rubric" }, ui("span", "rubric", { class: "answer-label" }), " ", h("span", { lang: rubricLang }, item.rubric)));
   }
-  if (item.explanation) reveal.append(h("p", { class: "explanation", lang }, disp(item.explanation, "pensa")));
+  if (item.explanation) reveal.append(h("p", { class: "explanation", lang }, item.explanation));
   lesson._segments ||= Core.segmentIndex(lesson);
   const source = (item.source_segment_ids || []).find((id) => lesson._segments.has(id));
   const sourceLine = revealSource(lesson, source);
@@ -2608,13 +2546,11 @@ function markedEnding(item, slotIndex, result) {
 }
 
 // The ё the learner left out, shown in the expected answer.
-function markedYo(answer, area) {
-  const text = disp(answer, area);
+function markedYo(text) {
   return h("span", { class: "typed", lang: targetLang() }, text.split(/(ё|Ё)/).map((part) => (/^[ёЁ]$/.test(part) ? h("mark", null, part) : part)));
 }
 
 function renderItem(item, group, number, memory, aids, lesson, opts = {}) {
-  const area = opts.area || "exercises";
   const key = `${group.key}:${item.id || number}`;
   const saved = memory.get(key) || { values: [] };
   memory.set(key, saved);
@@ -2628,7 +2564,7 @@ function renderItem(item, group, number, memory, aids, lesson, opts = {}) {
   const li = h("li", { class: `item mode-${mode}`, id: baseId, "data-mode": item.mode || null });
   const aid = item.aid_ref ? aids.get(item.aid_ref) : null;
   if (aid) li.append(renderScene(aid, "exercise"));
-  const parts = Core.promptParts(item.prompt || item.question || "").map((part) => disp(part, area));
+  const parts = Core.promptParts(item.prompt || item.question || "");
   const slots = Core.slotAnswers(item);
   const fields = [];
   const itemLabel = t("item", { n: `${group.labelPrefix ?? group.key}${number}` });
@@ -2701,7 +2637,7 @@ function renderItem(item, group, number, memory, aids, lesson, opts = {}) {
   const oneWordChoices = choiceTexts.every((text) => !/\s/.test(text.trim()));
   if (mode === "choice" && item.choices?.length && !oneWordChoices) {
     li.append(h("div", { class: "choices", role: "group", "aria-label": t("word_bank") }, item.choices.map((choice) => {
-      const value = disp(typeof choice === "string" ? choice : choice.text, area);
+      const value = typeof choice === "string" ? choice : choice.text;
       return chip(value, () => {
         const target = fields.find((field) => field === state.activeField) || fields.find((field) => !field.value.trim()) || fields[0];
         if (!target) return;
@@ -2732,7 +2668,7 @@ function renderItem(item, group, number, memory, aids, lesson, opts = {}) {
 
   function showExplanation() {
     if (item.explanation && !reveal.querySelector(".explanation")) {
-      reveal.append(h("p", { class: "explanation", lang }, disp(item.explanation, area)));
+      reveal.append(h("p", { class: "explanation", lang }, item.explanation));
     }
     if (item.explanation) reveal.hidden = false;
   }
@@ -2750,7 +2686,7 @@ function renderItem(item, group, number, memory, aids, lesson, opts = {}) {
     feedback.className = `feedback status-${result.status}`;
     const messages = { correct_letters: "correct_letters", ambiguous_letters: "ambiguous_letters", correct: "correct", correct_yo: "correct_yo", accent: state.course?.lang === "ja" ? "japanese_spelling_hint" : "accent_hint", capitalisation: "capitalisation_hint", mutation: "mutation_hint", ending: "ending_hint", aspect: "aspect_hint", wrong: "wrong", empty: "empty" };
     if (result.status === "common_wrong") {
-      feedback.replaceChildren(h("span", { lang }, disp(result.hint, area) || t("wrong")));
+      feedback.replaceChildren(h("span", { lang }, result.hint || t("wrong")));
     } else {
       const content = [inflectingLadder && !good(result.status) && result.status !== "empty" ? h("span", { "aria-hidden": "true" }, "• ") : null, ui("span", result.status === "ending" && result.feature ? `${result.feature}_hint` : messages[result.status] || "wrong", {}, { answer: result.answer || "" })].filter(Boolean);
       if (result.status === "mutation" && result.token) {
@@ -2762,7 +2698,7 @@ function renderItem(item, group, number, memory, aids, lesson, opts = {}) {
       }
       if (result.status === "correct_yo") {
         const slot = result.slots.find((entry) => entry.status === "correct_yo");
-        if (slot?.answer) content.push(" ", markedYo(slot.answer, area));
+        if (slot?.answer) content.push(" ", markedYo(slot.answer));
       }
       feedback.replaceChildren(...content);
     }
@@ -2781,7 +2717,7 @@ function renderItem(item, group, number, memory, aids, lesson, opts = {}) {
     saved.revealed = true;
     reveal.hidden = false;
     if (!reveal.querySelector(".answer")) {
-      const answers = Core.revealAnswers(item).map((answer) => disp(answer, area));
+      const answers = Core.revealAnswers(item);
       if (answers.length) {
         reveal.prepend(h("p", { class: "answer" }, ui("span", mode === "self_check" ? "model_answer" : "answer", { class: "answer-label" }), " ", h("span", { lang }, answers.join(" / "))));
       }
@@ -2922,7 +2858,7 @@ function recordOutcome(lesson, exerciseId, item, status) {
 function exerciseTitle(exercise) {
   const typeKey = `ex_type_${String(exercise.type || "").toLowerCase()}`;
   const typeLabel = lookup(courseStrings("en"), typeKey) ?? UI_DEFAULTS[typeKey];
-  const own = exercise.title ? h("span", { lang: targetLang() }, disp(exercise.title, "exercises")) : null;
+  const own = exercise.title ? h("span", { lang: targetLang() }, exercise.title) : null;
   if (!typeLabel) return own || h("span", { lang: "en" }, exercise.type || "");
   return [h("span", { lang: "en" }, typeLabel), own ? [h("span", { class: "exercise-title-sep", "aria-hidden": "true" }, " · "), own] : null];
 }
@@ -2936,7 +2872,7 @@ function renderWorkbook(lesson, section, sectionIndex, { book = false } = {}) {
   const aids = Core.lessonAidIndex(lesson);
   // In the workbook book each block is named after the story section it practises.
   const heading = book
-    ? h("h2", { id: `${id}-title`, lang: targetLang() }, h("span", { class: "section-number" }, `${n}.`), section.title ? ` ${disp(section.title)}` : "")
+    ? h("h2", { id: `${id}-title`, lang: targetLang() }, h("span", { class: "section-number" }, `${n}.`), section.title ? ` ${section.title}` : "")
     : h("h3", { id: `${id}-title` }, h("span", { lang: tl("workbook")[1] }, t("workbook")), ` ${n}`);
   const block = h("section", { class: `workbook${state.oral ? " oral" : ""}`, id, "aria-labelledby": `${id}-title` },
     h("header", { class: "workbook-head" }, heading, oralToggle()),
@@ -2977,17 +2913,17 @@ function renderExercise(exercise, number, lesson, memory, aids, sectionIndex) {
     h("h4", { id: `${domId}-title` }, h("span", { class: "exercise-number", "aria-hidden": "true" }, `${number}. `), title),
     h("div", { class: "exercise-actions" }, skippedNote, revealAll, skip),
     hint ? h("p", { class: "en-hint", lang: "en" }, hint) : null));
-  if (exercise.instruction) body.append(h("p", { class: "exercise-instruction", lang: targetLang() }, disp(exercise.instruction, "exercises")));
-  const example = renderObrazec(exercise.obrazec || exercise.example || exercise.enghraifft, "exercises");
+  if (exercise.instruction) body.append(h("p", { class: "exercise-instruction", lang: targetLang() }, exercise.instruction));
+  const example = renderObrazec(exercise.obrazec || exercise.example || exercise.enghraifft);
   if (example) body.append(example);
   if (exercise.word_bank?.length) {
     body.append(h("div", { class: "word-bank", role: "group", "aria-label": t("word_bank") },
-      exercise.word_bank.map((word) => chip(disp(word, "exercises"), () => fillFromBank(body, disp(word, "exercises"))))));
+      exercise.word_bank.map((word) => chip(word, () => fillFromBank(body, word)))));
   }
   const list = h("ol", { class: "items" });
   (exercise.items || []).forEach((item, i) => {
     list.append(renderItem(item, group, i + 1, memory, aids, lesson, {
-      area: "exercises", retry: true, onOutcome: (it, status) => recordOutcome(lesson, exId, it, status)
+      retry: true, onOutcome: (it, status) => recordOutcome(lesson, exId, it, status)
     }));
   });
   body.append(list);
@@ -3004,10 +2940,10 @@ function renderWordsWithHistory(lesson) {
   const lang = targetLang();
   const word = words.word || words.title_word;
   return h("section", { class: "words-history", id: "words-history", "aria-labelledby": "words-history-title" },
-    h("h2", { id: "words-history-title" }, words.title ? h("span", { lang }, disp(words.title, "words_with_history")) : ui("span", "words_with_history"),
-      word ? h("span", { lang, class: "words-history-word" }, ` · ${disp(word, "words_with_history")}`) : null),
-    paragraphsOf(Array.isArray(words.text) ? words.text.map((p) => disp(p, "words_with_history")) : disp(words.text || "", "words_with_history"), lang),
-    words.proverb ? h("p", { class: "proverb", lang }, disp(words.proverb, "words_with_history")) : null,
+    h("h2", { id: "words-history-title" }, words.title ? h("span", { lang }, words.title) : ui("span", "words_with_history"),
+      word ? h("span", { lang, class: "words-history-word" }, ` · ${word}`) : null),
+    paragraphsOf(words.text, lang),
+    words.proverb ? h("p", { class: "proverb", lang }, words.proverb) : null,
     words.note_en ? h("details", { class: "nodyn" }, ui("summary", "note_en"), richParagraphs(words.note_en, lesson, { lang: "en" })) : null);
 }
 
@@ -3018,7 +2954,6 @@ function writingKey(lesson) { return `writing:${lesson.id}`; }
 function renderNapishi(lesson) {
   const task = napishiOf(lesson, Core.storySections(lesson));
   if (!task) return null;
-  const area = "exercises";
   const lang = targetLang();
   const saved = readJSONStore(writingKey(lesson), {});
   const save = () => { saved.updated = new Date().toISOString(); writeJSONStore(writingKey(lesson), saved); };
@@ -3050,13 +2985,13 @@ function renderNapishi(lesson) {
     const models = task.model_answers || (task.model_answer ? [task.model_answer] : []);
     const rubric = Array.isArray(task.rubric) ? task.rubric : task.rubric ? [task.rubric] : [];
     const rubricLang = task.rubric_lang || (lessonPart(lesson) <= 2 ? "en" : lang);
-    if (models.length) reveal.append(ui("h3", "model_answers"), h("ol", { class: "model-answers", lang }, models.map((model) => h("li", null, disp(model, area)))));
+    if (models.length) reveal.append(ui("h3", "model_answers"), h("ol", { class: "model-answers", lang }, models.map((model) => h("li", null, model))));
     if (rubric.length) reveal.append(ui("h3", "rubric"), h("ul", { class: "rubric-list" }, rubric.map((point) => h("li", { lang: rubricLang }, point))));
     if (task.key_terms?.length) { terms = keyTermsLine(task.key_terms, () => `${draft.area.value} ${rewrite.area.value}`, lesson); reveal.append(terms); }
     const errors = task.typical_errors || task.tipichnye_oshibki || [];
     if (errors.length) {
       reveal.append(ui("h3", "napishi_typical"), h("ul", { class: "typical-errors" }, errors.map((error) => h("li", null,
-        h("span", { lang }, h("s", null, disp(error.wrong || error.error, area)), h("span", { "aria-hidden": "true" }, " → "), h("strong", null, disp(error.right || error.correction, area))),
+        h("span", { lang }, h("s", null, error.wrong || error.error), h("span", { "aria-hidden": "true" }, " → "), h("strong", null, error.right || error.correction)),
         error.note ? h("span", { class: "error-note", lang: error.note_lang || rubricLang }, ` · ${error.note}`) : null))));
     }
     reveal.append(ui("p", "napishi_mark", { class: "napishi-instruction" }), rewrite.block);
@@ -3084,8 +3019,8 @@ function renderNapishi(lesson) {
   const hint = task.hint_en || task.hint;
   const section = h("section", { class: "napishi", id: "napishi", "aria-labelledby": "napishi-title" },
     h("header", { class: "napishi-head" }, ui("h2", "napishi", { id: "napishi-title" })),
-    h("p", { class: "prompt", lang }, disp(task.prompt || "", area)),
-    task.length_hint ? h("p", { class: "length-hint", lang }, disp(task.length_hint, area)) : null,
+    h("p", { class: "prompt", lang }, task.prompt || ""),
+    task.length_hint ? h("p", { class: "length-hint", lang }, task.length_hint) : null,
     hint ? h("p", { class: "en-hint", lang: "en" }, hint) : null,
     draft.block,
     h("div", { class: "item-actions" },
@@ -3161,7 +3096,6 @@ function renderWorkbookBook(lesson, order, part) {
       lesson.status && lesson.status !== "published" ? ui("span", statusKey, { class: "status-badge" }) : null),
     h("p", { class: "workbook-back" }, h("a", { href: `#${encodeURIComponent(lesson.id)}` },
       h("span", { "aria-hidden": "true" }, "← "), ui("span", "back_to_chapter"))),
-    stressConfig() ? h("div", { class: "lesson-toolbar" }, renderStressToggle(lesson)) : null,
     renderStepper(lesson),
     ...groups,
     groups.length ? null : ui("p", "no_exercises", { class: "status-card" }),
@@ -3211,8 +3145,11 @@ function renderAnki(lesson, order) {
 function renderPagination(lesson, suffix = "") {
   const list = entries();
   const index = list.findIndex((entry) => entry.id === lesson.id);
-  // The workbook's Previous/Next skip chapters that have no workbook.
-  const eligible = (entry) => available(entry) && (suffix !== "/workbook" || entryHasWorkbook(entry));
+  // Keep supplements on a separate track; workbook links also skip chapters without one.
+  const readingIds = new Set(parts().filter(isReadings).flatMap(part => part.members.map(({ entry }) => entry.id)));
+  const reading = readingIds.has(lesson.id);
+  const eligible = (entry) => readingIds.has(entry.id) === reading && available(entry) &&
+    (suffix !== "/workbook" || entryHasWorkbook(entry));
   const previous = list.slice(0, index).reverse().find(eligible);
   const next = list.slice(index + 1).find(eligible);
   const link = (entry, key, rel) => (entry
@@ -3327,8 +3264,6 @@ async function init() {
   state.notesHidden = setting("notes-hidden", "notes-hidden") === "1";
   state.oral = setting("oral", "pensa-oral") === "1";
   applyChrome();
-  installStressStripper();
-  if (stressHiddenEverywhere()) stripStressNodes(document.body);
   await route();
 }
 
