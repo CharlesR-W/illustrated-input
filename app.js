@@ -10,6 +10,8 @@ const UI_DEFAULTS = {
   skip: "Skip to the text", nav_lessons: "Lessons", contents: "Contents",
   continue: "Continue", start: "Start reading", contents_start: "Start", contents_continue: "Continue · Chapter {n}", how_to_read: "How to read this book",
   part: "Part", lesson: "Lesson", lessons_range: "Lessons {from}–{to}", planned: "coming soon",
+  readings: "Readings", reading: "Reading", readings_range: "Readings {from}–{to}", contents_continue_reading: "Continue · Reading {n}",
+  drills: "Speaking drills",
   hide_notes: "Hide notes", show_notes: "Show notes", notes: "Notes",
   grammar: "Grammar", grammar_note_en: "Note (English)",
   in_story: "in the story", pensa: "Exercises", oral_mode: "Oral mode", check: "Check", reveal: "Show",
@@ -608,6 +610,30 @@ function applyChrome() {
 }
 
 function lessonLabel(order) { return `${t("lesson")} ${order}`; }
+// A course part with `kind: "readings"` is a supplement to the book, not one of its parts: it has
+// no "Part N", is listed in its own Readings block, and its chapters are numbered as Readings from 1.
+function isReadings(part) { return part?.source?.kind === "readings"; }
+function readingNumber(id) {
+  const ids = parts().filter(isReadings).flatMap((part) => part.members.map(({ entry }) => entry.id));
+  const index = id === undefined ? -1 : ids.indexOf(id);
+  return index < 0 ? null : index + 1;
+}
+function chapterNumber(entry, order) { return readingNumber(entry?.id) ?? order; }
+function chapterLabel(entry, order) {
+  const reading = readingNumber(entry?.id);
+  return reading ? `${t("reading")} ${reading}` : lessonLabel(order);
+}
+// The eyebrow before a chapter label: "Part 2 · ", or a reading set's own title.
+function partEyebrow(part) {
+  if (!part) return null;
+  if (isReadings(part)) return part.title ? h("span", { lang: targetLang() }, `${part.title} · `) : null;
+  return part.number !== "" ? h("span", { lang: tl("part")[1] }, `${t("part")} ${part.number} · `) : null;
+}
+// Course `drills_url`: an external page of speaking drills (https only).
+function drillsUrl() {
+  const url = state.course?.drills_url;
+  return typeof url === "string" && /^https:\/\/[^\s"<>]+$/.test(url) ? url : null;
+}
 
 function renderNav() {
   const nav = $("#lesson-nav");
@@ -630,14 +656,18 @@ function renderNav() {
     h("a", { class: "lesson-link", href: "#primer", "aria-current": state.view === "primer" ? "page" : null },
       h("span", { class: "lesson-number", "aria-hidden": "true" }, "0"),
       h("span", { class: "lesson-name primer-entry-title", lang: "en" }, primerTitle())))) : null;
-  nav.replaceChildren(...[primerRow].filter(Boolean), ...parts().map((part) => h("section", { class: "nav-part" },
-    part.number !== "" ? h("h2", { class: "nav-part-title" },
+  const allParts = parts();
+  const firstReadings = allParts.find(isReadings);
+  nav.replaceChildren(...[primerRow].filter(Boolean), ...allParts.map((part) => h("section", { class: `nav-part${isReadings(part) ? " nav-readings" : ""}` },
+    part === firstReadings ? ui("p", "readings", { class: "nav-readings-title" }) : null,
+    isReadings(part) ? (part.title ? h("h2", { class: "nav-part-title" }, h("span", { lang: targetLang() }, part.title)) : null)
+    : part.number !== "" ? h("h2", { class: "nav-part-title" },
       h("span", { lang: tl("part")[1] }, `${t("part")} ${part.number}`),
       part.title ? h("span", { lang: targetLang() }, ` · ${part.title}`) : null) : null,
     h("ol", { class: "lesson-list" }, part.members.map(({ entry, order }) => {
       const isCurrent = state.current?.id === entry.id && state.view === "lesson" && (!books || state.book === navBook);
       const inner = [
-        h("span", { class: "lesson-number", "aria-hidden": "true" }, pad(order)),
+        h("span", { class: "lesson-number", "aria-hidden": "true" }, pad(chapterNumber(entry, order))),
         h("span", { class: "lesson-name", lang: targetLang() }, entry.title || entry.id)
       ];
       if (!available(entry)) {
@@ -925,13 +955,13 @@ async function showGrammarReference(focus, seq = routeSeq) {
       chapters.length ? h("ol", { class: "grammar-ref-list" }, chapters.map((chapter) => h("li", { class: "grammar-ref-item", id: `grammar-ref-${String(chapter.id).replace(/[^\w-]/g, "-")}` },
         h("details", null,
           h("summary", null,
-            h("span", { class: "grammar-ref-chapter" }, h("span", { class: "chapter-number", lang: "en" }, `${lessonLabel(chapter.order)} · `), h("span", { lang }, chapter.title || "")),
+            h("span", { class: "grammar-ref-chapter" }, h("span", { class: "chapter-number", lang: "en" }, `${chapterLabel(chapter, chapter.order)} · `), h("span", { lang }, chapter.title || "")),
             chapter.grammar_title ? h("span", { class: "grammar-ref-title", lang }, chapter.grammar_title) : null,
             chapter.rule ? h("span", { class: "grammar-ref-rule", lang }, chapter.rule) : null),
           h("div", { class: "grammar-ref-body grammar" },
             (Array.isArray(chapter.tables) ? chapter.tables : []).map((table) => renderGrammarTable(table)),
             h("p", { class: "grammar-ref-open" }, h("a", { href: `#${encodeURIComponent(chapter.id)}/grammar-card` },
-              `Open the grammar of ${lessonLabel(chapter.order)}`, h("span", { "aria-hidden": "true" }, " →")))))))) 
+              `Open the grammar of ${chapterLabel(chapter, chapter.order)}`, h("span", { "aria-hidden": "true" }, " →")))))))) 
         : h("p", null, "No chapter has a grammar note yet."),
       h("div", { class: "intro-actions" }, ui("a", "contents", { class: "button secondary", href: "#contents" })))
   );
@@ -965,31 +995,23 @@ function showOverview(focus) {
   const course = state.course;
   const target = continueTarget();
   const targetOrder = target ? entryOrder(target.entry, entries().indexOf(target.entry)) : null;
-  $("#overview").replaceChildren(...[
-    h("header", { class: "overview-header" },
-      h("p", { class: "eyebrow", lang: targetLang() }, course.language?.name || ""),
-      h("h1", { id: "overview-title", lang: targetLang() }, course.title || ""),
-      course.subtitle ? h("p", { class: "overview-subtitle", lang: targetLang() }, course.subtitle) : null),
-    h("div", { class: "overview-actions" },
-      target ? h("a", { class: "button primary", id: "continue-link", href: `#${encodeURIComponent(target.entry.id)}` },
-        target.resumed ? ui("span", "contents_continue", {}, { n: targetOrder }) : ui("span", "contents_start")) : null,
-      introText() ? ui("a", "how_to_read", { class: "button secondary", href: "#intro" }) : null,
-      grammarReferenceAvailable() ? h("a", { class: "button secondary", href: "#grammar-reference", lang: "en" }, "Grammar reference") : null,
-      whatsNext() ? ui("a", "whats_next", { class: "button secondary", href: "#whats-next" }) : null),
-    renderDownloads(),
-    courseCredits(),
-    h("div", { class: "parts" }, primerPath() ? h("section", { class: "part primer-part" },
-      h("ol", { class: "chapter-list" }, h("li", null, h("a", { href: "#primer" },
-        h("span", { class: "chapter-number", "aria-hidden": "true" }, "0"),
-        h("span", { class: "chapter-title primer-entry-title", lang: "en" }, primerTitle()))))) : null,
-      parts().map((part) => h("section", { class: "part" },
-      h("h2", { class: "part-title" },
-        part.number !== "" ? h("span", { class: "part-number", lang: tl("part")[1] }, `${t("part")} ${part.number}`) : null,
+  const targetReading = target ? readingNumber(target.entry.id) : null;
+  const allParts = parts();
+  const bookParts = allParts.filter((part) => !isReadings(part));
+  const readingParts = allParts.filter(isReadings);
+  const renderPart = (part) => {
+    const readings = isReadings(part);
+    const numbers = part.members.map(({ entry }) => readingNumber(entry.id));
+    return h("section", { class: `part${readings ? " readings-part" : ""}` },
+      h(readings ? "h3" : "h2", { class: "part-title" },
+        !readings && part.number !== "" ? h("span", { class: "part-number", lang: tl("part")[1] }, `${t("part")} ${part.number}`) : null,
         part.title ? h("span", { class: "part-name", lang: targetLang() }, part.title) : null,
-        part.from !== undefined ? h("small", { lang: tl("lessons_range")[1] }, t("lessons_range", { from: part.from, to: part.to })) : null),
+        readings ? (numbers.length ? h("small", { lang: tl("readings_range")[1] }, numbers.length > 1 ? t("readings_range", { from: numbers[0], to: numbers.at(-1) }) : `${t("reading")} ${numbers[0]}`) : null)
+          : part.from !== undefined ? h("small", { lang: tl("lessons_range")[1] }, t("lessons_range", { from: part.from, to: part.to })) : null),
+      readings && part.source?.dates ? h("p", { class: "part-dates", lang: targetLang() }, part.source.dates) : null,
       h("ol", { class: "chapter-list" }, part.members.map(({ entry, order }) => {
         const content = [
-          h("span", { class: "chapter-number", "aria-hidden": "true" }, pad(order)),
+          h("span", { class: "chapter-number", "aria-hidden": "true" }, pad(chapterNumber(entry, order))),
           h("span", { class: "chapter-title", lang: targetLang() }, entry.title || entry.id),
           !available(entry) ? ui("span", "planned", { class: "chapter-state" }) : null
         ];
@@ -997,9 +1019,34 @@ function showOverview(focus) {
         return h("li", { class: entryHasWorkbook(entry) ? "has-workbook" : null },
           h("a", { href: `#${encodeURIComponent(entry.id)}` }, content),
           entryHasWorkbook(entry) ? h("a", { class: "chapter-workbook", href: `#${encodeURIComponent(entry.id)}/workbook`,
-            "aria-label": `${t("workbook")}: ${lessonLabel(order)}`, lang: "en" }, t("workbook")) : null);
+            "aria-label": `${t("workbook")}: ${chapterLabel(entry, order)}`, lang: "en" }, t("workbook")) : null);
       })),
-      renderAfterword(part))))
+      renderAfterword(part));
+  };
+  $("#overview").replaceChildren(...[
+    h("header", { class: "overview-header" },
+      h("p", { class: "eyebrow", lang: targetLang() }, course.language?.name || ""),
+      h("h1", { id: "overview-title", lang: targetLang() }, course.title || ""),
+      course.subtitle ? h("p", { class: "overview-subtitle", lang: targetLang() }, course.subtitle) : null),
+    h("div", { class: "overview-actions" },
+      target ? h("a", { class: "button primary", id: "continue-link", href: `#${encodeURIComponent(target.entry.id)}` },
+        !target.resumed ? ui("span", "contents_start")
+        : targetReading ? ui("span", "contents_continue_reading", {}, { n: targetReading })
+        : ui("span", "contents_continue", {}, { n: targetOrder })) : null,
+      introText() ? ui("a", "how_to_read", { class: "button secondary", href: "#intro" }) : null,
+      grammarReferenceAvailable() ? h("a", { class: "button secondary", href: "#grammar-reference", lang: "en" }, "Grammar reference") : null,
+      drillsUrl() ? ui("a", "drills", { class: "button secondary", id: "drills-link", href: drillsUrl(), target: "_blank", rel: "noopener" }) : null,
+      whatsNext() ? ui("a", "whats_next", { class: "button secondary", href: "#whats-next" }) : null),
+    renderDownloads(),
+    courseCredits(),
+    h("div", { class: "parts" }, primerPath() ? h("section", { class: "part primer-part" },
+      h("ol", { class: "chapter-list" }, h("li", null, h("a", { href: "#primer" },
+        h("span", { class: "chapter-number", "aria-hidden": "true" }, "0"),
+        h("span", { class: "chapter-title primer-entry-title", lang: "en" }, primerTitle()))))) : null,
+      bookParts.map(renderPart)),
+    readingParts.length ? h("section", { class: "readings", "aria-labelledby": "readings-title" },
+      ui("h2", "readings", { class: "readings-title", id: "readings-title" }),
+      h("div", { class: "parts" }, readingParts.map(renderPart))) : null
   ].filter(Boolean));
   showView("overview");
   document.title = course.title || "Illustrated Input";
@@ -1242,8 +1289,8 @@ function renderLessonHeader(lesson, order, part) {
   const statusKey = `status_${lesson.status || "draft"}`;
   return h("header", { class: "lesson-header" },
     h("p", { class: "eyebrow" },
-      part && part.number !== "" ? h("span", { lang: tl("part")[1] }, `${t("part")} ${part.number} · `) : null,
-      h("span", { lang: tl("lesson")[1] }, lessonLabel(order))),
+      partEyebrow(part),
+      h("span", { lang: tl("lesson")[1] }, chapterLabel(lesson, order))),
     h("h1", { id: "lesson-title", lang: targetLang(), tabindex: "-1" }, lesson.title || ""),
     lesson.status && lesson.status !== "published" ? ui("span", statusKey, { class: "status-badge" }) : null);
 }
@@ -1846,7 +1893,7 @@ async function firstMet(analysis, lesson, tappedSegmentId) {
   if (currentIndex >= 0 && order > entryOrder(list[currentIndex], currentIndex)) return null;
   const quote = h("span", { lang: targetLang() });
   const link = h("a", { href: `#${encodeURIComponent(entry.id)}` },
-    h("span", { lang: "en" }, lessonLabel(order)), h("span", { lang: targetLang() }, ` · ${entry.title || ""}`), quote);
+    h("span", { lang: "en" }, chapterLabel(entry, order)), h("span", { lang: targetLang() }, ` · ${entry.title || ""}`), quote);
   // The chapter link works at once; the sentence (the earliest one there that reads as this
   // word) arrives with that chapter and its gloss layer.
   fetchLesson(entry).then(async (other) => {
@@ -3108,8 +3155,8 @@ function renderWorkbookBook(lesson, order, part) {
     h("header", { class: "lesson-header", id: "workbook-book" },
       h("p", { class: "eyebrow" },
         h("span", { lang: tl("workbook")[1] }, `${t("workbook")} · `),
-        part && part.number !== "" ? h("span", { lang: tl("part")[1] }, `${t("part")} ${part.number} · `) : null,
-        h("span", { lang: tl("lesson")[1] }, lessonLabel(order))),
+        partEyebrow(part),
+        h("span", { lang: tl("lesson")[1] }, chapterLabel(lesson, order))),
       h("h1", { id: "lesson-title", lang: targetLang(), tabindex: "-1" }, lesson.title || ""),
       lesson.status && lesson.status !== "published" ? ui("span", statusKey, { class: "status-badge" }) : null),
     h("p", { class: "workbook-back" }, h("a", { href: `#${encodeURIComponent(lesson.id)}` },

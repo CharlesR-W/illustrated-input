@@ -78,6 +78,9 @@ img { max-width: 100%; }
 .site-links a.pill { text-decoration: none; }
 .nav-part { margin-bottom: 1rem; }
 .nav-part-title { margin: 0 0 .3rem; color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.nav-readings-title { margin: 1.4rem 0 .5rem; padding-top: .8rem; border-top: 1px solid var(--line); font: 700 1rem var(--serif); }
+.nav-readings + .nav-readings .nav-readings-title { display: none; }
+.nav-readings .nav-part-title { text-transform: none; letter-spacing: 0; font-size: .8rem; }
 .lesson-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .1rem; }
 .lesson-link { width: 100%; padding: .42rem .55rem; display: grid; grid-template-columns: 1.7rem 1fr auto; align-items: baseline; gap: .4rem; border-radius: .5rem; color: var(--ink); text-decoration: none; font-size: .88rem; }
 a.lesson-link:hover { background: var(--hover-tint); }
@@ -109,6 +112,12 @@ main:focus { outline: none; }
 .part-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; margin: 0 0 .7rem; font: 700 1.25rem var(--serif); }
 .part-number { color: var(--coral); font: 800 .75rem var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 .part-title small { color: var(--muted); font: 500 .78rem var(--sans); }
+/* Readings: supplements to the book, set apart from its parts. */
+.readings { margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.readings-title { margin: 0 0 1rem; font: 700 1.5rem var(--serif); }
+.readings-part { background: transparent; border-style: dashed; }
+.readings-part .part-title { font-size: 1.1rem; }
+.part-dates { margin: -.4rem 0 .6rem; color: var(--muted); font: italic .9rem var(--serif); }
 .chapter-list { margin: 0; padding: 0; list-style: none; }
 .chapter-list li { display: flex; align-items: center; gap: .5rem; border-top: 1px solid var(--rule-faint); }
 .chapter-list li > :first-child { flex: 1; min-width: 0; display: grid; grid-template-columns: 1.8rem 1fr auto; gap: .5rem; align-items: baseline; padding: .35rem .2rem; text-decoration: none; color: var(--ink); }
