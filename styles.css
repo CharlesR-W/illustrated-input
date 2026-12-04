@@ -73,10 +73,6 @@ img { max-width: 100%; }
 .course-title { margin: .1rem 0 .4rem; font: 700 1.45rem/1.15 var(--serif); }
 .course-heading p:last-child { margin: 0; color: var(--muted); font-size: .88rem; }
 .eyebrow { margin: 0 0 .3rem; color: var(--coral); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.progress-block { margin: 1.4rem 0 .9rem; }
-.progress-copy { display: flex; justify-content: space-between; font-size: .8rem; }
-.progress-track { height: 7px; margin-top: .45rem; background: var(--track); border-radius: 99px; overflow: hidden; }
-.progress-fill { display: block; width: 0; height: 100%; background: var(--forest); transition: width .3s; }
 .panel-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0 0 1.2rem; font-size: .86rem; font-weight: 700; }
 .site-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1.6rem 0 .5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; }
 .site-links a.pill { text-decoration: none; }
@@ -88,7 +84,6 @@ a.lesson-link:hover { background: var(--hover-tint); }
 .lesson-link[aria-current="page"] { background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 4px 14px var(--shadow-tint); font-weight: 700; }
 .lesson-link.planned { color: var(--planned); }
 .lesson-number { color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
-.lesson-check { color: var(--forest); font-weight: 900; }
 
 /* ---------- main column */
 main { width: 100%; max-width: 76rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 3.5rem) 4rem; container-type: inline-size; }
@@ -109,31 +104,47 @@ main:focus { outline: none; }
 .overview-header h1 { margin: 0; font: 700 clamp(2.1rem, 6vw, 3.6rem)/1.02 var(--serif); letter-spacing: -.02em; }
 .overview-subtitle { margin: .6rem 0 0; color: var(--muted); font: italic 1.15rem var(--serif); }
 .overview-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.6rem 0; }
-.overview-progress { max-width: 28rem; margin-bottom: 2rem; }
 .parts { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
 .part { padding: 1.1rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: .9rem; }
 .part-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; margin: 0 0 .7rem; font: 700 1.25rem var(--serif); }
 .part-number { color: var(--coral); font: 800 .75rem var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 .part-title small { color: var(--muted); font: 500 .78rem var(--sans); }
 .chapter-list { margin: 0; padding: 0; list-style: none; }
-.chapter-list li > * { display: grid; grid-template-columns: 1.8rem 1fr auto; gap: .5rem; align-items: baseline; padding: .35rem .2rem; border-top: 1px solid var(--rule-faint); text-decoration: none; color: var(--ink); }
+.chapter-list li { display: flex; align-items: center; gap: .5rem; border-top: 1px solid var(--rule-faint); }
+.chapter-list li > :first-child { flex: 1; min-width: 0; display: grid; grid-template-columns: 1.8rem 1fr auto; gap: .5rem; align-items: baseline; padding: .35rem .2rem; text-decoration: none; color: var(--ink); }
 .chapter-list a:hover .chapter-title { text-decoration: underline; }
 .chapter-list .is-planned > * { color: var(--planned); }
+.chapter-workbook { flex: none; padding: .12rem .55rem; border: 1px solid var(--line); border-radius: 99px; color: var(--forest); font: 600 .74rem var(--sans); text-decoration: none; }
+.chapter-workbook:hover { background: var(--hover-mint); border-color: var(--forest); }
 .chapter-number { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
 .chapter-title { font-family: var(--serif); }
 .chapter-state { color: var(--muted); font-size: .72rem; }
-.chapter-state.done { color: var(--forest); font-weight: 800; }
 
 /* ---------- lesson header and toolbar */
 .lesson-header { position: relative; margin-bottom: 1rem; }
 .lesson-header h1 { margin: .1rem 0 0; font: 700 clamp(2.1rem, 6vw, 3.6rem)/1.02 var(--serif); letter-spacing: -.02em; outline: none; }
 .status-badge { position: absolute; top: 0; right: 0; padding: .2rem .55rem; background: var(--badge); border-radius: 99px; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+.chapter-preview { margin: -.4rem 0 1rem; color: var(--muted); font: .92rem/1.5 var(--sans); }
+.chapter-preview strong { color: var(--ink); }
+.chapter-preview-example { font-family: var(--serif); font-size: 1.02rem; color: var(--ink); }
 .lesson-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 1.6rem; }
 .chapter-audio { max-width: 41rem; margin: -.6rem 0 1.6rem; padding: .75rem .9rem .6rem; background: var(--card); border: 1px solid var(--line); border-radius: .8rem; }
 .chapter-audio-label { margin: 0 0 .45rem; color: var(--forest); font-size: .9rem; font-weight: 700; }
 .chapter-audio-duration { color: var(--muted); font-weight: 500; }
 .chapter-audio-player { display: block; width: 100%; height: 2.5rem; }
 .chapter-audio-credit { margin: .4rem 0 0; color: var(--muted); font-size: .75rem; line-height: 1.35; }
+.chapter-audio-tools { display: flex; align-items: center; gap: .5rem; margin-top: .45rem; font-size: .82rem; color: var(--muted); }
+.audio-rates { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.audio-rate { padding: .2rem .6rem; border: 0; background: var(--card); color: var(--forest); font: 700 .8rem var(--sans); }
+.audio-rate + .audio-rate { border-left: 1px solid var(--line); }
+.audio-rate[aria-pressed="true"] { background: var(--forest); color: var(--on-forest); }
+/* Sticky mini-player: shown once the chapter has played and the player is off screen. */
+.mini-player { position: fixed; left: 50%; bottom: max(.75rem, env(safe-area-inset-bottom)); z-index: 22; transform: translateX(-50%); display: flex; align-items: center; gap: .5rem; width: min(30rem, calc(100vw - 1.5rem)); padding: .4rem .55rem; background: var(--card); border: 1px solid var(--control-line); border-radius: 99px; box-shadow: var(--shadow); }
+.mini-player button { flex: none; }
+.mini-play { width: 2.3rem; height: 2.3rem; border: 0; border-radius: 50%; background: var(--forest); color: var(--on-forest); font: 700 .85rem var(--sans); }
+.mini-back { padding: .3rem .6rem; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--forest); font: 700 .8rem var(--sans); white-space: nowrap; }
+.mini-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: .9rem var(--serif); color: var(--muted); }
+.lesson:has(.mini-player:not([hidden])) { padding-bottom: 4rem; }
 
 /* ---------- pictures */
 .scene { margin: 1.4rem 0 1.6rem; }
@@ -191,9 +202,9 @@ main:focus { outline: none; }
 .note-float { float: right; clear: right; width: 5.5rem; margin: .35rem 0 .3rem .8rem; }
 .note-float.note-diagram { width: 9rem; }
 .note-float .enlarge { width: 100%; }
-.notes-hidden .margin-col { visibility: hidden; }
+.notes-hidden .margin-col { display: none !important; }
 .notes-hidden .note-float { display: none; }
-.notes-hidden .anchor { text-decoration: none; background: none; }
+.notes-hidden .anchor, .notes-hidden .anchor.paired { text-decoration: none !important; background: none; }
 .notes-hidden .note-marker, .notes-hidden .para-notes { display: none; }
 
 @container (min-width: 48rem) {
@@ -204,12 +215,18 @@ main:focus { outline: none; }
   .margin-col .note-vignette { float: right; clear: right; width: 6.5rem; margin-left: .6rem; }
   .margin-col .note-vignette .enlarge { width: 100%; }
   .margin-col .note-diagram { clear: both; }
+  /* Once aligned (alignMargins), notes are placed by their anchors' lines. */
+  .margin-col.aligned > .note { position: absolute; left: 0; right: 0; margin: 0; float: none; }
+  .margin-col.aligned > .note-vignette { left: auto; width: 6.5rem; }
+  /* A clean re-read: no margin, no underlines, a slightly wider text column. */
+  .notes-hidden .section-body { grid-template-columns: minmax(0, 44rem); }
   .note-marker, .para-notes, .note-float { display: none; }
   .anchor { text-decoration: underline dotted var(--anchor-line); text-decoration-thickness: 1.5px; }
   .scene.cover, .lesson-toolbar, .lesson-header { max-width: 57rem; }
 }
 @container (min-width: 64rem) {
   .section-body { grid-template-columns: minmax(0, 41rem) 17rem; column-gap: 2.5rem; }
+  .notes-hidden .section-body { grid-template-columns: minmax(0, 46rem); }
   .prose-col { font-size: 1.27rem; }
   .note-diagram .enlarge { max-width: 17rem; }
 }
@@ -239,15 +256,39 @@ main:focus { outline: none; }
 .grammar { margin: 3rem 0; padding: clamp(1rem, 3vw, 1.75rem); background: var(--card); border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); }
 .grammar h2, .pensa-head h2 { margin: 0 0 .6rem; font: 700 1.6rem var(--serif); }
 .grammar-rule { margin: 0 0 1rem; font: 1.1rem/1.6 var(--serif); padding: .6rem .8rem; background: var(--amber-soft); border-radius: .5rem; }
+/* English prose keeps a readable measure inside the full-width grammar card. */
+.grammar .nodyn, .grammar .parergon p, .grammar-bridge-note { max-width: 68ch; }
+.grammar > .nodyn { margin: 0 0 1.2rem; }
 .bridge-language { font-style: italic; }
 .grammar-bridge-note { margin: 0 0 1rem; padding-left: .65rem; border-left: 2px solid var(--amber-line); font-family: var(--serif); white-space: pre-line; }
-.table-wrap { overflow-x: auto; margin: 0 0 1.1rem; }
-.grammar table { border-collapse: collapse; min-width: 100%; font: 1rem/1.4 var(--serif); }
-.grammar caption { caption-side: top; text-align: left; padding: 0 0 .35rem; font-weight: 700; color: var(--forest); }
-.grammar th, .grammar td { padding: .45rem .6rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
-.grammar th { background: var(--panel); font-family: var(--sans); font-size: .85rem; }
+/* Tables scroll sideways inside a frame: the first column stays, a fade and arrow show more. */
+.table-frame { position: relative; margin: 0 0 1.1rem; }
+.table-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+.table-frame::after { content: "→"; position: absolute; top: 0; right: 0; bottom: 0; width: 2.6rem; display: flex; align-items: flex-start; justify-content: flex-end; padding: .55rem .3rem 0 0; color: var(--forest); font: 700 1rem var(--sans); background: linear-gradient(to right, transparent, var(--card) 70%); pointer-events: none; opacity: 0; transition: opacity .15s; }
+.table-frame.more-right::after { opacity: 1; }
+.grammar table, .primer-table { border-collapse: separate; border-spacing: 0; min-width: 100%; font: 1rem/1.4 var(--serif); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.grammar caption, .primer-table caption { caption-side: top; text-align: left; padding: 0 0 .35rem; font-weight: 700; color: var(--forest); }
+.grammar th, .grammar td, .primer-table th, .primer-table td { padding: .45rem .6rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.grammar th, .primer-table th { background: var(--panel); font-family: var(--sans); font-size: .85rem; }
+.table-frame.is-wide td:first-child, .table-frame.is-wide th:first-child { position: sticky; left: 0; z-index: 1; background: var(--card); box-shadow: 1px 0 0 var(--line); }
+.table-frame.is-wide th:first-child { background: var(--panel); }
+/* Forms the story has not reached yet ("[reference/preview]" in the data). */
+.grammar td.not-yet, .grammar th.not-yet { color: var(--muted); font-style: italic; }
+.table-key { margin: -.7rem 0 1.1rem; color: var(--muted); font-size: .8rem; }
 .grammar-examples { margin: 0 0 1rem; padding-left: 1.2rem; font: 1.05rem/1.6 var(--serif); }
-.story-link { margin-left: .2rem; font: 700 .78rem var(--sans); white-space: nowrap; }
+.story-link { margin-left: .2rem; padding: 0; border: 0; background: none; color: var(--forest); font: 700 .78rem var(--sans); white-space: nowrap; text-decoration: underline; text-underline-offset: .2em; }
+.story-link[aria-expanded="true"] { text-decoration: none; }
+/* "↑ in the story" opens the sentence in place. */
+.story-peek { margin: .45rem 0 .2rem; padding: .55rem .8rem; border-left: 3px solid var(--amber); border-radius: 0 .45rem .45rem 0; background: var(--amber-soft); font-size: .95rem; }
+.peek-sentence { margin: 0; font: 1.06rem/1.6 var(--serif); }
+.peek-notes { margin: .3rem 0 0; padding: 0; list-style: none; font: .92rem/1.45 var(--serif); color: var(--note-ink); }
+.peek-notes .note-gloss { padding: 0; border: 0; white-space: normal; }
+.peek-anchor { font-style: italic; }
+.peek-actions { margin: .35rem 0 0; font: 700 .8rem var(--sans); }
+.peek-go { text-decoration: none; }
+.peek-go:hover { text-decoration: underline; }
+.reveal-source { color: var(--note-ink); }
+.reveal-source span[lang]:not(.answer-label) { font-family: var(--serif); }
 .nodyn summary { cursor: pointer; font-weight: 700; color: var(--forest); }
 .nodyn p { margin: .5rem 0 0; color: var(--muted); }
 .grammar .nodyn[open] p { color: var(--ink); margin-top: 1rem; }
@@ -263,13 +304,19 @@ main:focus { outline: none; }
 .pensum-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding: .85rem 1.1rem; color: var(--on-forest); background: var(--forest); }
 .pensum-head h3 { margin: 0; font: 700 1.2rem var(--serif); }
 .pensum-head .en-hint { flex-basis: 100%; margin: 0; font-size: .85rem; opacity: .85; }
-.pensum-head .small-button { background: var(--card); }
 .word-bank { display: flex; flex-wrap: wrap; gap: .4rem; padding: .8rem 1.1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
 .chip { border: 1px solid var(--control-line); border-radius: 99px; padding: .3rem .75rem; background: var(--card); font: 1rem var(--serif); }
 .chip:hover { border-color: var(--forest); background: var(--mint); }
 .enghraifft { padding: .7rem 1.1rem; border-bottom: 1px dashed var(--line); font: 1.02rem var(--serif); background: var(--surface-faint); }
 .enghraifft-label { margin-right: .5rem; color: var(--coral); font: 800 .7rem var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 .items { margin: 0; padding: 0 1.1rem 0 2.6rem; }
+/* Pensa are oral: word banks and choices are lists to read, gaps are visible blanks. */
+.pensa .word-bank { margin: 0; list-style: none; }
+.pensa .choices { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .45rem; padding: 0; list-style: none; }
+.pensa .chip, .pensa .chip:hover { border-color: var(--control-line); background: var(--card); }
+.pensum-instruction { margin: 0; padding: .7rem 1.1rem; border-bottom: 1px dashed var(--line); font-size: .95rem; }
+.block-hint { margin: 0; padding: .5rem 1.1rem 0; color: var(--muted); font-size: .85rem; }
+.gap { color: var(--muted); padding: 0 .15em; letter-spacing: .04em; }
 .item { padding: .85rem 0; border-bottom: 1px solid var(--rule-faint); }
 .items:last-child .item:last-child { border-bottom: 0; }
 .item::marker { color: var(--muted); font-size: .85rem; }
@@ -305,11 +352,8 @@ main:focus { outline: none; }
 .term.found { border-color: var(--ok-line); color: var(--ok); }
 .self-grade { display: flex; gap: .4rem; margin-top: .35rem; }
 .oral-only { display: none; }
-.pensa.oral .oral-only { display: inline-flex; }
-.pensa.oral .answer-field, .pensa.oral .answer-line, .pensa.oral .check-button, .pensa.oral .accent-bar, .pensa.oral .choices { display: none; }
-.pensa.oral .blank-oral { display: inline; }
 
-/* ---------- vocabulary, finish, pagination */
+/* ---------- vocabulary, Anki, pagination */
 .vocabulary { margin: 2rem 0; background: var(--card); border: 1px solid var(--line); border-radius: .9rem; }
 .vocabulary summary { padding: .9rem 1.1rem; cursor: pointer; font-weight: 800; }
 .vocabulary summary small { color: var(--muted); font-weight: 500; }
@@ -318,9 +362,7 @@ main:focus { outline: none; }
 .vocab-row dt { font: 700 1.05rem var(--serif); }
 .vocab-row dd { margin: 0; color: var(--muted); font-size: .88rem; }
 .pos { margin-right: .45rem; color: var(--coral); font-size: .72rem; font-weight: 800; text-decoration: none; }
-.lesson-finish { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: 2.5rem 0 1.5rem; padding: 1.25rem; border-radius: 1rem; background: var(--mint); }
-.finish-button { font-size: 1.05rem; padding: .85rem 1.3rem; }
-.finish-button[aria-pressed="true"] { background: var(--card); color: var(--forest); }
+.lesson-anki { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: 2.5rem 0 1.5rem; padding: 1.25rem; border-radius: 1rem; background: var(--mint); }
 .anki-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .lesson-pagination { display: flex; justify-content: space-between; gap: 1rem; }
 .page-link { font-weight: 700; text-decoration: none; }
@@ -352,8 +394,8 @@ main:focus { outline: none; }
   .prose-col { font-size: 1.14rem; line-height: 1.72; }
   .status-badge { position: static; display: inline-block; margin-top: .4rem; }
   .items { padding: 0 .9rem 0 2.2rem; }
-  .pensum-head, .word-bank, .enghraifft { padding-left: .9rem; padding-right: .9rem; }
-  .lesson-finish { flex-direction: column; align-items: stretch; }
+  .pensum-head, .word-bank, .enghraifft, .pensum-instruction { padding-left: .9rem; padding-right: .9rem; }
+  .lesson-anki { flex-direction: column; align-items: stretch; }
   .anki-actions .button { flex: 1; }
   .page-title { display: none; }
   .site-header { padding: 0 1rem; }
@@ -365,7 +407,7 @@ main:focus { outline: none; }
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
 @media print {
-  .site-header, .course-panel, .lesson-toolbar, .chapter-audio, .pensa, .lesson-finish, .lesson-pagination, .toast { display: none !important; }
+  .site-header, .course-panel, .lesson-toolbar, .chapter-audio, .mini-player, .return-to-origin, .pensa, .lesson-anki, .lesson-pagination, .toast { display: none !important; }
   .app-shell { display: block; }
 }
 
@@ -392,15 +434,9 @@ main:focus { outline: none; }
 .stepper { margin: 0 0 1.6rem; padding: .75rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: .8rem; max-width: 57rem; }
 .stepper-title { margin: 0 0 .45rem; color: var(--muted); font: 800 .72rem var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 .steps { display: flex; flex-wrap: wrap; gap: .35rem .45rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
-.step { display: flex; align-items: center; gap: .25rem; padding: .15rem .55rem .15rem .2rem; border: 1px solid var(--line); border-radius: 99px; font-size: .85rem; background: var(--surface-faint); }
-.step.is-next { border-color: var(--forest); box-shadow: 0 0 0 1px var(--forest); font-weight: 800; }
-.step.is-done .step-link { color: var(--muted); }
-.step-tick { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; padding: 0; border: 2px solid var(--control-line-strong); border-radius: 50%; background: var(--card); color: var(--on-forest); font-weight: 900; line-height: 1; }
-.step-tick[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); }
+.step { display: flex; align-items: center; padding: .15rem .65rem; border: 1px solid var(--line); border-radius: 99px; font-size: .85rem; background: var(--surface-faint); }
 .step-link { text-decoration: none; color: var(--ink); padding: .2rem 0; }
 .step-link:hover { text-decoration: underline; }
-.step-end { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .4rem 0 1.4rem; }
-.step-end .step-next { font-weight: 700; font-size: .9rem; }
 
 .workbook { margin: 1.2rem 0 1.4rem; padding: .9rem; background: var(--surface); border: 1px solid var(--line); border-radius: .9rem; max-width: 52rem; }
 .workbook-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .6rem; }
@@ -424,7 +460,6 @@ main:focus { outline: none; }
 .workbook.oral .oral-only { display: inline-flex; }
 .workbook.oral .answer-field, .workbook.oral .answer-line, .workbook.oral .check-button, .workbook.oral .retry-button, .workbook.oral .accent-bar, .workbook.oral .choices, .workbook.oral .latin-warning { display: none; }
 .workbook.oral .blank-oral { display: inline; }
-.pensa.oral .retry-button, .pensa.oral .latin-warning { display: none; }
 
 .words-history { margin: 2.5rem 0; padding: clamp(1rem, 3vw, 1.5rem); max-width: 44rem; background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 0 .9rem .9rem 0; }
 .words-history h2 { margin: 0 0 .6rem; font: 700 1.4rem var(--serif); }
@@ -445,8 +480,6 @@ main:focus { outline: none; }
 .model-answers li, .typical-errors li { font-family: var(--serif); margin-bottom: .3rem; }
 .typical-errors s { color: var(--bad); }
 .error-note { font-family: var(--sans); font-size: .85rem; color: var(--muted); }
-.mark-error { display: inline-flex; align-items: center; gap: .2rem; margin-left: .3rem; font: 600 .8rem var(--sans); color: var(--forest); white-space: nowrap; }
-.mark-error input { width: 1.05rem; height: 1.05rem; }
 .napishi-instruction { margin-top: .8rem !important; font-weight: 700; }
 .copy-fallback { width: 100%; margin-top: .6rem; font: .85rem/1.4 ui-monospace, monospace; }
 
@@ -456,12 +489,8 @@ main:focus { outline: none; }
   .step { font-size: .8rem; }
 }
 @media print {
-  .stepper, .step-end, .workbook, .napishi .item-actions { display: none !important; }
+  .stepper, .workbook, .napishi .item-actions { display: none !important; }
 }
-.timing-summary { max-width: 28rem; margin: -.6rem 0 1.8rem; padding: .7rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: .8rem; font-size: .9rem; }
-.timing-summary h2 { margin: 0 0 .35rem; color: var(--muted); font: 800 .72rem var(--sans); letter-spacing: .08em; text-transform: uppercase; }
-.timing-summary ul { margin: 0; padding-left: 1.1rem; }
-.timing-summary .timing-total { margin: .35rem 0 0; }
 .anki-known { display: inline-flex; align-items: center; gap: .3rem; font-size: .88rem; font-weight: 600; color: var(--forest); }
 .anki-known input { width: 1.1rem; height: 1.1rem; }
 
@@ -483,7 +512,8 @@ main:focus { outline: none; }
 .lesson.is-workbook .workbook-head h2 { margin: 0; font: 700 1.25rem var(--serif); color: var(--forest); }
 .workbook-link { margin: 1.5rem 0; }
 .lesson > [id], .lesson .workbook { scroll-margin-top: calc(var(--header) + 1rem); }
-.return-to-workbook { position: fixed; left: 50%; bottom: 1rem; z-index: 20; transform: translateX(-50%); box-shadow: var(--shadow); }
+.return-to-workbook, .return-to-origin { position: fixed; left: 50%; bottom: 1rem; z-index: 20; transform: translateX(-50%); box-shadow: var(--shadow); white-space: nowrap; }
+.lesson:has(.mini-player:not([hidden])) :is(.return-to-workbook, .return-to-origin) { bottom: 4.6rem; }
 .vocabulary-self-check [aria-pressed="true"] { color: var(--ink); background: var(--amber-soft); border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
 .families { margin: 2rem 0; }
 .families h2 { margin: 0 0 .6rem; font: 700 1.6rem var(--serif); }
@@ -520,3 +550,47 @@ main:focus { outline: none; }
 
 .suggest-link { text-decoration: none; }
 @media (max-width: 640px) { .suggest-link { display: none; } }
+
+/* ---------- Sounds and letters primer */
+.primer-part { grid-column: 1 / -1; padding: .45rem 1.2rem; }
+.primer-part .chapter-list li { border-top: 0; }
+.nav-primer { margin-bottom: 1rem; }
+.primer-card { max-width: 52rem; }
+.primer-lead { font-size: 1.1rem; }
+.primer-toc ol { display: flex; flex-wrap: wrap; gap: .35rem .5rem; margin: 0 0 1.4rem; padding: 0; list-style: none; font-size: .9rem; }
+.primer-toc a { display: inline-block; padding: .15rem .65rem; border: 1px solid var(--line); border-radius: 99px; text-decoration: none; }
+.primer-section { margin-top: 1.8rem; }
+.primer-section h2 { margin: 0 0 .6rem; font: 700 1.4rem var(--serif); outline: none; }
+.primer-table td:lang(en), .primer-table th:lang(en) { font-family: var(--sans); font-size: .9rem; }
+.primer-practice { padding-left: 1.2rem; }
+.primer-practice li { margin: .3rem 0; }
+.primer-practice-text { font: 600 1.2rem var(--serif); }
+.primer-practice-note { color: var(--muted); font-size: .9rem; }
+/* A view's own hash (#intro, #primer) is also its element id: the browser's fragment scroll
+   must land at the top of the page, not hide the heading under the sticky header. */
+#intro, #primer, #whats-next, #overview, #grammar-reference { scroll-margin-top: calc(var(--header) + 6rem); }
+
+/* ---------- reading passes (intro) and the gloss popup's "first met" line */
+.reading-passes { margin: 1.4rem 0 0; padding: .8rem 1rem; border-left: 3px solid var(--amber); background: var(--amber-soft); border-radius: 0 .6rem .6rem 0; }
+.reading-passes h2 { margin: 0 0 .3rem; font: 700 1.05rem var(--serif); }
+.reading-passes p { margin: 0; font-size: .95rem; }
+.gloss-met { margin: .35rem 0 0; padding-top: .3rem; border-top: 1px dashed var(--line); font-size: .82rem; color: var(--muted); }
+.gloss-met a { text-decoration: none; }
+.gloss-met a:hover { text-decoration: underline; }
+.gloss-met [lang]:not([lang="en"]) { font-family: var(--serif); font-size: .9rem; }
+
+/* ---------- grammar reference */
+.grammar-ref-card { max-width: 56rem; }
+.grammar-ref-lead { color: var(--muted); }
+.grammar-ref-list { margin: 1rem 0 0; padding: 0; list-style: none; }
+.grammar-ref-item { border-top: 1px solid var(--rule-faint); }
+.grammar-ref-item summary { position: relative; display: grid; gap: .1rem; padding: .6rem 2rem .6rem .2rem; cursor: pointer; list-style: none; }
+.grammar-ref-item summary::-webkit-details-marker { display: none; }
+.grammar-ref-item summary::after { content: "▾"; position: absolute; right: .4rem; top: .55rem; color: var(--forest); transition: transform .15s; }
+.grammar-ref-item details[open] > summary::after { transform: rotate(180deg); }
+.grammar-ref-chapter { font-size: .78rem; color: var(--muted); }
+.grammar-ref-chapter .chapter-number { font-weight: 700; color: var(--coral); }
+.grammar-ref-title { font: 700 1.08rem var(--serif); color: var(--forest); }
+.grammar-ref-rule { font: 1rem/1.5 var(--serif); }
+.grammar-ref-body { margin: .2rem 0 1rem; padding: .8rem; border-radius: .6rem; box-shadow: none; }
+.grammar-ref-open { margin: 0; font-size: .9rem; font-weight: 700; }

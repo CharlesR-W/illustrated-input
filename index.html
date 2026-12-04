@@ -6,7 +6,7 @@
   <meta name="description" content="Illustrated Input — graded illustrated readers for language learners.">
   <title>Illustrated Input</title>
   <script>try { if (localStorage.getItem("illustrated-input:theme") === "light") document.documentElement.dataset.theme = "light"; if (localStorage.getItem("illustrated-input:nav-collapsed") === "1") document.documentElement.classList.add("nav-collapsed"); } catch {}</script>
-  <link rel="stylesheet" href="styles.css?v=55a43bbea6">
+  <link rel="stylesheet" href="styles.css?v=0a0333ce96">
 </head>
 <body>
   <a class="skip-link" href="#main" data-ui="skip">Skip to the text</a>
@@ -26,7 +26,6 @@
     <div class="header-actions">
       <a class="pill suggest-link" href="https://github.com/CharlesR-W/illustrated-input/issues/new?template=language-spec.yml" target="_blank" rel="noopener" lang="en">Suggest a language</a>
       <button id="theme-toggle" class="pill theme-toggle" type="button" lang="en"></button>
-      <button id="english-toggle" class="pill" type="button" aria-pressed="false" lang="en" hidden>English</button>
     </div>
   </header>
 
@@ -37,11 +36,7 @@
         <p class="course-title" id="course-title">…</p>
         <p id="course-description"></p>
       </div>
-      <div class="progress-block">
-        <div class="progress-copy"><span id="progress-label" data-ui="course_progress">Course progress</span><strong id="progress-count">0 / 0</strong></div>
-        <div class="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-fill"></span></div>
-      </div>
-      <p class="panel-links"><a href="#contents" data-ui="contents">Contents</a><a href="#intro" id="intro-link" data-ui="how_to_read" hidden>How to read this book</a><a href="#whats-next" id="next-link" data-ui="whats_next" hidden>What next</a></p>
+      <p class="panel-links"><a href="#contents" data-ui="contents">Contents</a><a href="#intro" id="intro-link" data-ui="how_to_read" hidden>How to read this book</a><a href="#primer" id="primer-link" lang="en" hidden>Sounds and letters</a><a href="#grammar-reference" id="grammar-ref-link" lang="en" hidden>Grammar reference</a><a href="#whats-next" id="next-link" data-ui="whats_next" hidden>What next</a></p>
       <div class="book-switch" id="book-switch" role="group" hidden></div>
       <nav id="lesson-nav"></nav>
       <p class="site-links" lang="en"><a class="pill" href="https://github.com/CharlesR-W/illustrated-input/issues/new?template=language-spec.yml" target="_blank" rel="noopener">Suggest a language</a><a href="https://github.com/CharlesR-W/illustrated-input" target="_blank" rel="noopener">Source on GitHub</a></p>
@@ -54,6 +49,8 @@
       <section id="overview" class="overview" hidden aria-labelledby="overview-title"></section>
       <article id="lesson" class="lesson" hidden aria-labelledby="lesson-title"></article>
       <section id="whats-next" class="intro" hidden aria-labelledby="whats-next-title"></section>
+      <section id="primer" class="intro" hidden aria-labelledby="primer-title"></section>
+      <section id="grammar-reference" class="intro" hidden aria-labelledby="grammar-reference-title"></section>
     </main>
   </div>
 
@@ -68,6 +65,6 @@
   <script src="greek.js?v=67a2e5a815" defer></script>
   <script src="russian.js?v=e601ea2c6c" defer></script>
   <script src="core.js?v=6b53778ce8" defer></script>
-  <script src="app.js?v=0376f74c45" defer></script>
+  <script src="app.js?v=9eb456ccf1" defer></script>
 </body>
 </html>

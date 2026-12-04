@@ -1,19 +1,19 @@
 "use strict";
 
 // Illustrated Input reader. All course text comes from JSON under the course directory
-// (default content/cy/, override with ?course=<path>). Strings below are the English
-// fallback for interface chrome; a course supplies its own in course.ui_strings.
+// (default content/cy/, override with ?course=<path>). The interface is always English:
+// strings below are the defaults, and a course may override them in ui_strings.en.
 
 const Core = window.IllustratedCore;
 
 const UI_DEFAULTS = {
-  skip: "Skip to the text", nav_lessons: "Lessons", contents: "Contents", course_progress: "Course progress",
-  continue: "Continue", start: "Start reading", how_to_read: "How to read this book",
+  skip: "Skip to the text", nav_lessons: "Lessons", contents: "Contents",
+  continue: "Continue", start: "Start reading", contents_start: "Start", contents_continue: "Continue · Chapter {n}", how_to_read: "How to read this book",
   part: "Part", lesson: "Lesson", lessons_range: "Lessons {from}–{to}", planned: "coming soon",
-  finished: "finished", hide_notes: "Hide notes", show_notes: "Show notes", notes: "Notes",
+  hide_notes: "Hide notes", show_notes: "Show notes", notes: "Notes",
   grammar: "Grammar", grammar_note_en: "Note (English)",
   in_story: "in the story", pensa: "Exercises", oral_mode: "Oral mode", check: "Check", reveal: "Show",
-  retry: "Try again", reveal_all: "Show all", example: "Example", correct: "Correct!",
+  retry: "Try again", reveal_all: "Show all", show_answer: "Show answer", hide_answer: "Hide answer", example: "Example", correct: "Correct!",
   correct_letters: "Correct, but use: {answer}", ambiguous_letters: "Did you mean {answer}?",
   case_hint: "Almost! Case?", number_hint: "Almost! Number?", tense_hint: "Almost! Tense?", mood_hint: "Almost! Mood?",
   japanese_spelling_hint: "Almost: check voicing and spelling.",
@@ -21,8 +21,7 @@ const UI_DEFAULTS = {
   wrong: "Not yet.", empty: "Type an answer first.", answer: "Answer", model_answer: "Answer",
   rubric: "Check", self_yes: "I had it", self_no: "Not yet", key_terms: "Key words", word_bank: "Word bank",
   item: "Question {n}", blank: "blank {n}", vocabulary: "Vocabulary", words_count: "{n} words", lexical_senses_count: "{n} lexical senses",
-  finish: "Finish lesson", finished_state: "Finished", english_toggle: "English", finished_announce: "{title}: finished.",
-  unfinished_announce: "{title}: marked unfinished.", anki_lesson: "Anki: this lesson",
+  anki_lesson: "Anki: this lesson",
   anki_cumulative: "Anki: lessons 1–{n}", anki_done: "Anki: {n} cards", anki_empty: "No Anki cards for this lesson yet.",
   next: "Next", previous: "Previous", enlarge: "Enlarge picture", close: "Close", loading: "Opening the course…",
   status_draft: "draft", status_reviewed: "reviewed", status_published: "published",
@@ -34,31 +33,31 @@ const UI_DEFAULTS = {
   aspect_hint: "Almost! Aspect?", lookalike_warning: "Latin letters ({chars}) were replaced by Cyrillic ones.",
   latin_warning: "Latin letters: {chars}. Switch the keyboard layout?", pronunciation: "Pronunciation",
   stepper: "Steps", step_read: "Read {n}", step_exercises: "Workbook {n}", step_grammar: "Grammar",
-  step_pensa: "Exercises", step_write: "Write", step_reread: "Re-read", step_anki: "Anki", step_done: "Done",
-  step_mark: "Step done", step_marked: "Done", step_next: "Next: {step}", continue_step: "{lesson} · {step}",
-  export_timing: "Export timing (JSON)", words_with_history: "Words with a history", note_en: "Note (English)",
+  step_pensa: "Exercises", step_write: "Write", step_reread: "Re-read", step_anki: "Anki",
+  words_with_history: "Words with a history", note_en: "Note (English)",
   afterword: "Afterword", whats_next: "What next", napishi: "Write", napishi_draft: "Your text",
-  napishi_rewrite: "Corrected version", napishi_mark: "Mark one or two of your own errors and rewrite those sentences below.",
-  napishi_typical: "Typical errors", my_error: "I did this", model_answers: "Model answers",
+  napishi_rewrite: "Corrected version", napishi_mark: "Choose one or two of your sentences and write corrected versions of them below.",
+  napishi_typical: "Typical errors", model_answers: "Model answers",
   copy_feedback: "Copy for feedback", copied: "Copied.", copy_failed: "Could not copy. Select the text below and copy it yourself.",
   feedback_task: "Task", feedback_text: "Learner's text", feedback_rewrite: "Learner's corrected version",
   feedback_prompt: "You are an experienced language teacher. Correct the learner's text below: rewrite it correctly with as few changes as possible, list each error as wrong → right with a short explanation of the rule, say what is good, and give one short exercise on the most important error.",
   words_typed: "{n} words", ex_type_okonchaniya: "Endings", ex_type_preobrazovanie: "Transform",
   ex_type_podstanovka: "Substitute", ex_type_otvet: "Answer", ex_type_soedini: "Join", ex_type_rasstav: "Word order",
-  ex_type_napishi: "Write", timing_summary: "Time per chapter", timing_total: "Total:", minutes: "{n} min",
+  ex_type_napishi: "Write",
   anki_include_known: "Include words I already know",
   custom: "custom", families: "Word families",
   family_non_compositional: "The meaning cannot be predicted from the parts.", reveal_english: "English meaning",
   vocabulary_knew: "Knew it", vocabulary_context: "Got it from context", vocabulary_no: "No",
   vocabulary_export: "Export self-check (JSON)", chapters: "Chapters", back_to_chapter: "Back to the chapter",
-  back_to_exercise: "Back to the exercise", no_exercises: "This chapter has no workbook exercises.",
+  back_to_exercise: "Back to the exercise", back_to_grammar: "Back to the grammar", back_to_place: "Back to where you were",
+  no_exercises: "This chapter has no workbook exercises.",
   open_workbook: "Workbook for this chapter",
-  gloss_keys: "Use Left and Right arrow keys to move between words; Enter or Space opens a gloss; Escape closes it."
+  gloss_keys: "Use Left and Right arrow keys to move between words; Enter or Space opens a gloss; Tab moves to its link, if it has one; Escape closes it."
 };
 const PENSA_HINTS_EN = {
   A: "Change each sentence as in the example.",
   B: "Fill each gap with a word from the list. Watch the mutation.",
-  C: "Answer from the story. Write, or say it aloud and then press Show."
+  C: "Answer from the story aloud, then press Show answer."
 };
 const POS_EN = {
   noun: "n.", verb: "v.", adjective: "adj.", adverb: "adv.", preposition: "prep.", conjunction: "conj.",
@@ -68,8 +67,8 @@ const POS_EN = {
 
 const state = {
   baseUrl: null, course: null, lessons: new Map(), lexicon: undefined, current: null,
-  english: false, notesHidden: false, oral: false, pensa: new Map(), activeField: null, view: null,
-  index: null, indexEntry: null, rereadView: null, book: "chapter", navBook: null, known: undefined
+  notesHidden: false, oral: false, drafts: new Map(), activeField: null, view: null,
+  index: null, indexEntry: null, rereadView: null, book: "chapter", navBook: null, known: undefined, primer: null
 };
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -114,11 +113,11 @@ function setting(name, legacy) {
   const own = store(courseKey(name));
   return own !== null ? own : (legacy ? store(legacy) : null);
 }
-const pendingProgress = new Map();
+const pendingRecords = new Map();
 function readJSONStore(name, fallback = {}) {
   let data;
   try { data = JSON.parse(store(courseKey(name)) || "null") ?? fallback; } catch { data = fallback; }
-  for (const { path, value } of pendingProgress.get(courseKey(name))?.values() || []) {
+  for (const { path, value } of pendingRecords.get(courseKey(name))?.values() || []) {
     if (name === "workbook") {
       const record = data[path[0]] ||= { skipped: {}, items: {} };
       record.skipped ||= {}; record.items ||= {};
@@ -133,17 +132,17 @@ function readJSONStore(name, fallback = {}) {
 }
 function writeJSONStore(name, value) { store(courseKey(name), JSON.stringify(value), false); }
 
-// Progress and draft writes retain only local edits, including deletion tombstones.
+// Workbook and draft writes retain only local edits, including deletion tombstones.
 // Overlay them on fresh storage so other tabs' unrelated additions/removals survive.
-function writeProgress(name, changes) {
+function writeRecords(name, changes) {
   const key = courseKey(name);
-  if (!pendingProgress.has(key)) pendingProgress.set(key, new Map());
-  const pending = pendingProgress.get(key);
+  if (!pendingRecords.has(key)) pendingRecords.set(key, new Map());
+  const pending = pendingRecords.get(key);
   for (const [path, value] of changes) pending.set(JSON.stringify(path), { path, value });
   const all = readJSONStore(name);
   try {
     localStorage.setItem(`illustrated-input:${key}`, JSON.stringify(all));
-    pendingProgress.delete(key);
+    pendingRecords.delete(key);
   } catch { /* field changes remain pending for this page session */ }
 }
 
@@ -155,8 +154,7 @@ function uiLangOfCourse() { return state.course?.ui_lang || targetLang(); }
 const UI_ALIASES = {
   contents: ["course_contents"], lesson: ["chapter"], pensa: ["exercises"], grammar_note_en: ["nodyn"],
   retry: ["try_again"], accent_hint: ["almost_circumflex"], self_yes: ["self_check_yes"], self_no: ["self_check_no"],
-  finished_state: ["finished"], anki_lesson: ["anki"],
-  english_toggle: [], nav_lessons: ["course_contents"]
+  anki_lesson: ["anki"], nav_lessons: ["course_contents"]
 };
 function courseStrings(lang) {
   const table = state.course?.ui_strings;
@@ -175,21 +173,15 @@ function format(text, vars) {
   if (vars?.n !== undefined) out = out.replace(/(\d\s*[–-]\s*)N\b/, `$1${vars.n}`);
   return out;
 }
-// Interface string: the course's target-language string unless English is toggled,
-// then the course's English string, then the built-in English default.
-function tl(key, vars) {
-  const target = state.english ? undefined : lookup(courseStrings(uiLangOfCourse()), key);
-  if (target !== undefined) return [format(target, vars), uiLangOfCourse()];
-  const english = lookup(courseStrings("en"), key);
-  return [format(english ?? UI_DEFAULTS[key] ?? key, vars), "en"];
-}
-function t(key, vars) { return tl(key, vars)[0]; }
-function bare(text) { return String(text).replace(/^\s*✓\s*/, ""); }
+// Interface string: the course's English string, else the built-in English default.
+// [text, lang] pairs keep the lang attribute explicit beside target-language content.
+function t(key, vars) { return format(lookup(courseStrings("en"), key) ?? UI_DEFAULTS[key] ?? key, vars); }
+function tl(key, vars) { return [t(key, vars), "en"]; }
 function ui(tag, key, props = {}, vars) {
   const [text, lang] = tl(key, vars);
   return h(tag, { ...props, lang }, text);
 }
-// Course-language label regardless of the English toggle (for Anki card text).
+// Course-language label for exported content (Anki card text, the feedback request).
 function courseString(key, vars) {
   return format(lookup(courseStrings(uiLangOfCourse()), key) ?? UI_DEFAULTS[key] ?? key, vars);
 }
@@ -266,18 +258,20 @@ function stressOn(lesson = state.current) {
 // text as it is added; the stored data keeps its stress. Turning the toggle on
 // re-renders, and the observer then leaves the new text alone.
 const ACUTE_RE = /\u0301/g;
+const STRESS_KEPT = ".bridge-language, .stress-kept";
 function stressHiddenEverywhere() {
   const config = stressConfig();
   return Boolean(config?.strip_everywhere) && !stressOn(state.current || null);
 }
 function stripStressNodes(root) {
-  // A target-language display preference must not alter a known-language reference.
-  if ((root.nodeType === Node.TEXT_NODE ? root.parentElement : root)?.closest?.(".bridge-language")) return;
+  // A target-language display preference must not alter a known-language reference, nor
+  // the primer, which teaches stress (STRESS_KEPT).
+  if ((root.nodeType === Node.TEXT_NODE ? root.parentElement : root)?.closest?.(STRESS_KEPT)) return;
   if (root.nodeType === Node.TEXT_NODE) { if (root.nodeValue.includes(ACUTE)) root.nodeValue = root.nodeValue.replace(ACUTE_RE, ""); return; }
   if (root.nodeType !== Node.ELEMENT_NODE) return;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   let node;
-  while ((node = walker.nextNode())) if (!node.parentElement?.closest(".bridge-language") && node.nodeValue.includes(ACUTE)) node.nodeValue = node.nodeValue.replace(ACUTE_RE, "");
+  while ((node = walker.nextNode())) if (!node.parentElement?.closest(STRESS_KEPT) && node.nodeValue.includes(ACUTE)) node.nodeValue = node.nodeValue.replace(ACUTE_RE, "");
 }
 function installStressStripper() {
   if (typeof MutationObserver === "undefined") return;
@@ -380,7 +374,7 @@ function toast(message, lang) {
 
 // ------------------------------------------------------------------ Russian text helpers
 // DOM-free; exported for tests as globalThis.IllustratedReader. Answer checking itself is
-// core.js's Core.ru; stripStress (with its offset map), the stepper and the timing export
+// core.js's Core.ru; stripStress (with its offset map) and the stepper
 // are candidates for core.js (docs/reader-ru-notes.md §4).
 
 const ACUTE = "\u0301";
@@ -408,7 +402,7 @@ function latinLetters(value) { return [...new Set(String(value ?? "").match(/[A-
 
 // Answer checking for Russian is core.js's (Core.ru: normalise, foldYo, fixLookalikes,
 // checkResponse = the §8.3 ladder). The reader adds only what core does not hold:
-// the forms table with normalised keys, and lexeme → forms for key-term ticks.
+// the forms table with normalised keys, and lexeme → forms for key-term matches.
 function formsTable(lesson, ru) {
   const table = {};
   for (const [token, value] of Object.entries(lesson?.answer_forms || {})) table[ru.normalise(token)] = value;
@@ -464,7 +458,7 @@ function knownList(baseline, plan) {
 
 // ------------------------------------------------------------------ chapter steps (design §9)
 
-const STEP_KINDS = ["read", "exercises", "grammar", "pensa", "write", "workbook", "reread", "anki", "done"];
+const STEP_KINDS = ["read", "exercises", "grammar", "pensa", "write", "workbook", "reread", "anki"];
 
 // The workbook is a separate book (as LLPSI's Exercitia): a chapter is its story, grammar
 // and Pensa, and the section exercises live on #<lesson>/workbook, reached from the
@@ -476,6 +470,14 @@ function exerciseBook(course) {
 function hasWorkbook(lesson, course, core = globalThis.IllustratedCore) {
   return core.storySections(lesson).some((section, i) => sectionExercises(lesson, section, i).length);
 }
+// Course-index view of the same rule: built course.json entries carry `workbook` (build.mjs
+// computes it with hasWorkbook). Raw Books data in dev serve has no flag at all; there every
+// available chapter of an exercise-book course is assumed to have one.
+function entryHasWorkbook(entry, course = state.course) {
+  if (!exerciseBook(course) || !available(entry)) return false;
+  return Object.hasOwn(entry, "workbook") ? entry.workbook === true : true;
+}
+function courseHasWorkbooks() { return entries().some((entry) => entryHasWorkbook(entry)); }
 function isWorkbookStep(stepId) { return stepId === "workbook" || /^ex-\d+$/.test(String(stepId || "")); }
 
 function isWorkbookExercise(exercise) { return Boolean(exercise && (exercise.section_id || exercise.type || exercise.obrazec)); }
@@ -526,43 +528,8 @@ function buildSteps(lesson, { core = globalThis.IllustratedCore, course = null, 
   if (pensa && Object.keys(pensa).length && hasPensaItems) steps.push({ id: "pensa", kind: "pensa" });
   if (napishiOf(lesson, sections)) steps.push({ id: "write", kind: "write" });
   if (book && hasWorkbook(lesson, course, core)) steps.push({ id: "workbook", kind: "workbook" });
-  steps.push({ id: "reread", kind: "reread" }, { id: "anki", kind: "anki" }, { id: "done", kind: "done" });
+  steps.push({ id: "reread", kind: "reread" }, { id: "anki", kind: "anki" });
   return steps;
-}
-
-// The first step not ticked (the "done" step counts as ticked when the lesson is complete).
-function nextStep(steps, ticks = {}, complete = false) {
-  return steps.find((step) => !(ticks[step.id] || (step.id === "done" && complete))) || null;
-}
-
-// Per-step time in milliseconds, keyed by lesson then step; "_other" collects time on
-// the lesson outside any step region (header, stepper, toolbar).
-function addTime(timing, lessonId, stepId, ms, now = new Date().toISOString()) {
-  const lesson = timing[lessonId] ||= { steps: {}, first: now, last: now };
-  lesson.steps[stepId] = (lesson.steps[stepId] || 0) + ms;
-  lesson.last = now;
-  return timing;
-}
-
-function timingExport({ course, entries = [], timing = {}, steps = {}, workbook = {}, completed = new Set(), labels = {}, now = new Date().toISOString(), idleMinutes = 10 }) {
-  const ids = [...new Set([...entries.map((entry) => entry.id), ...Object.keys(timing), ...Object.keys(steps)])];
-  const lessons = ids.filter((id) => timing[id] || steps[id] || workbook[id]).map((id) => {
-    const entry = entries.find((item) => item.id === id) || {};
-    const record = timing[id] || { steps: {} };
-    const stepIds = [...new Set([...(labels[id] || []).map((step) => step.id), ...Object.keys(record.steps || {}), ...Object.keys(steps[id] || {})])];
-    const total = Object.values(record.steps || {}).reduce((sum, ms) => sum + ms, 0);
-    return {
-      id, order: entry.order ?? null, title: entry.title ?? null, completed: completed.has(id),
-      first_active: record.first ?? null, last_active: record.last ?? null,
-      total_ms: total, total_minutes: Math.round(total / 600) / 100,
-      steps: stepIds.map((stepId) => ({
-        id: stepId, ms: record.steps?.[stepId] || 0, minutes: Math.round((record.steps?.[stepId] || 0) / 600) / 100,
-        ticked_at: steps[id]?.[stepId] || null
-      })),
-      workbook: workbook[id] || null
-    };
-  });
-  return { course_id: course?.id ?? null, course_title: course?.title ?? null, exported_at: now, idle_cutoff_minutes: idleMinutes, lessons };
 }
 
 // ------------------------------------------------------------------ course
@@ -574,28 +541,6 @@ function available(entry) {
   return Boolean(entry.path || entry.file) && (explicitPublication ? entry.published === true : entry.status !== "planned");
 }
 function entryPath(entry) { return entry.path || entry.file || `lessons/${entry.id}.json`; }
-function completedKey() { return `illustrated-input:${state.course?.id || "course"}:completed`; }
-const sessionCompleted = new Map();
-function completed() {
-  const key = completedKey();
-  const done = Core.readCompleted(safeStorage(), key);
-  for (const [lessonId, on] of sessionCompleted.get(key) || []) {
-    if (on) done.add(lessonId); else done.delete(lessonId);
-  }
-  return done;
-}
-function setCompletion(lessonId, on) {
-  const key = completedKey();
-  if (!sessionCompleted.has(key)) sessionCompleted.set(key, new Map());
-  sessionCompleted.get(key).set(lessonId, on);
-  const done = completed();
-  // Overlay only unsaved lesson changes on fresh storage, preserving other tabs'
-  // additions and removals while writes fail and when persistence recovers.
-  try {
-    window.localStorage.setItem(key, JSON.stringify([...done]));
-    sessionCompleted.delete(key);
-  } catch { /* pending changes remain usable for this session */ }
-}
 function safeStorage() {
   try { return window.localStorage; } catch { return { getItem: () => null, setItem: () => {} }; }
 }
@@ -635,13 +580,7 @@ function partOf(lessonOrEntry) {
 
 function applyChrome() {
   const course = state.course;
-  const hasStrings = Boolean(course.ui_strings);
-  document.documentElement.lang = hasStrings && !state.english ? uiLangOfCourse() : "en";
-  $("#english-toggle").hidden = !hasStrings;
-  const toggleLabel = lookup(courseStrings(state.english ? "en" : uiLangOfCourse()), "english_toggle");
-  $("#english-toggle").textContent = toggleLabel || "English";
-  $("#english-toggle").lang = toggleLabel && state.english ? uiLangOfCourse() : "en";
-  $("#english-toggle").setAttribute("aria-pressed", String(state.english));
+  document.documentElement.lang = "en";
   for (const el of document.querySelectorAll("[data-ui]")) {
     const [text, lang] = tl(el.dataset.ui);
     el.textContent = text; el.lang = lang;
@@ -660,32 +599,22 @@ function applyChrome() {
   $("#brand-title").textContent = course.title || "Illustrated Input";
   $("#brand-title").lang = targetLang();
   $("#intro-link").hidden = !introText();
+  $("#primer-link").hidden = !primerPath();
+  if ($("#grammar-ref-link")) $("#grammar-ref-link").hidden = !grammarReferenceAvailable();
+  $("#primer-link").textContent = primerTitle();
   if ($("#next-link")) $("#next-link").hidden = !whatsNext();
   renderCourseSwitch();
   renderNav();
 }
 
-function progressNumbers() {
-  const done = completed();
-  const all = entries();
-  const count = all.filter((entry) => done.has(entry.id)).length;
-  return { count, total: all.length, pct: all.length ? Math.round((count / all.length) * 100) : 0 };
-}
-
 function lessonLabel(order) { return `${t("lesson")} ${order}`; }
 
 function renderNav() {
-  const done = completed();
-  const { count, total, pct } = progressNumbers();
-  $("#progress-count").textContent = `${count} / ${total}`;
-  $(".progress-fill").style.width = `${pct}%`;
-  $(".progress-track").setAttribute("aria-valuenow", String(pct));
-  $(".progress-track").setAttribute("aria-valuetext", `${count} / ${total}`);
   const nav = $("#lesson-nav");
   nav.setAttribute("aria-label", t("nav_lessons"));
   // Two books in the course bar: chapters and their workbook. The list follows the open
   // book until a tab is chosen; the tabs only switch the list, they do not navigate.
-  const books = exerciseBook(state.course);
+  const books = courseHasWorkbooks();
   const navBook = books ? state.navBook || (state.view === "lesson" ? state.book : "chapter") : "chapter";
   const switcher = $("#book-switch");
   const focusedBook = switcher.contains(document.activeElement) ? document.activeElement.dataset.book : null;
@@ -697,21 +626,25 @@ function renderNav() {
     if (focusedBook) switcher.querySelector(`[data-book="${focusedBook}"]`)?.focus({ preventScroll: true });
   }
   const suffix = navBook === "workbook" ? "/workbook" : "";
-  nav.replaceChildren(...parts().map((part) => h("section", { class: "nav-part" },
+  const primerRow = primerPath() && !suffix ? h("ol", { class: "lesson-list nav-primer" }, h("li", null,
+    h("a", { class: "lesson-link", href: "#primer", "aria-current": state.view === "primer" ? "page" : null },
+      h("span", { class: "lesson-number", "aria-hidden": "true" }, "0"),
+      h("span", { class: "lesson-name primer-entry-title", lang: "en" }, primerTitle())))) : null;
+  nav.replaceChildren(...[primerRow].filter(Boolean), ...parts().map((part) => h("section", { class: "nav-part" },
     part.number !== "" ? h("h2", { class: "nav-part-title" },
       h("span", { lang: tl("part")[1] }, `${t("part")} ${part.number}`),
       part.title ? h("span", { lang: targetLang() }, ` · ${part.title}`) : null) : null,
     h("ol", { class: "lesson-list" }, part.members.map(({ entry, order }) => {
       const isCurrent = state.current?.id === entry.id && state.view === "lesson" && (!books || state.book === navBook);
-      const finished = done.has(entry.id);
       const inner = [
         h("span", { class: "lesson-number", "aria-hidden": "true" }, pad(order)),
-        h("span", { class: "lesson-name", lang: targetLang() }, entry.title || entry.id),
-        finished ? h("span", { class: "lesson-check" }, h("span", { "aria-hidden": "true" }, "✓"), h("span", { class: "visually-hidden", lang: tl("finished_state")[1] }, bare(t("finished_state")))) : null
+        h("span", { class: "lesson-name", lang: targetLang() }, entry.title || entry.id)
       ];
       if (!available(entry)) {
         return h("li", null, h("span", { class: "lesson-link planned" }, inner, ui("span", "planned", { class: "visually-hidden" })));
       }
+      // The workbook list links only chapters that have a workbook.
+      if (suffix && !entryHasWorkbook(entry)) return h("li", null, h("span", { class: "lesson-link planned" }, inner));
       return h("li", null, h("a", { class: "lesson-link", href: `#${encodeURIComponent(entry.id)}${suffix}`, "aria-current": isCurrent ? "page" : null }, inner));
     })))));
 }
@@ -722,11 +655,10 @@ function introText() { return state.course?.intro_en; }
 function introSeenKey() { return `${state.course.id}:intro-seen`; }
 function whatsNext() { return state.course?.whats_next || (state.course?.whats_next_path ? { path: state.course.whats_next_path } : null); }
 
-const VIEWS = ["intro", "overview", "lesson", "whats-next"];
+const VIEWS = ["intro", "overview", "lesson", "whats-next", "primer", "grammar-reference"];
 function showView(name) {
   closeGloss();
   if (name !== "lesson") stopChapterAudio();
-  if (state.view === "lesson" && name !== "lesson") stopStepTimer();
   state.view = name;
   for (const id of VIEWS) if ($(`#${id}`)) $(`#${id}`).hidden = id !== name;
   $("#loading").hidden = true; $("#error").hidden = true;
@@ -735,6 +667,16 @@ function showView(name) {
 
 let firstRoute = true;
 let routeSeq = 0;
+/** Every handled navigation, including ones that only scroll the open lesson, makes any
+ * view still loading (primer, grammar reference, another lesson) stale; its loading
+ * indicator goes with it. The next view shows its own. */
+function invalidatePendingViews() {
+  routeSeq++;
+  $("#loading").hidden = true;
+}
+/** A lazily loaded view renders only if no navigation happened meanwhile and the URL
+ * still names it. */
+const routeCurrent = (seq, hash) => seq === routeSeq && decodeURIComponent(location.hash.slice(1)) === hash;
 async function route() {
   const seq = ++routeSeq;
   const hash = decodeURIComponent(location.hash.slice(1));
@@ -742,6 +684,8 @@ async function route() {
   firstRoute = false;
   if (hash === "intro" && introText()) return showIntro(focus);
   if (hash === "whats-next" && whatsNext()) return showWhatsNext(focus);
+  if (hash === "primer" && primerPath()) return showPrimer(focus, seq);
+  if (hash === "grammar-reference" && grammarReferenceAvailable()) return showGrammarReference(focus, seq);
   if (!hash && introText() && !store(introSeenKey())) return showIntro(false);
   const [lessonHash, stepHash] = hash.split("/");
   const entry = entries().find((item) => item.id === lessonHash);
@@ -767,6 +711,13 @@ function courseCredits() {
       credit.license ? ` · ${credit.license}` : null)));
 }
 
+// The reader's own suggestion for re-reading, under the course's "How to read this book".
+function readingPasses() {
+  return h("aside", { class: "reading-passes", lang: "en" },
+    h("h2", null, "Reading a chapter more than once"),
+    h("p", null, "Read each chapter first with its margin notes. If the chapter has a recording, listen next while you follow the text. Then re-read it with Hide notes on: the notes and underlines go and the page is plain text."));
+}
+
 function showIntro(focus) {
   const text = introText();
   const paragraphs = Array.isArray(text) ? text : String(text).split(/\n\s*\n/);
@@ -785,7 +736,7 @@ function showIntro(focus) {
     }
     return h("p", null, block);
   });
-  const done = () => {
+  const begin = () => {
     store(introSeenKey(), "1");
     if (location.hash === "#contents") route(); else location.hash = "contents";
   };
@@ -793,8 +744,8 @@ function showIntro(focus) {
     h("div", { class: "intro-card", lang: "en" },
       h("p", { class: "eyebrow", lang: targetLang() }, state.course.title || ""),
       h("h1", { id: "intro-title" }, state.course.intro_title_en || "How to read this book"),
-      body, courseCredits(),
-      h("div", { class: "intro-actions" }, ui("button", "start", { class: "button primary", type: "button", onclick: done })))
+      body, readingPasses(), courseCredits(),
+      h("div", { class: "intro-actions" }, ui("button", "start", { class: "button primary", type: "button", onclick: begin })))
   );
   showView("intro");
   document.title = `${state.course.intro_title_en || "How to read this book"} · ${state.course.title}`;
@@ -845,6 +796,152 @@ async function showWhatsNext(focus) {
   if (focus) focusHeading("#whats-next-title");
 }
 
+// ------------------------------------------------------------------ Sounds and letters primer
+
+// course.primer_path (always primer.json; build.mjs validates the shape). Fetched on first
+// use; until then entry points carry the default title.
+function primerPath() { return typeof state.course?.primer_path === "string" && state.course.primer_path ? state.course.primer_path : null; }
+// The title comes from the page once loaded, else from the built course (primer_title_en),
+// else the default: the primer itself is fetched only when the reader opens it.
+function primerTitle() {
+  const shipped = typeof state.course?.primer_title_en === "string" && state.course.primer_title_en.trim() ? state.course.primer_title_en.trim() : null;
+  return state.primer?.title_en || shipped || "Sounds and letters";
+}
+let primerLoad = null;
+function loadPrimer() {
+  if (!primerLoad || primerLoad.course !== state.course) {
+    const promise = loadJSON(resolve(primerPath())).then((data) => { state.primer = data; return data; });
+    primerLoad = { course: state.course, promise };
+    promise.catch(() => { if (primerLoad?.promise === promise) primerLoad = null; });
+  }
+  return primerLoad.promise;
+}
+
+async function showPrimer(focus, seq = routeSeq) {
+  if (state.view !== "primer") $("#loading").hidden = false;
+  let primer;
+  try { primer = await loadPrimer(); } catch (error) { if (routeCurrent(seq, "primer")) showError(error); return; }
+  if (!routeCurrent(seq, "primer")) return;
+  const lang = targetLang();
+  const sections = Array.isArray(primer.sections) ? primer.sections.filter((section) => section && typeof section === "object") : [];
+  // Ids are namespaced per kind (primer-section-, primer-heading-, primer-practice-), so no
+  // authored id can reach the page's own ids or another kind's. The build limits ids to
+  // [A-Za-z0-9_-]; raw dev data with other characters is made safe here.
+  const idPart = (value) => String(value ?? "").replace(/[^A-Za-z0-9_-]/g, "_");
+  const sectionId = (section, i) => `primer-section-${idPart(section.id ?? i)}`;
+  const headingId = (section, i) => `primer-heading-${idPart(section.id ?? i)}`;
+  const jump = (id) => (event) => {
+    event.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  };
+  const table = (spec) => {
+    if (!spec || !Array.isArray(spec.rows)) return null;
+    const target = new Set(Array.isArray(spec.target_columns) ? spec.target_columns : []);
+    const cellLang = (c) => (target.has(c) ? lang : "en");
+    return tableFrame(h("table", { class: "grammar-table primer-table" },
+      spec.caption_en ? h("caption", { lang: "en" }, spec.caption_en) : null,
+      Array.isArray(spec.header) ? h("thead", null, h("tr", null, spec.header.map((cell, c) => h("th", { scope: "col", lang: cellLang(c) }, cell)))) : null,
+      h("tbody", null, spec.rows.map((row) => h("tr", null, (Array.isArray(row) ? row : []).map((cell, c) => h("td", { lang: cellLang(c) }, cell)))))), spec.caption_en || "Table");
+  };
+  // Practice items keep a stable id from their own `id`: voice drills will attach audio there.
+  const practice = (items) => Array.isArray(items) && items.length ? h("ul", { class: "primer-practice" }, items.map((item) => h("li", {
+    id: `primer-practice-${idPart(item?.id)}`, "data-practice-id": item?.id ?? null },
+    h("span", { class: "primer-practice-text", lang }, item?.text ?? ""),
+    item?.en ? h("span", { class: "primer-practice-en", lang: "en" }, ` — ${item.en}`) : null,
+    item?.note_en ? h("span", { class: "primer-practice-note", lang: "en" }, ` (${item.note_en})`) : null))) : null;
+  $("#primer").replaceChildren(
+    h("div", { class: "intro-card primer-card stress-kept", lang: "en" },
+      h("p", { class: "eyebrow", lang }, state.course.title || ""),
+      h("h1", { id: "primer-title" }, primerTitle()),
+      primer.lead_en ? h("p", { class: "primer-lead" }, primer.lead_en) : null,
+      sections.length > 1 ? h("nav", { class: "primer-toc", "aria-label": "Sections" }, h("ol", null, sections.map((section, i) =>
+        h("li", null, h("a", { href: "#primer", onclick: jump(sectionId(section, i)) }, section.heading_en || section.id || ""))))) : null,
+      sections.map((section, i) => h("section", { class: "primer-section", id: sectionId(section, i), "aria-labelledby": headingId(section, i) },
+        h("h2", { id: headingId(section, i), tabindex: "-1" }, section.heading_en || ""),
+        (Array.isArray(section.paragraphs_en) ? section.paragraphs_en : []).map((text) => h("p", null, text)),
+        table(section.table),
+        practice(section.practice))),
+      h("div", { class: "intro-actions" }, ui("a", "contents", { class: "button secondary", href: "#contents" })))
+  );
+  showView("primer");
+  $("#primer-link").textContent = primerTitle();
+  renderNav();
+  document.title = `${primerTitle()} · ${state.course.title}`;
+  window.scrollTo(0, 0);
+  if (focus) focusHeading("#primer-title");
+}
+
+// ------------------------------------------------------------------ grammar reference
+
+// One page listing every published chapter's grammar title and rule line; each entry opens
+// to its tables and links to the chapter's grammar card. Built bundles ship the data as
+// course.grammar_index_path (build.mjs, scripts/lib/grammar-index.mjs). Raw Books data (dev
+// serve, no shipped workbook flags) has no index: the page then reads the lessons themselves.
+function builtCourse() { return entries().some((entry) => typeof entry.workbook === "boolean"); }
+function grammarIndexPath() { return typeof state.course?.grammar_index_path === "string" && state.course.grammar_index_path ? state.course.grammar_index_path : null; }
+function grammarReferenceAvailable() { return Boolean(grammarIndexPath()) || (!builtCourse() && entries().some(available)); }
+let grammarIndexLoad = null;
+function loadGrammarIndex() {
+  if (!grammarIndexLoad || grammarIndexLoad.course !== state.course) {
+    const course = state.course;
+    const promise = grammarIndexPath()
+      ? loadJSON(resolve(grammarIndexPath()))
+      : Promise.all(entries().filter(available).map((entry, i) => loadJSON(resolve(entryPath(entry)))
+        .then((lesson) => grammarIndexChapter(lesson, entry, entryOrder(entry, entries().indexOf(entry)))).catch(() => null)))
+        .then((chapters) => ({ chapters: chapters.filter(Boolean) }));
+    grammarIndexLoad = { course, promise };
+    promise.catch(() => { if (grammarIndexLoad?.promise === promise) grammarIndexLoad = null; });
+  }
+  return grammarIndexLoad.promise;
+}
+// The same normalisation as scripts/lib/grammar-index.mjs (kept DOM-free).
+function grammarIndexChapter(lesson, entry, order) {
+  let grammar = lesson?.grammar || lesson?.grammar_observation;
+  if (!grammar) return null;
+  if (typeof grammar === "string") grammar = { rule_cy: grammar };
+  const text = (value) => (typeof value === "string" && value.trim() ? value.trim() : null);
+  const title = text(grammar.title_cy) || text(grammar.title);
+  const rule = text(grammar.rule_cy) || text(grammar.rule) || text(grammar.target_language);
+  const tables = (Array.isArray(grammar.tables) ? grammar.tables : []).filter((table) => table && Array.isArray(table.rows))
+    .map((table) => ({ ...(table.caption ? { caption: table.caption } : {}), ...(Array.isArray(table.header) ? { header: table.header } : {}), rows: table.rows }));
+  if (!title && !rule && !tables.length) return null;
+  return { id: entry.id, order, title: lesson.title || entry.title || entry.id, ...(title ? { grammar_title: title } : {}), ...(rule ? { rule } : {}), tables };
+}
+
+async function showGrammarReference(focus, seq = routeSeq) {
+  if (state.view !== "grammar-reference") $("#loading").hidden = false;
+  let index;
+  try { index = await loadGrammarIndex(); } catch (error) { if (routeCurrent(seq, "grammar-reference")) showError(error); return; }
+  if (!routeCurrent(seq, "grammar-reference")) return;
+  const lang = targetLang();
+  const published = new Map(entries().filter(available).map((entry) => [entry.id, entry]));
+  const chapters = (Array.isArray(index?.chapters) ? index.chapters : []).filter((chapter) => chapter && published.has(chapter.id))
+    .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+  $("#grammar-reference").replaceChildren(
+    h("div", { class: "intro-card grammar-ref-card", lang: "en" },
+      h("p", { class: "eyebrow", lang }, state.course.title || ""),
+      h("h1", { id: "grammar-reference-title" }, "Grammar reference"),
+      h("p", { class: "grammar-ref-lead" }, "Each chapter's grammar point in one place. Open a chapter for its tables."),
+      chapters.length ? h("ol", { class: "grammar-ref-list" }, chapters.map((chapter) => h("li", { class: "grammar-ref-item", id: `grammar-ref-${String(chapter.id).replace(/[^\w-]/g, "-")}` },
+        h("details", null,
+          h("summary", null,
+            h("span", { class: "grammar-ref-chapter" }, h("span", { class: "chapter-number", lang: "en" }, `${lessonLabel(chapter.order)} · `), h("span", { lang }, chapter.title || "")),
+            chapter.grammar_title ? h("span", { class: "grammar-ref-title", lang }, chapter.grammar_title) : null,
+            chapter.rule ? h("span", { class: "grammar-ref-rule", lang }, chapter.rule) : null),
+          h("div", { class: "grammar-ref-body grammar" },
+            (Array.isArray(chapter.tables) ? chapter.tables : []).map((table) => renderGrammarTable(table)),
+            h("p", { class: "grammar-ref-open" }, h("a", { href: `#${encodeURIComponent(chapter.id)}/grammar-card` },
+              `Open the grammar of ${lessonLabel(chapter.order)}`, h("span", { "aria-hidden": "true" }, " →")))))))) 
+        : h("p", null, "No chapter has a grammar note yet."),
+      h("div", { class: "intro-actions" }, ui("a", "contents", { class: "button secondary", href: "#contents" })))
+  );
+  showView("grammar-reference");
+  renderNav();
+  document.title = `Grammar reference · ${state.course.title}`;
+  window.scrollTo(0, 0);
+  if (focus) focusHeading("#grammar-reference-title");
+}
+
 // Per-Часть afterword (English, optional, collapsed; design §2.4).
 function renderAfterword(part) {
   const source = part?.source;
@@ -857,62 +954,53 @@ function renderAfterword(part) {
 
 // ------------------------------------------------------------------ overview
 
+// "Continue" reopens the last chapter opened; with none yet, "Start" opens the first.
 function continueTarget() {
-  const done = completed();
   const list = entries().filter(available);
-  const last = store(`${state.course.id}:last-lesson`);
-  const lastIndex = list.findIndex((entry) => entry.id === last);
-  if (lastIndex >= 0 && !done.has(list[lastIndex].id)) return list[lastIndex];
-  const after = list.slice(Math.max(lastIndex, 0)).find((entry) => !done.has(entry.id));
-  return after || list.find((entry) => !done.has(entry.id)) || list[0];
+  const last = list.find((entry) => entry.id === store(`${state.course.id}:last-lesson`));
+  return last ? { entry: last, resumed: true } : list[0] ? { entry: list[0], resumed: false } : null;
 }
 
 function showOverview(focus) {
-  stopStepTimer(); // save the time so far before the summary reads it
   const course = state.course;
-  const done = completed();
-  const { count, total, pct } = progressNumbers();
   const target = continueTarget();
-  const targetOrder = target ? entryOrder(target, entries().indexOf(target)) : null;
+  const targetOrder = target ? entryOrder(target.entry, entries().indexOf(target.entry)) : null;
   $("#overview").replaceChildren(...[
     h("header", { class: "overview-header" },
       h("p", { class: "eyebrow", lang: targetLang() }, course.language?.name || ""),
       h("h1", { id: "overview-title", lang: targetLang() }, course.title || ""),
       course.subtitle ? h("p", { class: "overview-subtitle", lang: targetLang() }, course.subtitle) : null),
     h("div", { class: "overview-actions" },
-      target ? h("a", { class: "button primary", id: "continue-link", href: `#${encodeURIComponent(target.id)}` },
-        h("span", { lang: tl(done.size ? "continue" : "start")[1] }, t(done.size ? "continue" : "start")),
-        h("span", { lang: tl("lesson")[1] }, ` · ${lessonLabel(targetOrder)}`)) : null,
+      target ? h("a", { class: "button primary", id: "continue-link", href: `#${encodeURIComponent(target.entry.id)}` },
+        target.resumed ? ui("span", "contents_continue", {}, { n: targetOrder }) : ui("span", "contents_start")) : null,
       introText() ? ui("a", "how_to_read", { class: "button secondary", href: "#intro" }) : null,
-      whatsNext() ? ui("a", "whats_next", { class: "button secondary", href: "#whats-next" }) : null,
-      stepperCourse() ? ui("button", "export_timing", { type: "button", class: "button secondary", onclick: exportTiming }) : null),
+      grammarReferenceAvailable() ? h("a", { class: "button secondary", href: "#grammar-reference", lang: "en" }, "Grammar reference") : null,
+      whatsNext() ? ui("a", "whats_next", { class: "button secondary", href: "#whats-next" }) : null),
     renderDownloads(),
     courseCredits(),
-    stepperCourse() ? timingSummary() : null,
-    h("div", { class: "overview-progress" },
-      h("div", { class: "progress-copy" }, ui("span", "course_progress", { id: "overview-progress-label" }), h("strong", null, `${count} / ${total}`)),
-      h("div", { class: "progress-track", role: "progressbar", "aria-labelledby": "overview-progress-label", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct), "aria-valuetext": `${count} / ${total}` },
-        h("span", { class: "progress-fill", style: `width:${pct}%` }))),
-    h("div", { class: "parts" }, parts().map((part) => h("section", { class: "part" },
+    h("div", { class: "parts" }, primerPath() ? h("section", { class: "part primer-part" },
+      h("ol", { class: "chapter-list" }, h("li", null, h("a", { href: "#primer" },
+        h("span", { class: "chapter-number", "aria-hidden": "true" }, "0"),
+        h("span", { class: "chapter-title primer-entry-title", lang: "en" }, primerTitle()))))) : null,
+      parts().map((part) => h("section", { class: "part" },
       h("h2", { class: "part-title" },
         part.number !== "" ? h("span", { class: "part-number", lang: tl("part")[1] }, `${t("part")} ${part.number}`) : null,
         part.title ? h("span", { class: "part-name", lang: targetLang() }, part.title) : null,
         part.from !== undefined ? h("small", { lang: tl("lessons_range")[1] }, t("lessons_range", { from: part.from, to: part.to })) : null),
       h("ol", { class: "chapter-list" }, part.members.map(({ entry, order }) => {
-        const finished = done.has(entry.id);
         const content = [
           h("span", { class: "chapter-number", "aria-hidden": "true" }, pad(order)),
           h("span", { class: "chapter-title", lang: targetLang() }, entry.title || entry.id),
-          finished ? h("span", { class: "chapter-state done" }, h("span", { "aria-hidden": "true" }, "✓ "), h("span", { lang: tl("finished_state")[1] }, bare(t("finished_state")))) : null,
           !available(entry) ? ui("span", "planned", { class: "chapter-state" }) : null
         ];
-        return h("li", { class: available(entry) ? "" : "is-planned" }, available(entry)
-          ? h("a", { href: `#${encodeURIComponent(entry.id)}` }, content)
-          : h("span", null, content));
+        if (!available(entry)) return h("li", { class: "is-planned" }, h("span", null, content));
+        return h("li", { class: entryHasWorkbook(entry) ? "has-workbook" : null },
+          h("a", { href: `#${encodeURIComponent(entry.id)}` }, content),
+          entryHasWorkbook(entry) ? h("a", { class: "chapter-workbook", href: `#${encodeURIComponent(entry.id)}/workbook`,
+            "aria-label": `${t("workbook")}: ${lessonLabel(order)}`, lang: "en" }, t("workbook")) : null);
       })),
       renderAfterword(part))))
   ].filter(Boolean));
-  if (target && stepperCourse()) updateContinueStep(target, targetOrder);
   showView("overview");
   document.title = course.title || "Illustrated Input";
   renderNav();
@@ -972,7 +1060,14 @@ async function openLesson(entry, focus = true, stepId = null, seq = routeSeq) {
     if (seq !== routeSeq || hash !== location.hash) return;
     state.current = lesson;
     state.rereadView = null;
-    state.book = exerciseBook(state.course) && isWorkbookStep(stepId) ? "workbook" : "chapter";
+    // A workbook URL of a chapter without a workbook (old or shared link) opens the chapter.
+    const wantsWorkbook = exerciseBook(state.course) && isWorkbookStep(stepId);
+    const workbook = wantsWorkbook && hasWorkbook(lesson, state.course, Core);
+    if (wantsWorkbook && !workbook) {
+      history.replaceState(history.state, "", `#${encodeURIComponent(lesson.id)}`);
+      stepId = null;
+    }
+    state.book = workbook ? "workbook" : "chapter";
     state.navBook = null;
     store(`${state.course.id}:last-lesson`, lesson.id);
     renderLesson(lesson);
@@ -981,7 +1076,6 @@ async function openLesson(entry, focus = true, stepId = null, seq = routeSeq) {
     window.scrollTo(0, 0);
     setLessonTitle(lesson);
     if (stepId && enterStep(lesson, stepId)) { /* scrolled */ } else if (focus) focusHeading("#lesson-title");
-    startStepTimer(lesson);
   } catch (error) { if (seq === routeSeq && hash === location.hash) showError(error); }
 }
 
@@ -992,6 +1086,7 @@ function setLessonTitle(lesson) {
 
 function renderLesson(lesson) {
   closeGloss();
+  clearReturn();
   const article = $("#lesson");
   const order = lesson.order ?? lesson._entry?.order;
   const part = partOf(lesson);
@@ -1001,12 +1096,12 @@ function renderLesson(lesson) {
   if (inWorkbook) {
     stopChapterAudio();
     article.replaceChildren(...renderWorkbookBook(lesson, order, part).filter(Boolean));
-    markStepRegions(article, lesson);
     return;
   }
   const lastOfPart = part && part.members.at(-1)?.entry.id === lesson.id;
   article.replaceChildren(...[
     renderLessonHeader(lesson, order, part),
+    renderChapterPreview(lesson),
     renderToolbar(lesson),
     renderChapterAudio(lesson),
     renderStepper(lesson),
@@ -1019,11 +1114,10 @@ function renderLesson(lesson) {
     renderNapishi(lesson),
     renderWorkbookLink(lesson),
     renderVocabulary(lesson),
-    renderFinish(lesson, order),
+    renderAnki(lesson, order),
     lastOfPart ? renderAfterword(part) : null,
     renderPagination(lesson)
   ].filter(Boolean));
-  markStepRegions(article, lesson);
   bindStoryObservers(article);
   scheduleAlign();
 }
@@ -1043,21 +1137,105 @@ function chapterAudioOf(lesson) {
   // Compare the parsed, normalized URL: a raw "prefix/../" must not reach another repository.
   return url.href.startsWith(CHAPTER_AUDIO_PREFIX) && url.href === data.url && !url.search && !url.hash ? data : null;
 }
+// Playback speed is a remembered preference (per course): 0.8x or 1x.
+const AUDIO_RATES = [0.8, 1];
+function audioRate() {
+  const saved = Number(store(courseKey("audio-rate")));
+  return AUDIO_RATES.includes(saved) ? saved : 1;
+}
+function setAudioRate(rate) {
+  if (!AUDIO_RATES.includes(rate)) return;
+  store(courseKey("audio-rate"), String(rate));
+  if (chapterPlayer) {
+    chapterPlayer.audio.defaultPlaybackRate = rate;
+    chapterPlayer.audio.playbackRate = rate;
+  }
+  for (const button of document.querySelectorAll("#lesson .audio-rate")) button.setAttribute("aria-pressed", String(Number(button.dataset.rate) === rate));
+}
+function rateButtons() {
+  const current = audioRate();
+  return h("span", { class: "audio-rates", role: "group", "aria-label": "Playback speed", lang: "en" }, AUDIO_RATES.map((rate) =>
+    h("button", { type: "button", class: "audio-rate", "data-rate": String(rate), "aria-pressed": String(rate === current),
+      onclick: () => setAudioRate(rate) }, `${rate === 1 ? "1" : rate}×`)));
+}
+// Once the chapter has been played, a slim bar stays at the bottom of the screen while the
+// player itself is scrolled out of view: play/pause, back 5 seconds and the speed.
+function miniPlayer(audio) {
+  const play = h("button", { type: "button", class: "mini-play" });
+  const paint = () => {
+    const paused = audio.paused;
+    play.textContent = paused ? "▶" : "❚❚";
+    play.setAttribute("aria-label", paused ? "Play" : "Pause");
+    play.title = play.getAttribute("aria-label");
+  };
+  play.addEventListener("click", () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
+  const back = h("button", { type: "button", class: "mini-back", "aria-label": "Back 5 seconds", title: "Back 5 seconds",
+    onclick: () => { audio.currentTime = Math.max(0, audio.currentTime - 5); } }, "−5 s");
+  const bar = h("div", { class: "mini-player", role: "group", "aria-label": t("listen_chapter"), lang: "en", hidden: true },
+    play, back, h("span", { class: "mini-title", lang: targetLang() }, chapterPlayer?.lesson?.title || ""), h("span", { class: "mini-rates" }));
+  for (const event of ["play", "pause", "ended"]) audio.addEventListener(event, paint);
+  paint();
+  return bar;
+}
+function syncMiniPlayer() {
+  const player = chapterPlayer;
+  if (!player?.bar) return;
+  const hide = !(player.started && !player.inView && state.view === "lesson" && state.book !== "workbook");
+  const focused = hide && !player.bar.hidden && player.bar.contains(document.activeElement) ? document.activeElement : null;
+  player.bar.hidden = hide;
+  // Focus inside the bar moves to the same control on the main player, not to the page.
+  if (focused) {
+    const rate = focused.dataset.rate;
+    const twin = rate ? document.querySelector(`#lesson .chapter-audio-tools .audio-rate[data-rate="${rate}"]`) : null;
+    (twin || player.audio).focus({ preventScroll: true });
+  }
+}
+// The player counts as in view only below the sticky header, and only when most of it shows:
+// a player behind the header is out of reach, so the bar stays.
+function observeChapterAudio() {
+  const player = chapterPlayer;
+  if (!player || !("IntersectionObserver" in window)) return;
+  player.observer?.disconnect();
+  const header = Math.round($(".site-header")?.getBoundingClientRect().height || 0);
+  player.observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) player.inView = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+    syncMiniPlayer();
+  }, { rootMargin: `-${header}px 0px 0px 0px`, threshold: [0, 0.5, 1] });
+  player.observer.observe(player.audio);
+  player.headerHeight = header;
+}
 function renderChapterAudio(lesson) {
   const data = chapterAudioOf(lesson);
   if (chapterPlayer && (chapterPlayer.lesson !== lesson || chapterPlayer.url !== data?.url)) {
     stopChapterAudio();
+    chapterPlayer.observer?.disconnect();
     chapterPlayer = null;
   }
   if (!data) return null;
-  chapterPlayer ||= { lesson, url: data.url, audio: h("audio", { controls: true, preload: "none", src: data.url, class: "chapter-audio-player" }) };
+  if (!chapterPlayer) {
+    const audio = h("audio", { controls: true, preload: "none", src: data.url, class: "chapter-audio-player" });
+    audio.defaultPlaybackRate = audio.playbackRate = audioRate();
+    chapterPlayer = { lesson, url: data.url, audio, started: false, inView: true };
+    const player = chapterPlayer;
+    audio.addEventListener("play", () => { player.started = true; syncMiniPlayer(); });
+    // A new source resets the rate in some browsers; keep the chosen one.
+    audio.addEventListener("loadedmetadata", () => { audio.playbackRate = audioRate(); });
+    player.bar = miniPlayer(audio);
+  }
   const minutes = Number(data.duration_s) > 0 ? Math.max(1, Math.round(Number(data.duration_s) / 60)) : null;
-  return h("section", { class: "chapter-audio", "aria-labelledby": "chapter-audio-label" },
+  chapterPlayer.bar.querySelector(".mini-rates").replaceChildren(rateButtons());
+  const section = h("section", { class: "chapter-audio", "aria-labelledby": "chapter-audio-label" },
     h("p", { class: "chapter-audio-label", id: "chapter-audio-label" },
       ui("span", "listen_chapter"),
       minutes ? h("span", { class: "chapter-audio-duration" }, " · ", ui("span", "audio_minutes", {}, { n: minutes })) : null),
     chapterPlayer.audio,
-    typeof data.credit === "string" && data.credit ? h("p", { class: "chapter-audio-credit", lang: "en" }, data.credit) : null);
+    h("div", { class: "chapter-audio-tools" }, rateButtons()),
+    typeof data.credit === "string" && data.credit ? h("p", { class: "chapter-audio-credit", lang: "en" }, data.credit) : null,
+    chapterPlayer.bar);
+  chapterPlayer.inView = true;
+  observeChapterAudio();
+  syncMiniPlayer();
+  return section;
 }
 
 function renderLessonHeader(lesson, order, part) {
@@ -1070,8 +1248,27 @@ function renderLessonHeader(lesson, order, part) {
     lesson.status && lesson.status !== "published" ? ui("span", statusKey, { class: "status-badge" }) : null);
 }
 
+// lesson.preview (optional): one line under the chapter header naming what the chapter
+// introduces, with a target-language example. Any sub-field may be missing.
+function previewParts(preview) {
+  if (!preview || typeof preview !== "object") return null;
+  const text = (value) => (typeof value === "string" && value.trim() ? value.trim() : null);
+  const parts = { label: text(preview.label_en), example: text(preview.example), exampleEn: text(preview.example_en) };
+  return parts.label || parts.example ? parts : null;
+}
+function renderChapterPreview(lesson) {
+  const parts = previewParts(lesson.preview);
+  if (!parts) return null;
+  return h("p", { class: "chapter-preview", lang: "en" },
+    "Introduced this chapter: ",
+    parts.label ? h("strong", null, parts.label) : null,
+    parts.example ? [parts.label ? " — " : null, h("span", { class: "chapter-preview-example", lang: targetLang() }, disp(parts.example, "story"))] : null,
+    parts.example && parts.exampleEn ? ` (${parts.exampleEn})` : null);
+}
+
 function renderToolbar(lesson) {
-  const notesButton = h("button", { type: "button", class: "pill", id: "notes-toggle", "aria-pressed": String(state.notesHidden) });
+  const notesButton = h("button", { type: "button", class: "pill", id: "notes-toggle", "aria-pressed": String(state.notesHidden),
+    title: "Hide the margin notes and underlines for a clean re-read" });
   const setLabel = () => {
     const [text, lang] = tl(state.notesHidden ? "show_notes" : "hide_notes");
     notesButton.textContent = text; notesButton.lang = lang;
@@ -1183,7 +1380,6 @@ function renderStory(lesson) {
       heading,
       sectionIndex === 0 && lesson.pronunciation_note ? renderPronunciationNote(lesson.pronunciation_note) : null,
       h("div", { class: "section-body" }, prose, margin),
-      stepEnd(lesson, `read-${sectionIndex + 1}`),
       exerciseBook(state.course) ? null : renderWorkbook(lesson, section, sectionIndex));
   }));
   wireStoryWords(story, lesson);
@@ -1479,6 +1675,10 @@ function wireStoryWords(story, lesson) {
     const word = event.target.closest?.(".w");
     if (!word) return;
     if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openWord(word, lesson); return; }
+    // The open popup's link is next in the keyboard order, though the popup sits at the end
+    // of the page: Tab moves into it (see popupKeys for the way out).
+    const action = glossPop?.word === word && !event.shiftKey && event.key === "Tab" ? glossActions()[0] : null;
+    if (action) { event.preventDefault(); action.focus(); return; }
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
     const all = [...story.querySelectorAll(".w")];
     const next = all[all.indexOf(word) + (event.key === "ArrowRight" ? 1 : -1)];
@@ -1539,7 +1739,7 @@ function showGloss(word, sentence, found, readings = []) {
   const to = found.phrase?.end ?? found.end;
   const active = [...sentence.querySelectorAll(".w")].filter((w) => Number(w.dataset.at) >= from && Number(w.dataset.at) < to);
   for (const w of active) w.classList.add("w-active");
-  const pop = h("div", { class: "gloss-pop", id: "gloss-pop", role: "dialog", "aria-label": disp(found.phrase?.text || found.word) },
+  const pop = h("div", { class: "gloss-pop", id: "gloss-pop", role: "dialog", "aria-label": disp(found.phrase?.text || found.word), onkeydown: popupKeys },
     found.phrase ? glossEntry(found.phrase, found.phrase.text, " gloss-phrase") : null,
     found.main ? glossEntry(found.main, found.word) : null,
     found.alternatives.length ? h("ul", { class: "gloss-alts" }, found.alternatives.map((alt) => h("li", null,
@@ -1552,6 +1752,111 @@ function showGloss(word, sentence, found, readings = []) {
   word.setAttribute("aria-describedby", [described, "gloss-pop"].filter(Boolean).join(" "));
   glossPop = { pop, word, active, described };
   placeGloss();
+  const lesson = state.current;
+  if (lesson && found.main) firstMet(found.main, lesson, sentence.dataset.segment).then((line) => {
+    if (!line || glossPop?.pop !== pop) return;
+    pop.append(line);
+    placeGloss();
+  }).catch(() => {});
+}
+
+// "Where did I meet this word?": the lexicon's first_lesson names the chapter; the sentence is
+// the earliest one in that chapter's story whose gloss reads as the same lexeme (not the Anki
+// card example, which may come later). A word first met in an earlier chapter links there
+// (#<lesson>/<segment>); one met earlier in this chapter scrolls back to that sentence.
+// Nothing is shown when the lexicon cannot say which entry the word is (homographs first met
+// in different chapters), when no earlier sentence of this chapter has it, or when that
+// chapter is not published.
+const lexiconKey = (text) => stripStress(String(text ?? "")).text.normalize("NFC").toLocaleLowerCase().trim();
+let lexiconIndex = null;
+function lexiconEntriesFor(analysis, lexicon) {
+  if (!lexicon?.entries) return [];
+  if (!lexiconIndex || lexiconIndex.lexicon !== lexicon) {
+    const byLemma = new Map(), byId = new Map();
+    for (const entry of lexicon.entries) {
+      if (!entry || typeof entry !== "object") continue;
+      if (entry.id) byId.set(entry.id, entry);
+      for (const key of new Set([entry.lemma, entry.stressed].filter(Boolean).map(lexiconKey))) {
+        if (!byLemma.has(key)) byLemma.set(key, []);
+        byLemma.get(key).push(entry);
+      }
+    }
+    lexiconIndex = { lexicon, byLemma, byId };
+  }
+  if (analysis.lexeme_id && lexiconIndex.byId.has(analysis.lexeme_id)) return [lexiconIndex.byId.get(analysis.lexeme_id)];
+  return analysis.lemma ? lexiconIndex.byLemma.get(lexiconKey(analysis.lemma)) || [] : [];
+}
+const posInitial = (pos) => String(pos || "").trim().toLowerCase().replace(/^proper\s+/, "").charAt(0);
+function firstMeeting(analysis, lexicon) {
+  let candidates = lexiconEntriesFor(analysis, lexicon).filter((entry) => typeof entry.first_lesson === "string");
+  const lessons = (list) => new Set(list.map((entry) => entry.first_lesson));
+  if (lessons(candidates).size > 1 && analysis.pos) {
+    const narrowed = candidates.filter((entry) => posInitial(entry.part_of_speech) === posInitial(analysis.pos));
+    if (narrowed.length) candidates = narrowed;
+  }
+  if (!candidates.length || lessons(candidates).size > 1) return null;
+  return { lessonId: candidates[0].first_lesson };
+}
+// The same dictionary entry: by lexeme id when both analyses carry one, else by lemma (and
+// part of speech when both say).
+function sameLexeme(a, b) {
+  if (!a || !b) return false;
+  if (a.lexeme_id && b.lexeme_id) return a.lexeme_id === b.lexeme_id;
+  if (!a.lemma || !b.lemma || lexiconKey(a.lemma) !== lexiconKey(b.lemma)) return false;
+  return !a.pos || !b.pos || posInitial(a.pos) === posInitial(b.pos);
+}
+// The story's first sentence where the gloss data reads a word as this lexeme, scanning in
+// story order and stopping after `until` (a segment id) when given. Card examples are not
+// evidence of a first meeting: they may come later in the chapter.
+function earliestOccurrence(lesson, data, analysis, until = null) {
+  if (!data) return null;
+  for (const section of lesson?.story?.sections || []) for (const segment of section?.segments || []) {
+    if (!segment?.id || typeof segment.text !== "string") continue;
+    const locator = anchorLocator(segment.text);
+    for (const word of Core.glossTokens(locator.text, state.course)) {
+      const found = Core.glossAt(segment.text, locator.map[word.start], data.forms, data.segments?.[segment.id], state.course);
+      if (sameLexeme(found?.main, analysis)) return segment;
+    }
+    if (segment.id === until) return null;
+  }
+  return null;
+}
+async function firstMet(analysis, lesson, tappedSegmentId) {
+  const lexicon = await loadLexicon();
+  const meeting = firstMeeting(analysis, lexicon);
+  if (!meeting) return null;
+  const list = entries();
+  const entry = list.find((item) => item.id === meeting.lessonId);
+  if (!entry || !available(entry)) return null;
+  const label = h("span", { class: "gloss-met-label", lang: "en" }, "First met: ");
+  if (meeting.lessonId === lesson.id) {
+    // Only an earlier sentence of this chapter; when none reads as this word, the tapped
+    // sentence is the first meeting and nothing is shown. Never a link forward.
+    const segment = earliestOccurrence(lesson, await lessonGlosses(lesson), analysis, tappedSegmentId);
+    if (!segment || segment.id === tappedSegmentId) return null;
+    return h("p", { class: "gloss-met" }, label, h("a", { href: `#${encodeURIComponent(lesson.id)}/${encodeURIComponent(segment.id)}`, onclick: (event) => {
+      event.preventDefault();
+      const word = glossPop?.word;
+      closeGloss();
+      jumpWithReturn(segment.id, word);
+    } }, h("span", { lang: "en" }, "this chapter · "), h("span", { lang: targetLang() }, `«${openingWords(disp(segment.text, "story"), 5)}»`)));
+  }
+  const order = entryOrder(entry, list.indexOf(entry));
+  const currentIndex = list.findIndex((item) => item.id === lesson.id);
+  if (currentIndex >= 0 && order > entryOrder(list[currentIndex], currentIndex)) return null;
+  const quote = h("span", { lang: targetLang() });
+  const link = h("a", { href: `#${encodeURIComponent(entry.id)}` },
+    h("span", { lang: "en" }, lessonLabel(order)), h("span", { lang: targetLang() }, ` · ${entry.title || ""}`), quote);
+  // The chapter link works at once; the sentence (the earliest one there that reads as this
+  // word) arrives with that chapter and its gloss layer.
+  fetchLesson(entry).then(async (other) => {
+    const segment = earliestOccurrence(other, await lessonGlosses(other), analysis);
+    if (!segment?.text) return;
+    link.setAttribute("href", `#${encodeURIComponent(entry.id)}/${encodeURIComponent(segment.id)}`);
+    quote.textContent = ` «${openingWords(disp(segment.text, "story"), 5)}»`;
+    placeGloss();
+  }).catch(() => {});
+  return h("p", { class: "gloss-met" }, label, link);
 }
 
 // Below the word, or above it when that side has more room; inside the visible area (the
@@ -1586,19 +1891,34 @@ function placeGloss() {
   pop.classList.toggle("above", top < rect.top);
 }
 
+const glossActions = () => (glossPop ? [...glossPop.pop.querySelectorAll("a[href], button")] : []);
+// Keyboard inside the popup: Escape, Shift+Tab before its first link, or Tab past its last
+// one close it and return focus to the word.
+function popupKeys(event) {
+  const actions = glossActions();
+  const leaving = event.key === "Escape" || (event.key === "Tab" && (event.shiftKey ? event.target === actions[0] : event.target === actions.at(-1)));
+  if (!leaving) return;
+  event.preventDefault();
+  event.stopPropagation();
+  closeGloss();
+}
 function closeGloss() {
   glossSeq += 1;
   unlightNotes();
   if (!glossPop) return;
   const { pop, word, active, described } = glossPop;
   glossPop = null;
+  const hadFocus = pop.contains(document.activeElement);
   pop.remove();
+  if (hadFocus && word.isConnected) word.focus({ preventScroll: true });
   for (const w of active) w.classList.remove("w-active");
   if (described) word.setAttribute("aria-describedby", described); else word.removeAttribute("aria-describedby");
 }
 
-// Margin alignment: each note sits level with its anchor's line; later notes are pushed
-// down rather than overlapping, and the margin column grows if it must.
+// Margin alignment: each note sits level with its anchor's line. Text notes come first:
+// they are placed in order, each at its anchor's line or just below the note before it.
+// Pictures (vignettes, diagrams) then take the first free gap at or below their anchor, so a
+// picture never pushes the following notes away from their words. The column grows if it must.
 let alignFrame = 0;
 function scheduleAlign() {
   if (alignFrame) return;
@@ -1608,6 +1928,30 @@ function scheduleAlign() {
   alignTimer = setTimeout(run, 150);
 }
 let alignTimer = 0;
+const NOTE_GAP = 8;
+function placeMarginNotes(items) {
+  // items: [{ want, height, picture }] in reading order; returns top offsets (same order).
+  const tops = new Array(items.length);
+  const taken = [];
+  let floor = 0;
+  items.forEach((item, i) => {
+    if (item.picture) return;
+    tops[i] = Math.max(item.want, floor);
+    floor = tops[i] + item.height + NOTE_GAP;
+    taken.push([tops[i], floor]);
+  });
+  items.forEach((item, i) => {
+    if (!item.picture) return;
+    let top = item.want;
+    for (const [start, end] of [...taken].sort((a, b) => a[0] - b[0])) {
+      if (top + item.height + NOTE_GAP <= start || top >= end) continue;
+      top = end;
+    }
+    tops[i] = top;
+    taken.push([top, top + item.height + NOTE_GAP]);
+  });
+  return tops;
+}
 function alignMargins() {
   for (const body of document.querySelectorAll("#lesson .section-body")) {
     const col = body.querySelector(".margin-col");
@@ -1619,16 +1963,21 @@ function alignMargins() {
       return rect ? { y: rect.top - colTop, x: rect.left } : { y: 0, x: 0 };
     };
     const notes = [...col.children].filter((note) => !note.hidden);
-    for (const note of notes) note.style.marginTop = "0px";
     const ordered = notes.map((note) => ({ note, ...anchorTop(note) })).sort((a, b) => a.y - b.y || a.x - b.x);
     if (ordered.some(({ note }, i) => notes[i] !== note)) col.append(...ordered.map(({ note }) => note));
-    // Greedy flow: each note is pushed down to its anchor's line, never up. Vignettes
-    // float right, so text glosses can sit beside them instead of below.
-    for (const { note, y } of ordered) {
-      const natural = note.offsetTop;
-      const want = Math.round(y + (note.classList.contains("note-gloss") ? 3 : 0));
-      if (want > natural) note.style.marginTop = `${want - natural}px`;
-    }
+    col.classList.add("aligned");
+    const items = ordered.map(({ note, y }) => ({
+      want: Math.max(0, Math.round(y + (note.classList.contains("note-gloss") ? 3 : 0))),
+      height: note.offsetHeight,
+      picture: note.matches(".note-vignette, .note-diagram")
+    }));
+    const tops = placeMarginNotes(items);
+    let bottom = 0;
+    ordered.forEach(({ note }, i) => {
+      note.style.top = `${tops[i]}px`;
+      bottom = Math.max(bottom, tops[i] + items[i].height);
+    });
+    col.style.minHeight = `${bottom}px`;
   }
 }
 
@@ -1648,34 +1997,17 @@ function stepperFor(lesson) {
   return stepperCourse() || buildSteps(lesson, { core: Core, course: state.course, roman: ROMAN }).some((step) => step.kind === "exercises" || step.kind === "workbook");
 }
 function lessonSteps(lesson) { return lesson._steps ||= buildSteps(lesson, { core: Core, course: state.course, roman: ROMAN }); }
-function stepTicks(lessonId) { return readJSONStore("steps")[lessonId] || {}; }
 function stepLabel(step) {
-  const key = { read: "step_read", exercises: "step_exercises", grammar: "step_grammar", pensa: "step_pensa", write: "step_write", workbook: "workbook", reread: "step_reread", anki: "step_anki", done: "step_done" }[step.kind];
+  const key = { read: "step_read", exercises: "step_exercises", grammar: "step_grammar", pensa: "step_pensa", write: "step_write", workbook: "workbook", reread: "step_reread", anki: "step_anki" }[step.kind];
   return tl(key, { n: step.n ?? "" }).map((value, i) => (i === 0 ? String(value).trim() : value));
-}
-function stepDone(lesson, step, ticks = stepTicks(lesson.id)) {
-  return Boolean(ticks[step.id]) || (step.id === "done" && completed().has(lesson.id));
-}
-function lessonNextStep(lesson) { return nextStep(lessonSteps(lesson), stepTicks(lesson.id), completed().has(lesson.id)); }
-// The first unticked step after stepId: "Step done" only ever moves forward, never back to
-// an earlier step the learner left unticked.
-function nextStepAfter(lesson, stepId) {
-  const steps = lessonSteps(lesson);
-  const after = steps.slice(steps.findIndex((step) => step.id === stepId) + 1);
-  return nextStep(after, stepTicks(lesson.id), completed().has(lesson.id));
-}
-
-function setTick(lesson, stepId, on) {
-  if (stepId === "done") {
-    setCompletion(lesson.id, on);
-    state.refreshFinish?.(on);
-    renderNav();
-  }
-  writeProgress("steps", [[[lesson.id, stepId], on ? new Date().toISOString() : undefined]]);
-  refreshStepper(lesson);
 }
 
 function stepTarget(stepId) {
+  // Not steps, but addressable the same way: a story sentence (#<lesson>/<segment id>, from
+  // the gloss popup's "first met" line) and the grammar card itself (#<lesson>/grammar-card).
+  const own = document.getElementById(stepId);
+  if (own?.classList.contains("seg") && own.closest("#lesson")) return own;
+  if (stepId === "grammar-card") return document.getElementById("grammar");
   const [kind, n] = stepId.split("-");
   if (kind === "read") return document.querySelector(`#lesson [data-section="${n}"]`);
   if (kind === "ex") return document.getElementById(`wb-${n}`);
@@ -1684,7 +2016,7 @@ function stepTarget(stepId) {
   if (kind === "pensa") return document.getElementById("pensa");
   if (kind === "write") return document.getElementById("napishi");
   if (kind === "reread") return document.getElementById("story");
-  if (kind === "anki" || kind === "done") return document.getElementById("lesson-finish");
+  if (kind === "anki") return document.getElementById("lesson-anki");
   return null;
 }
 
@@ -1693,6 +2025,7 @@ function enterStep(lesson, stepId, { restoreY = null } = {}) {
   const reread = stepId === "reread";
   const wanted = reread && stressConfig() ? lesson.id : null;
   const book = exerciseBook(state.course) && isWorkbookStep(stepId) ? "workbook" : "chapter";
+  if (book === "workbook" && !hasWorkbook(lesson, state.course, Core)) return false; // route() normalises it
   closeNav(false);
   if ((state.rereadView || null) !== wanted || state.book !== book) {
     const switching = state.book !== book;
@@ -1722,6 +2055,7 @@ function navigateStep(lesson, stepId) {
 function scrollToStep(stepId) {
   const target = stepTarget(stepId);
   if (!target) return false;
+  if (target.classList.contains("seg")) { requestAnimationFrame(() => scrollToSegment(target.id)); return true; }
   target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   const heading = target.querySelector("h2, h3, h4") || target;
   if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
@@ -1737,184 +2071,16 @@ function renderStepper(lesson) {
   return nav;
 }
 
+// A plain jump list of the chapter's parts; it keeps no state.
 function paintStepper(nav, lesson) {
-  const focusedTick = nav.contains(document.activeElement) ? document.activeElement.dataset.step : null;
-  const ticks = stepTicks(lesson.id);
-  const next = lessonNextStep(lesson);
   const [title, titleLang] = tl("stepper");
-  const [doneText, doneLang] = tl("step_marked");
   nav.replaceChildren(
     h("h2", { class: "stepper-title", id: "stepper-title", lang: titleLang }, title),
     h("ol", { class: "steps" }, lessonSteps(lesson).map((step) => {
-      const done = stepDone(lesson, step, ticks);
       const [label, lang] = stepLabel(step);
-      const isNext = next?.id === step.id;
-      const tick = h("button", { type: "button", class: "step-tick", "data-step": step.id, "aria-pressed": String(done), "aria-label": `${label}: ${doneText}`, lang },
-        h("span", { "aria-hidden": "true" }, done ? "✓" : ""));
-      tick.addEventListener("click", () => setTick(lesson, step.id, !stepDone(lesson, step)));
-      const link = h("a", { class: "step-link", href: `#${encodeURIComponent(lesson.id)}/${step.id}`, lang, "aria-current": isNext ? "step" : null,
-        onclick: (event) => goToStep(event, lesson, step.id) },
-        isNext ? h("span", { "aria-hidden": "true" }, "→ ") : null, label,
-        done ? h("span", { class: "visually-hidden", lang: doneLang }, ` (${doneText})`) : null);
-      return h("li", { class: `step${done ? " is-done" : ""}${isNext ? " is-next" : ""}` }, tick, link);
+      return h("li", { class: "step" }, h("a", { class: "step-link", href: `#${encodeURIComponent(lesson.id)}/${step.id}`, lang,
+        onclick: (event) => goToStep(event, lesson, step.id) }, label));
     })));
-  if (focusedTick) [...nav.querySelectorAll(".step-tick")].find(tick => tick.dataset.step === focusedTick)?.focus({ preventScroll: true });
-}
-
-// "Step done" at the end of a step's block: ticks it and moves on to the next unticked step.
-function stepEnd(lesson, stepId) {
-  if (!stepperFor(lesson)) return null;
-  const step = lessonSteps(lesson).find((item) => item.id === stepId);
-  if (!step) return null;
-  const box = h("div", { class: "step-end", "data-step": stepId });
-  box._paint = () => {
-    const done = stepDone(lesson, step);
-    const next = nextStepAfter(lesson, stepId);
-    const button = h("button", { type: "button", class: "small-button step-done", "aria-pressed": String(done) },
-      h("span", { "aria-hidden": "true" }, done ? "✓ " : "○ "), ui("span", done ? "step_marked" : "step_mark"),
-      h("span", { class: "visually-hidden", lang: stepLabel(step)[1] }, ` · ${stepLabel(step)[0]}`));
-    button.addEventListener("click", () => {
-      const now = !stepDone(lesson, step);
-      setTick(lesson, stepId, now);
-      if (now) { const after = nextStepAfter(lesson, stepId); if (after) navigateStep(lesson, after.id); }
-    });
-    const nextLink = done && next ? h("a", { class: "step-next", href: `#${encodeURIComponent(lesson.id)}/${next.id}`, lang: stepLabel(next)[1],
-      onclick: (event) => goToStep(event, lesson, next.id) }, t("step_next", { step: stepLabel(next)[0] }), h("span", { "aria-hidden": "true" }, " ↓")) : null;
-    box.replaceChildren(...[button, nextLink].filter(Boolean));
-  };
-  box._paint();
-  return box;
-}
-
-function refreshStepper(lesson) {
-  const nav = document.getElementById("stepper");
-  if (nav && nav._lesson === lesson) paintStepper(nav, lesson);
-  for (const box of document.querySelectorAll("#lesson .step-end")) box._paint?.();
-}
-
-// Regions for timing: which steps a part of the page belongs to.
-function markStepRegions(article, lesson) {
-  if (!stepperFor(lesson)) return;
-  const steps = new Set(lessonSteps(lesson).map((step) => step.id));
-  const mark = (el, ids) => { const list = ids.filter((id) => steps.has(id)); if (el && list.length) el.dataset.steps = list.join(" "); };
-  mark(article.querySelector(".scene.cover"), ["read-1", "reread"]);
-  for (const section of article.querySelectorAll(".story-section[data-section]")) mark(section, [`read-${section.dataset.section}`, "reread"]);
-  for (const block of article.querySelectorAll(".workbook")) mark(block, [`ex-${block.id.replace("wb-", "")}`]);
-  for (const block of article.querySelectorAll(".workbook")) mark(block, ["workbook"]);
-  mark(article.querySelector("#words-history"), ["grammar"]);
-  mark(article.querySelector("#grammar"), ["grammar"]);
-  mark(article.querySelector("#pensa"), ["pensa"]);
-  mark(article.querySelector("#napishi"), ["write"]);
-  mark(article.querySelector("#lesson-finish"), ["anki", "done"]);
-}
-
-// Timing (pilot workload, design §9): time is credited to the step whose region is at the
-// reading line, only while the page is visible and the learner has acted in the last ten
-// minutes. A region shared by two steps (reading and re-reading) goes to
-// the first of them not yet ticked.
-const IDLE_MS = 10 * 60 * 1000;
-const TIMER_MS = 5000;
-const timer = { lesson: null, interval: 0, last: 0, activity: 0, pending: {} };
-
-function activeStep(lesson) {
-  const y = window.innerHeight * 0.4;
-  let best = null;
-  for (const el of document.querySelectorAll("#lesson [data-steps]")) {
-    const rect = el.getBoundingClientRect();
-    if (rect.top <= y && rect.bottom >= y && (!best || rect.height < best.height)) best = { el, height: rect.height };
-  }
-  if (!best) return "_other";
-  const ids = best.el.dataset.steps.split(" ");
-  const ticks = stepTicks(lesson.id);
-  return ids.find((id) => !ticks[id]) || ids.at(-1);
-}
-
-function timerTick() {
-  const now = Date.now();
-  const elapsed = Math.min(now - timer.last, TIMER_MS * 3);
-  timer.last = now;
-  const lesson = timer.lesson;
-  if (!lesson || state.view !== "lesson" || state.current !== lesson || document.visibilityState !== "visible") return;
-  if (now - timer.activity > IDLE_MS) return;
-  const step = activeStep(lesson);
-  timer.pending[step] = (timer.pending[step] || 0) + elapsed;
-}
-
-function flushTiming() {
-  const lesson = timer.lesson;
-  if (!lesson || !Object.keys(timer.pending).length) return;
-  const all = readJSONStore("timing");
-  for (const [step, ms] of Object.entries(timer.pending)) addTime(all, lesson.id, step, ms);
-  timer.pending = {};
-  writeJSONStore("timing", all);
-}
-
-function startStepTimer(lesson) {
-  stopStepTimer();
-  if (!stepperFor(lesson)) return;
-  timer.lesson = lesson;
-  timer.last = Date.now();
-  timer.activity = Date.now();
-  timer.interval = setInterval(() => { timerTick(); if (Object.values(timer.pending).reduce((a, b) => a + b, 0) >= 30000) flushTiming(); }, TIMER_MS);
-}
-
-function stopStepTimer() {
-  if (!timer.lesson) return;
-  timerTick();
-  flushTiming();
-  clearInterval(timer.interval);
-  timer.lesson = null;
-}
-
-function noteActivity() { timer.activity = Date.now(); }
-
-async function exportTiming() {
-  const lessons = [...state.lessons.values()];
-  const labels = Object.fromEntries(lessons.filter((lesson) => stepperFor(lesson)).map((lesson) => [lesson.id, lessonSteps(lesson)]));
-  flushTiming();
-  const data = timingExport({
-    course: state.course, entries: entries(), timing: readJSONStore("timing"), steps: readJSONStore("steps"),
-    workbook: readJSONStore("workbook"), completed: completed(), labels, idleMinutes: IDLE_MS / 60000
-  });
-  const blob = new Blob([`${JSON.stringify(data, null, 2)}\n`], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const link = h("a", { href: url, download: `${state.course.id}-timing-${data.exported_at.slice(0, 10)}.json` });
-  document.body.append(link); link.click(); link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-// Minutes per chapter from the stored timing, shown on the course page beside the export.
-function timingSummary() {
-  const timing = readJSONStore("timing");
-  const rows = entries().map((entry, i) => {
-    const ms = Object.values(timing[entry.id]?.steps || {}).reduce((sum, value) => sum + value, 0);
-    return { entry, order: entryOrder(entry, i), ms };
-  }).filter((row) => row.ms > 0);
-  if (!rows.length) return null;
-  const minutes = (ms) => t("minutes", { n: Math.max(1, Math.round(ms / 60000)) });
-  const total = rows.reduce((sum, row) => sum + row.ms, 0);
-  return h("section", { class: "timing-summary", "aria-labelledby": "timing-summary-title" },
-    ui("h2", "timing_summary", { id: "timing-summary-title" }),
-    h("ul", null, rows.map((row) => h("li", null,
-      h("span", { lang: tl("lesson")[1] }, lessonLabel(row.order)), " · ",
-      h("span", { lang: targetLang() }, row.entry.title || row.entry.id), " — ",
-      h("strong", { lang: tl("minutes")[1] }, minutes(row.ms))))),
-    rows.length > 1 ? h("p", { class: "timing-total" }, ui("span", "timing_total"), " ", h("strong", { lang: tl("minutes")[1] }, minutes(total))) : null);
-}
-
-// The course page's "continue" button opens the next unticked step of the next lesson.
-async function updateContinueStep(target, order) {
-  try {
-    const lesson = await fetchLesson(target);
-    if (!stepperFor(lesson) || state.view !== "overview") return;
-    const step = lessonNextStep(lesson);
-    const link = document.getElementById("continue-link");
-    if (!step || !link) return;
-    link.href = `#${encodeURIComponent(lesson.id)}/${step.id}`;
-    const [label, lang] = stepLabel(step);
-    const [verb, verbLang] = tl(completed().size || Object.keys(readJSONStore("steps")).length ? "continue" : "start");
-    link.replaceChildren(h("span", { lang: verbLang }, verb), h("span", { lang }, ` · ${t("continue_step", { lesson: lessonLabel(order), step: label })}`));
-  } catch { /* keep the plain lesson link */ }
 }
 
 // ------------------------------------------------------------------ lightbox
@@ -1975,7 +2141,7 @@ function segmentRefLink(segment, inline) {
   const words = openingWords(segment.text, inline ? 3 : 6);
   return h("a", { class: `seg-ref${inline ? " seg-ref-words" : ""}`, href: `#${segment.id}`, title: words,
     "aria-label": inline ? null : `${t("in_story")}: ${words}`,
-    onclick: (event) => { event.preventDefault(); scrollToSegment(segment.id); } },
+    onclick: (event) => { event.preventDefault(); jumpWithReturn(segment.id, event.currentTarget); } },
   inline ? h("span", { lang: targetLang() }, `«${words}»`) : h("span", { "aria-hidden": "true" }, "↑"));
 }
 function linkSegmentRefs(text, refs) {
@@ -2007,22 +2173,148 @@ function richParagraphs(text, lesson, attrs = {}) {
 }
 function richText(text, lesson) { return linkSegmentRefs(String(text ?? ""), segmentRefs(lesson)); }
 
+// "↑ in the story" (Pensa, workbook, grammar examples, word families) opens the sentence and
+// its margin notes in place, just under the item, with a "Go to it" link that jumps to the
+// story and offers a way back (chapter view) or uses the workbook's own return button.
+let peekCount = 0;
 function storyLink(segmentId) {
-  return h("a", { class: "story-link", href: `#${segmentId}`, lang: tl("in_story")[1], onclick: (event) => {
-    event.preventDefault();
-    if (state.book === "workbook" && state.current) jumpToStory(state.current, segmentId); else scrollToSegment(segmentId);
-  } },
+  const button = h("button", { type: "button", class: "story-link", lang: tl("in_story")[1], "aria-expanded": "false", "data-segment-ref": segmentId },
     h("span", { "aria-hidden": "true" }, "↑ "), t("in_story"));
+  button.addEventListener("click", () => toggleStoryPeek(button, segmentId));
+  return button;
+}
+function segmentOf(lesson, segmentId) { return (lesson._segments ||= Core.segmentIndex(lesson)).get(segmentId) || null; }
+function toggleStoryPeek(button, segmentId) {
+  const lesson = state.current;
+  const open = button._peek?.isConnected ? button._peek : null;
+  if (open) { open.remove(); button._peek = null; button.setAttribute("aria-expanded", "false"); return; }
+  const segment = lesson ? segmentOf(lesson, segmentId) : null;
+  if (!segment) return;
+  const peek = renderStoryPeek(segment, lesson, button);
+  peek.id = `story-peek-${++peekCount}`;
+  button.setAttribute("aria-controls", peek.id);
+  // Under the item: after a Pensa/workbook item's action row, else inside its list item,
+  // else after its paragraph.
+  const actions = button.closest(".item-actions");
+  const item = button.closest("li");
+  if (actions) actions.after(peek);
+  else if (item) item.append(peek);
+  else (button.closest("p") || button).after(peek);
+  button._peek = peek;
+  button.setAttribute("aria-expanded", "true");
+}
+function renderStoryPeek(segment, lesson, origin) {
+  const lang = targetLang();
+  const notes = Core.presentedAids(segment).filter((aid) => MARGIN.has(aid.presentation))
+    .map((aid) => {
+      const note = buildNote(aid, null, segment.id, true, "span");
+      if (!note.textContent.trim()) return null;
+      return h("li", null, aid.anchor_text ? [h("span", { class: "peek-anchor", lang }, disp(aid.anchor_text, "story")), h("span", { "aria-hidden": "true" }, " · ")] : null, note);
+    }).filter(Boolean);
+  const go = h("a", { class: "peek-go", href: `#${encodeURIComponent(lesson.id)}/${encodeURIComponent(segment.id)}`, lang: "en", onclick: (event) => {
+    event.preventDefault();
+    if (state.book === "workbook") jumpToStory(lesson, segment.id); else jumpWithReturn(segment.id, origin);
+  } }, "Go to it in the story", h("span", { "aria-hidden": "true" }, " ↑"));
+  return h("div", { class: "story-peek", role: "group", "aria-label": t("in_story") },
+    h("p", { class: "peek-sentence", lang }, disp(segment.text || "", "story")),
+    notes.length ? h("ul", { class: "peek-notes" }, notes) : null,
+    h("p", { class: "peek-actions" }, go));
+}
+// The source sentence beside a revealed answer.
+function revealSource(lesson, segmentId) {
+  const segment = segmentId ? segmentOf(lesson, segmentId) : null;
+  if (!segment?.text) return null;
+  return h("p", { class: "reveal-source" }, ui("span", "in_story", { class: "answer-label" }), " ",
+    h("span", { lang: targetLang() }, disp(segment.text, "story")));
 }
 
+// A jump from the grammar or an exercise to a story sentence leaves a floating button that
+// returns to where the reader was. It goes when used, when the place is scrolled back into
+// view, or when the chapter re-renders. Only one return control shows at a time: a jump made
+// after arriving from the workbook hides "Back to the exercise" (the workbook's history
+// entry) until this nearer return is used or dismissed, so the two unwind in order.
+let returnState = null;
+function clearReturn() {
+  if (!returnState) return;
+  returnState.observer?.disconnect();
+  clearTimeout(returnState.timer);
+  returnState.button.remove();
+  if (returnState.under?.isConnected) returnState.under.hidden = false;
+  returnState = null;
+}
+function returnLabel(origin) {
+  if (origin?.closest?.("#grammar, .grammar")) return "back_to_grammar";
+  if (origin?.closest?.("#pensa, .workbook, #napishi")) return "back_to_exercise";
+  return "back_to_place";
+}
+function jumpWithReturn(segmentId, origin) {
+  clearReturn();
+  const y = window.scrollY;
+  const anchor = origin?.closest?.(".item, li, p, .grammar, section") || origin;
+  const back = () => {
+    clearReturn();
+    if (anchor?.isConnected) {
+      anchor.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      (origin?.isConnected ? origin : anchor).focus?.({ preventScroll: true });
+    } else window.scrollTo(0, y);
+  };
+  const button = h("button", { type: "button", class: "button primary return-to-origin", onclick: back },
+    h("span", { "aria-hidden": "true" }, "← "), ui("span", returnLabel(origin)));
+  const under = $("#lesson .return-to-workbook:not([hidden])");
+  if (under) under.hidden = true;
+  $("#lesson").append(button);
+  returnState = { button, under };
+  // Once the jump has settled, scrolling back to the place by hand also dismisses it.
+  if ("IntersectionObserver" in window && anchor) {
+    returnState.timer = setTimeout(() => {
+      if (!returnState || returnState.button !== button) return;
+      returnState.observer = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) clearReturn(); }, { threshold: 0.6 });
+      returnState.observer.observe(anchor);
+    }, 1200);
+  }
+  scrollToSegment(segmentId);
+}
+
+// Russian tables mark forms the story has not reached yet with a literal "[reference/preview]"
+// tag. The tag is never printed: the cell is muted and a one-line key follows the table.
+const NOT_YET_TAG = /\s*\[reference\/preview\]\s*/g;
+function tableCellParts(cell) {
+  const text = String(cell ?? "");
+  const notYet = text.includes("[reference/preview]");
+  return { text: notYet ? text.replace(NOT_YET_TAG, " ").trim() : text, notYet };
+}
 function renderGrammarTable(table, { caption = true } = {}) {
   const header = table.header || [];
-  return h("div", { class: "table-wrap", tabindex: "0", role: "region", "aria-label": table.caption || t("grammar") },
-    h("table", { lang: targetLang(), "data-table": table.id },
-      caption && table.caption ? h("caption", null, table.caption) : null,
-      header.some((cell) => String(cell).trim()) ? h("thead", null, h("tr", null, header.map((cell) => h("th", { scope: "col" }, cell)))) : null,
-      h("tbody", null, (table.rows || []).map((row, r) => h("tr", null,
-        row.map((cell, c) => h("td", { "data-row": r, "data-col": c }, cell)))))));
+  let notYet = false;
+  const cell = (tag, value, attrs) => {
+    const parts = tableCellParts(value);
+    if (parts.notYet) notYet = true;
+    return h(tag, { ...attrs, class: parts.notYet ? "not-yet" : null, title: parts.notYet ? "Not met in the story yet" : null }, parts.text);
+  };
+  const element = h("table", { lang: targetLang(), "data-table": table.id },
+    caption && table.caption ? h("caption", null, table.caption) : null,
+    header.some((value) => String(value).trim()) ? h("thead", null, h("tr", null, header.map((value) => cell("th", value, { scope: "col" })))) : null,
+    h("tbody", null, (table.rows || []).map((row, r) => h("tr", null,
+      (Array.isArray(row) ? row : []).map((value, c) => cell("td", value, { "data-row": r, "data-col": c }))))));
+  return [tableFrame(element, table.caption || t("grammar")),
+    notYet ? h("p", { class: "table-key", lang: "en" }, "Grey italic forms are not in the story yet.") : null];
+}
+
+// A wide table scrolls sideways inside its frame. The first column stays put, and a fade
+// with an arrow at the right edge shows that more columns are there.
+function tableFrame(table, label) {
+  const wrap = h("div", { class: "table-wrap", tabindex: "0", role: "region", "aria-label": label }, table);
+  const frame = h("div", { class: "table-frame" }, wrap);
+  const update = () => {
+    const more = wrap.scrollWidth - wrap.clientWidth;
+    frame.classList.toggle("is-wide", more > 2);
+    frame.classList.toggle("more-right", more > 2 && wrap.scrollLeft < more - 2);
+    frame.classList.toggle("more-left", more > 2 && wrap.scrollLeft > 2);
+  };
+  wrap.addEventListener("scroll", update, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(update).observe(wrap);
+  requestAnimationFrame(update);
+  return frame;
 }
 function revealEnglish(text) {
   return h("details", { class: "english-reveal", ontoggle: scheduleAlign }, ui("summary", "reveal_english"), h("span", { lang: "en" }, text));
@@ -2054,9 +2346,9 @@ function renderGrammar(lesson) {
   const title = grammar.title_cy || grammar.title;
   const segments = Core.segmentIndex(lesson);
   const lang = targetLang();
-  const explanationFirst = lang === "ru" && capability("grammar_note_open");
+  // The English note follows the rule line in every course (open or closed per course).
   const englishNote = nodyn ? h("details", { class: "nodyn", open: capability("grammar_note_open") },
-    explanationFirst ? h("summary", { lang: "en" }, "Grammar explained in English") : ui("summary", "grammar_note_en"),
+    lang === "ru" && capability("grammar_note_open") ? h("summary", { lang: "en" }, "Grammar explained in English") : ui("summary", "grammar_note_en"),
     richParagraphs(nodyn, lesson, { lang: "en" })) : null;
   return h("section", { class: "grammar", id: "grammar", "aria-labelledby": "grammar-title" },
     h("h2", { id: "grammar-title" }, ui("span", "grammar"), title ? h("span", { lang }, ` · ${title}`) : null),
@@ -2065,20 +2357,18 @@ function renderGrammar(lesson) {
       .map(note => h("p", { class: "grammar-bridge-note" },
         h("span", { class: "bridge-language", lang: note.lang }, note.text),
         note.target_text ? [" → ", h("span", { class: "grammar-bridge-target", lang }, note.target_text)] : null)),
-    explanationFirst ? englishNote : null,
-    (grammar.tables || []).map(renderGrammarTable),
+    englishNote,
+    (grammar.tables || []).map((table) => renderGrammarTable(table)),
     grammar.examples?.length ? h("ul", { class: "grammar-examples" }, grammar.examples.map((example) => {
       const segment = segments.get(example.segment_id);
       const text = example.text || segment?.text;
       if (!text) return null;
       return h("li", null, h("span", { lang }, text), segment ? [" ", storyLink(example.segment_id)] : null);
     })) : null,
-    explanationFirst ? null : englishNote,
     grammar.parergon ? h("aside", { class: "parergon" },
       h("h3", { lang }, grammar.parergon.title || ""),
       richParagraphs(grammar.parergon.body_en || "", lesson, { lang: "en" }),
-      grammar.parergon.table ? renderGrammarTable(grammar.parergon.table) : null) : null,
-    stepEnd(lesson, "grammar"));
+      grammar.parergon.table ? renderGrammarTable(grammar.parergon.table) : null) : null);
 }
 
 // ------------------------------------------------------------------ pensa
@@ -2098,16 +2388,17 @@ function pensumItemCount(group) {
   return (group?.items || group?.questions || []).length + (group?.blocks || []).reduce((n, block) => n + (block.items || []).length, 0);
 }
 
-function pensaStore(lesson) {
-  if (!state.pensa.has(lesson.id)) {
+// Typed workbook answers, per lesson and item (Pensa keep nothing).
+function draftStore(lesson) {
+  if (!state.drafts.has(lesson.id)) {
     const drafts = readJSONStore("drafts")[lesson.id] || {};
-    state.pensa.set(lesson.id, new Map(Object.entries(drafts).map(([key, values]) => [key, { values }])));
+    state.drafts.set(lesson.id, new Map(Object.entries(drafts).map(([key, values]) => [key, { values }])));
   }
-  return state.pensa.get(lesson.id);
+  return state.drafts.get(lesson.id);
 }
 
 function saveDraft(lesson, key, values) {
-  writeProgress("drafts", [[[lesson.id, key], [...values]]]);
+  writeRecords("drafts", [[[lesson.id, key], [...values]]]);
 }
 
 function lessonPensa(lesson) {
@@ -2115,7 +2406,7 @@ function lessonPensa(lesson) {
   return Array.isArray(lesson.exercises) && lesson.exercises.some(isWorkbookExercise) ? null : lesson.exercises;
 }
 
-// One "oral mode" for Pensa and workbook alike (persisted per course).
+// The workbook's "oral mode" (persisted per course). Pensa are always oral.
 function oralToggle() {
   const button = h("button", { type: "button", class: "pill oral-toggle", "aria-pressed": String(state.oral) });
   const [text, lang] = tl("oral_mode");
@@ -2123,14 +2414,14 @@ function oralToggle() {
   button.addEventListener("click", () => {
     state.oral = !state.oral;
     store(courseKey("oral"), state.oral ? "1" : "0");
-    for (const el of document.querySelectorAll("#lesson .pensa, #lesson .workbook")) el.classList.toggle("oral", state.oral);
+    for (const el of document.querySelectorAll("#lesson .workbook")) el.classList.toggle("oral", state.oral);
     for (const el of document.querySelectorAll("#lesson .oral-toggle")) el.setAttribute("aria-pressed", String(state.oral));
     if (state.oral) hideAccentBar();
   });
   return button;
 }
 
-const ANSWER_FIELDS = ".pensa input, .pensa textarea, .workbook input, .workbook textarea, .napishi textarea";
+const ANSWER_FIELDS = ".workbook input, .workbook textarea, .napishi textarea";
 function bindAccentBar(section) {
   section.addEventListener("focusin", (event) => {
     if (event.target.matches(ANSWER_FIELDS)) showAccentBar(event.target);
@@ -2150,50 +2441,86 @@ function renderObrazec(example, area) {
       disp(prompt, area), answer ? [" ", h("strong", null, disp(answer, area))] : null));
 }
 
+// Pensa are oral (owner, 2026-12-03): each item is said aloud, then "Show answer" reveals
+// the accepted or model answer in place. No fields, checking or stored state.
 function renderPensa(lesson) {
   // A Pensum may hold its items directly or in blocks (each with its own Образец); an
   // emptied Pensum is not shown.
   const groups = pensaGroups(lessonPensa(lesson)).filter((group) => pensumItemCount(group));
   if (!groups.length) return null;
-  const memory = pensaStore(lesson);
   const aids = Core.lessonAidIndex(lesson);
-  const section = h("section", { class: `pensa${state.oral ? " oral" : ""}`, id: "pensa", "aria-labelledby": "pensa-title" });
-  section.append(
-    h("header", { class: "pensa-head" }, ui("h2", "pensa", { id: "pensa-title" }), oralToggle()),
-    ...groups.map((group) => {
-      const titleId = `${group.id || `pensum-${group.key}`}-title`;
+  const wordBank = (words) => words?.length
+    ? h("ul", { class: "word-bank", "aria-label": t("word_bank") }, words.map((word) => h("li", { class: "chip", lang: targetLang() }, disp(word, "pensa"))))
+    : null;
+  return h("section", { class: "pensa", id: "pensa", "aria-labelledby": "pensa-title" },
+    h("header", { class: "pensa-head" }, ui("h2", "pensa", { id: "pensa-title" })),
+    groups.map((group) => {
+      const groupId = group.id || `pensum-${group.key}`;
       const hint = state.course?.pensa_hints_en?.[group.key] ?? PENSA_HINTS_EN[group.key];
-      let counter = 0;
-      const groupEl = h("section", { class: "pensum", id: group.id || `pensum-${group.key}`, "aria-labelledby": titleId });
       const blocks = group.blocks?.length ? group.blocks : [{ items: group.items || group.questions || [] }];
-      const revealAll = ui("button", "reveal_all", { type: "button", class: "small-button oral-only", onclick: () => {
-        for (const item of groupEl.querySelectorAll(".item")) item._reveal?.();
-      } });
-      groupEl.append(h("header", { class: "pensum-head" },
-        h("h3", { id: titleId, lang: targetLang() }, disp(group.title, "pensa") || `Pensum ${group.key}`),
-        state.english && hint ? h("p", { class: "en-hint", lang: "en" }, hint) : null,
-        revealAll));
-      if (group.word_bank?.length) {
-        groupEl.append(h("div", { class: "word-bank", role: "group", "aria-label": t("word_bank") },
-          group.word_bank.map((word) => chip(disp(word, "pensa"), () => fillFromBank(groupEl, disp(word, "pensa"))))));
-      }
-      for (const block of blocks) {
-        const example = renderObrazec(block.enghraifft || block.obrazec, "pensa");
-        if (example) groupEl.append(example);
-        const start = counter + 1;
-        const list = h("ol", { class: "items", start: String(start) });
-        for (const item of block.items || []) {
-          counter += 1;
-          list.append(renderItem(item, { ...group, mutation_hint: block.mutation_hint ?? group.mutation_hint }, counter, memory, aids, lesson, { area: "pensa" }));
-        }
-        groupEl.append(list);
-      }
-      return groupEl;
+      let counter = 0;
+      return h("section", { class: "pensum", id: groupId, "aria-labelledby": `${groupId}-title` },
+        h("header", { class: "pensum-head" },
+          h("h3", { id: `${groupId}-title`, lang: targetLang() }, disp(group.title, "pensa") || `Pensum ${group.key}`),
+          hint ? h("p", { class: "en-hint", lang: "en" }, hint) : null),
+        group.instruction ? h("p", { class: "pensum-instruction", lang: group.instruction_lang || null }, disp(group.instruction, "pensa")) : null,
+        wordBank(group.word_bank),
+        renderObrazec(group.obrazec || group.enghraifft, "pensa"),
+        blocks.map((block) => {
+          const start = counter + 1;
+          const items = (block.items || []).map((item) => renderPensaItem(item, group, ++counter, aids, lesson));
+          // A block may carry its own directions (which transformation, which forms).
+          return [
+            block.instruction ? h("p", { class: "pensum-instruction block-instruction", lang: block.instruction_lang || null }, disp(block.instruction, "pensa")) : null,
+            block.hint_en ? h("p", { class: "en-hint block-hint", lang: "en" }, block.hint_en) : null,
+            renderObrazec(block.enghraifft || block.obrazec, "pensa"), wordBank(block.word_bank),
+            h("ol", { class: "items", start: String(start) }, items)];
+        }));
     }));
-  const end = stepEnd(lesson, "pensa");
-  if (end) section.append(end);
-  bindAccentBar(section);
-  return section;
+}
+
+function renderPensaItem(item, group, number, aids, lesson) {
+  const lang = targetLang();
+  const mode = Core.answerMode(item);
+  const prefix = String(group.key).startsWith(lesson.id) ? group.key : `${lesson.id}-${group.key}`;
+  const baseId = `${prefix}-${item.id || number}`.replace(/[^\w-]/g, "-");
+  const li = h("li", { class: `item mode-${mode}`, id: baseId });
+  const aid = item.aid_ref ? aids.get(item.aid_ref) : null;
+  if (aid) li.append(renderScene(aid, "exercise"));
+  // A cloze gap is a visible blank.
+  const parts = Core.promptParts(item.prompt || item.question || "").map((part) => disp(part, "pensa"));
+  li.append(h("p", { class: "prompt", lang }, parts.flatMap((part, i) =>
+    i < parts.length - 1 ? [part, h("span", { class: "gap", role: "img", "aria-label": t("blank", { n: i + 1 }) }, "_____")] : [part])));
+  // Owner, 2026-10-23: one-word answers are never picked from a word bank.
+  const choices = (item.choices || []).map((choice) => (typeof choice === "string" ? choice : choice.text || ""));
+  if (mode === "choice" && choices.length && !choices.every((text) => !/\s/.test(text.trim()))) {
+    li.append(h("ul", { class: "choices", "aria-label": t("word_bank") }, choices.map((text) => h("li", { class: "chip", lang }, disp(text, "pensa")))));
+  }
+  const reveal = h("div", { class: "reveal", id: `${baseId}-answer`, hidden: true });
+  const answers = Core.revealAnswers(item).map((answer) => disp(answer, "pensa"));
+  if (answers.length) {
+    reveal.append(h("p", { class: "answer" }, ui("span", mode === "self_check" ? "model_answer" : "answer", { class: "answer-label" }), " ", h("span", { lang }, answers.join(" / "))));
+  }
+  if (mode === "self_check" && item.rubric) {
+    const rubricLang = item.rubric_lang || (lessonPart(lesson) <= 2 ? "en" : lang);
+    reveal.append(h("p", { class: "rubric" }, ui("span", "rubric", { class: "answer-label" }), " ", h("span", { lang: rubricLang }, item.rubric)));
+  }
+  if (item.explanation) reveal.append(h("p", { class: "explanation", lang }, disp(item.explanation, "pensa")));
+  lesson._segments ||= Core.segmentIndex(lesson);
+  const source = (item.source_segment_ids || []).find((id) => lesson._segments.has(id));
+  const sourceLine = revealSource(lesson, source);
+  if (sourceLine) reveal.append(sourceLine);
+  const toggle = h("button", { type: "button", class: "small-button show-answer", "aria-expanded": "false", "aria-controls": reveal.id });
+  const paint = () => {
+    const open = !reveal.hidden;
+    toggle.textContent = t(open ? "hide_answer" : "show_answer");
+    toggle.lang = "en";
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  toggle.addEventListener("click", () => { reveal.hidden = !reveal.hidden; paint(); });
+  paint();
+  li.append(h("div", { class: "item-actions" }, toggle, source ? storyLink(source) : null), reveal);
+  return li;
 }
 
 function chip(word, onclick) {
@@ -2240,7 +2567,7 @@ function markedYo(answer, area) {
 }
 
 function renderItem(item, group, number, memory, aids, lesson, opts = {}) {
-  const area = opts.area || "pensa";
+  const area = opts.area || "exercises";
   const key = `${group.key}:${item.id || number}`;
   const saved = memory.get(key) || { values: [] };
   memory.set(key, saved);
@@ -2378,7 +2705,7 @@ function renderItem(item, group, number, memory, aids, lesson, opts = {}) {
     if (result.status === "common_wrong") {
       feedback.replaceChildren(h("span", { lang }, disp(result.hint, area) || t("wrong")));
     } else {
-      const content = [inflectingLadder ? h("span", { "aria-hidden": "true" }, good(result.status) ? "✓ " : result.status === "empty" ? "" : "• ") : null, ui("span", result.status === "ending" && result.feature ? `${result.feature}_hint` : messages[result.status] || "wrong", {}, { answer: result.answer || "" })].filter(Boolean);
+      const content = [inflectingLadder && !good(result.status) && result.status !== "empty" ? h("span", { "aria-hidden": "true" }, "• ") : null, ui("span", result.status === "ending" && result.feature ? `${result.feature}_hint` : messages[result.status] || "wrong", {}, { answer: result.answer || "" })].filter(Boolean);
       if (result.status === "mutation" && result.token) {
         content.push(" ", h("span", { class: "typed", lang }, h("mark", null, result.token.slice(0, 1)), result.token.slice(1)));
       }
@@ -2430,6 +2757,10 @@ function renderItem(item, group, number, memory, aids, lesson, opts = {}) {
         reveal.append(h("div", { class: "self-grade" }, yes, no));
       }
     }
+    if (sourceIds.length && !reveal.querySelector(".reveal-source")) {
+      const sourceLine = revealSource(lesson, sourceIds[0]);
+      if (sourceLine) reveal.append(sourceLine);
+    }
     showExplanation();
     if (record) opts.onOutcome?.(item, "revealed", true);
   }
@@ -2446,7 +2777,7 @@ function renderItem(item, group, number, memory, aids, lesson, opts = {}) {
   return li;
 }
 
-// Key terms (lexeme IDs) ticked when the learner's text contains the lemma; for Russian,
+// Key terms (lexeme IDs) highlighted when the learner's text contains the lemma; for Russian,
 // any form of the lexeme from the forms table or lexicon (lemma match, design §8.3).
 function keyTermsLine(ids, getText, lesson) {
   const lang = targetLang();
@@ -2458,7 +2789,7 @@ function keyTermsLine(ids, getText, lesson) {
       const found = Boolean(typed.trim()) && (inflectingCourse()
         ? containsLexeme(typed, lesson._lexemeForms || lexemeFormsIndex(lesson, state.lexicon, courseChecker()), id, lemma)
         : Core.containsLemma(typed, lemma, state.course?.unmutation));
-      return h("span", { class: `term${found ? " found" : ""}`, lang }, found ? "✓ " : "", lemma);
+      return h("span", { class: `term${found ? " found" : ""}`, lang }, lemma);
     }));
   };
   draw();
@@ -2467,7 +2798,7 @@ function keyTermsLine(ids, getText, lesson) {
 }
 
 function focusNextItem(li) {
-  const all = [...(li.closest(".pensa, .workbook")?.querySelectorAll(".item") || [])];
+  const all = [...(li.closest(".workbook")?.querySelectorAll(".item") || [])];
   const next = all[all.indexOf(li) + 1];
   const field = next?.querySelector(".answer-field");
   if (field && field.offsetParent) field.focus();
@@ -2536,14 +2867,17 @@ function recordOutcome(lesson, exerciseId, item, status) {
   else if (status.startsWith("self_")) fields.self = status.slice(5);
   else if (status !== "empty") { fields.tries = (entry?.tries || 0) + 1; fields.status = status; }
   fields.at = new Date().toISOString();
-  writeProgress("workbook", Object.entries(fields).map(([field, value]) => [[lesson.id, "items", key, field], value]));
+  writeRecords("workbook", Object.entries(fields).map(([field, value]) => [[lesson.id, "items", key, field], value]));
 }
 
+// An exercise heading: the English type label (Endings, Transform, ...) where the type has
+// one, followed by the exercise's own target-language title, so neither is lost.
 function exerciseTitle(exercise) {
   const typeKey = `ex_type_${String(exercise.type || "").toLowerCase()}`;
   const typeLabel = lookup(courseStrings("en"), typeKey) ?? UI_DEFAULTS[typeKey];
-  if (exercise.title && !(state.english && typeLabel)) return [disp(exercise.title, "exercises"), targetLang()];
-  return tl(typeKey);
+  const own = exercise.title ? h("span", { lang: targetLang() }, disp(exercise.title, "exercises")) : null;
+  if (!typeLabel) return own || h("span", { lang: "en" }, exercise.type || "");
+  return [h("span", { lang: "en" }, typeLabel), own ? [h("span", { class: "exercise-title-sep", "aria-hidden": "true" }, " · "), own] : null];
 }
 
 function renderWorkbook(lesson, section, sectionIndex, { book = false } = {}) {
@@ -2551,7 +2885,7 @@ function renderWorkbook(lesson, section, sectionIndex, { book = false } = {}) {
   if (!exercises.length) return null;
   const n = ROMAN[sectionIndex] || sectionIndex + 1;
   const id = `wb-${sectionIndex + 1}`;
-  const memory = pensaStore(lesson);
+  const memory = draftStore(lesson);
   const aids = Core.lessonAidIndex(lesson);
   // In the workbook book each block is named after the story section it practises.
   const heading = book
@@ -2559,8 +2893,7 @@ function renderWorkbook(lesson, section, sectionIndex, { book = false } = {}) {
     : h("h3", { id: `${id}-title` }, h("span", { lang: tl("workbook")[1] }, t("workbook")), ` ${n}`);
   const block = h("section", { class: `workbook${state.oral ? " oral" : ""}`, id, "aria-labelledby": `${id}-title` },
     h("header", { class: "workbook-head" }, heading, oralToggle()),
-    exercises.map((exercise, i) => renderExercise(exercise, i + 1, lesson, memory, aids, sectionIndex)),
-    stepEnd(lesson, `ex-${sectionIndex + 1}`));
+    exercises.map((exercise, i) => renderExercise(exercise, i + 1, lesson, memory, aids, sectionIndex)));
   bindAccentBar(block);
   return block;
 }
@@ -2568,7 +2901,7 @@ function renderWorkbook(lesson, section, sectionIndex, { book = false } = {}) {
 function renderExercise(exercise, number, lesson, memory, aids, sectionIndex) {
   const exId = exercise.id || `${lesson.id}-ex${sectionIndex + 1}-${number}`;
   const domId = exId.replace(/[^\w-]/g, "-");
-  const [title, titleLang] = exerciseTitle(exercise);
+  const title = exerciseTitle(exercise);
   const group = { key: exId, labelPrefix: `${sectionIndex + 1}.${number}.` };
   const body = h("div", { class: "exercise-body", id: `${domId}-body` });
   const el = h("section", { class: "exercise", id: domId, "data-type": exercise.type || null, "aria-labelledby": `${domId}-title` });
@@ -2586,7 +2919,7 @@ function renderExercise(exercise, number, lesson, memory, aids, sectionIndex) {
   };
   skip.addEventListener("click", () => {
     const { record } = workbookRecord(lesson);
-    writeProgress("workbook", [[[lesson.id, "skipped", exId], record.skipped[exId] ? undefined : new Date().toISOString()]]);
+    writeRecords("workbook", [[[lesson.id, "skipped", exId], record.skipped[exId] ? undefined : new Date().toISOString()]]);
     paint();
   });
   const revealAll = ui("button", "reveal_all", { type: "button", class: "small-button oral-only", onclick: () => {
@@ -2594,9 +2927,9 @@ function renderExercise(exercise, number, lesson, memory, aids, sectionIndex) {
   } });
   const hint = exercise.hint_en || exercise.hint;
   el.append(h("header", { class: "exercise-head" },
-    h("h4", { id: `${domId}-title` }, h("span", { class: "exercise-number", "aria-hidden": "true" }, `${number}. `), h("span", { lang: titleLang }, title)),
+    h("h4", { id: `${domId}-title` }, h("span", { class: "exercise-number", "aria-hidden": "true" }, `${number}. `), title),
     h("div", { class: "exercise-actions" }, skippedNote, revealAll, skip),
-    state.english && hint ? h("p", { class: "en-hint", lang: "en" }, hint) : null));
+    hint ? h("p", { class: "en-hint", lang: "en" }, hint) : null));
   if (exercise.instruction) body.append(h("p", { class: "exercise-instruction", lang: targetLang() }, disp(exercise.instruction, "exercises")));
   const example = renderObrazec(exercise.obrazec || exercise.example || exercise.enghraifft, "exercises");
   if (example) body.append(example);
@@ -2641,7 +2974,6 @@ function renderNapishi(lesson) {
   const area = "exercises";
   const lang = targetLang();
   const saved = readJSONStore(writingKey(lesson), {});
-  saved.marked ||= [];
   const save = () => { saved.updated = new Date().toISOString(); writeJSONStore(writingKey(lesson), saved); };
   const field = (name, labelKey, rows) => {
     const id = `napishi-${name}`;
@@ -2666,29 +2998,19 @@ function renderNapishi(lesson) {
   const rewrite = field("rewrite", "napishi_rewrite", 5);
   let terms = null;
   const reveal = h("div", { class: "reveal napishi-reveal", hidden: true });
-  const toggleMark = (key, value) => {
-    saved.marked = value ? [...new Set([...saved.marked, key])] : saved.marked.filter((entry) => entry !== key);
-    save();
-  };
-  const markBox = (key, labelKey = "my_error") => {
-    const box = h("input", { type: "checkbox", checked: saved.marked.includes(key) });
-    box.addEventListener("change", () => toggleMark(key, box.checked));
-    return h("label", { class: "mark-error" }, box, " ", ui("span", labelKey));
-  };
   const buildReveal = () => {
     if (reveal.childNodes.length) return;
     const models = task.model_answers || (task.model_answer ? [task.model_answer] : []);
     const rubric = Array.isArray(task.rubric) ? task.rubric : task.rubric ? [task.rubric] : [];
     const rubricLang = task.rubric_lang || (lessonPart(lesson) <= 2 ? "en" : lang);
     if (models.length) reveal.append(ui("h3", "model_answers"), h("ol", { class: "model-answers", lang }, models.map((model) => h("li", null, disp(model, area)))));
-    if (rubric.length) reveal.append(ui("h3", "rubric"), h("ul", { class: "rubric-list" }, rubric.map((point, i) => h("li", null, h("span", { lang: rubricLang }, point), " ", markBox(`rubric:${i}`)))));
+    if (rubric.length) reveal.append(ui("h3", "rubric"), h("ul", { class: "rubric-list" }, rubric.map((point) => h("li", { lang: rubricLang }, point))));
     if (task.key_terms?.length) { terms = keyTermsLine(task.key_terms, () => `${draft.area.value} ${rewrite.area.value}`, lesson); reveal.append(terms); }
     const errors = task.typical_errors || task.tipichnye_oshibki || [];
     if (errors.length) {
-      reveal.append(ui("h3", "napishi_typical"), h("ul", { class: "typical-errors" }, errors.map((error, i) => h("li", null,
+      reveal.append(ui("h3", "napishi_typical"), h("ul", { class: "typical-errors" }, errors.map((error) => h("li", null,
         h("span", { lang }, h("s", null, disp(error.wrong || error.error, area)), h("span", { "aria-hidden": "true" }, " → "), h("strong", null, disp(error.right || error.correction, area))),
-        error.note ? h("span", { class: "error-note", lang: error.note_lang || rubricLang }, ` · ${error.note}`) : null,
-        " ", markBox(`error:${i}`)))));
+        error.note ? h("span", { class: "error-note", lang: error.note_lang || rubricLang }, ` · ${error.note}`) : null))));
     }
     reveal.append(ui("p", "napishi_mark", { class: "napishi-instruction" }), rewrite.block);
   };
@@ -2717,14 +3039,13 @@ function renderNapishi(lesson) {
     h("header", { class: "napishi-head" }, ui("h2", "napishi", { id: "napishi-title" })),
     h("p", { class: "prompt", lang }, disp(task.prompt || "", area)),
     task.length_hint ? h("p", { class: "length-hint", lang }, disp(task.length_hint, area)) : null,
-    state.english && hint ? h("p", { class: "en-hint", lang: "en" }, hint) : null,
+    hint ? h("p", { class: "en-hint", lang: "en" }, hint) : null,
     draft.block,
     h("div", { class: "item-actions" },
       ui("button", "reveal", { type: "button", class: "small-button", "aria-controls": "napishi-reveal", onclick: show }),
       ui("button", "copy_feedback", { type: "button", class: "small-button", onclick: copy })),
     copyBox,
-    reveal,
-    stepEnd(lesson, "write"));
+    reveal);
   reveal.id = "napishi-reveal";
   if (saved.revealed) show();
   bindAccentBar(section);
@@ -2734,9 +3055,7 @@ function renderNapishi(lesson) {
 // ------------------------------------------------------------------ vocabulary
 
 function posLabel(pos) {
-  const custom = state.english ? null : state.course?.ui_strings?.pos;
-  const map = { ...POS_EN, ...(custom || {}) };
-  return String(pos || "").split("/").map((part) => map[part.trim()] || part.trim()).join(" / ");
+  return String(pos || "").split("/").map((part) => POS_EN[part.trim()] || part.trim()).join(" / ");
 }
 
 function renderVocabulary(lesson) {
@@ -2780,9 +3099,7 @@ function exportVocabulary() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-// ------------------------------------------------------------------ finish & Anki
-
-// ------------------------------------------------------------------ workbook book
+// ------------------------------------------------------------------ workbook book and Anki
 
 function renderWorkbookBook(lesson, order, part) {
   const groups = Core.storySections(lesson).map((section, i) => renderWorkbook(lesson, section, i, { book: true })).filter(Boolean);
@@ -2801,7 +3118,6 @@ function renderWorkbookBook(lesson, order, part) {
     renderStepper(lesson),
     ...groups,
     groups.length ? null : ui("p", "no_exercises", { class: "status-card" }),
-    stepEnd(lesson, "workbook"),
     renderPagination(lesson, "/workbook")
   ];
 }
@@ -2831,28 +3147,7 @@ function showStoryFromWorkbook(lesson, segmentId) {
   requestAnimationFrame(() => scrollToSegment(segmentId));
 }
 
-function renderFinish(lesson, order) {
-  const finished = completed().has(lesson.id);
-  const label = lesson.completion?.button_label;
-  const button = h("button", { type: "button", class: "button primary finish-button", "aria-pressed": String(finished) });
-  const update = (done) => {
-    button.replaceChildren();
-    if (done) button.append(h("span", { "aria-hidden": "true" }, "✓ "), h("span", { lang: tl("finished_state")[1] }, bare(t("finished_state"))));
-    else if (label) button.append(h("span", { lang: targetLang() }, label));
-    else button.append(ui("span", "finish"));
-    button.setAttribute("aria-pressed", String(done));
-  };
-  update(finished);
-  state.refreshFinish = update;
-  button.addEventListener("click", () => {
-    const done = !completed().has(lesson.id);
-    setCompletion(lesson.id, done);
-    update(done);
-    renderNav();
-    if (stepperFor(lesson)) refreshStepper(lesson);
-    const [text, lang] = tl(done ? "finished_announce" : "unfinished_announce", { title: lesson.title });
-    toast(text, lang);
-  });
+function renderAnki(lesson, order) {
   const cumulative = order > 1 ? ui("button", "anki_cumulative", { type: "button", class: "button secondary", onclick: () => downloadAnki(lesson, true) }, { n: order }) : null;
   let includeKnown = null;
   if (inflectingAnki()) {
@@ -2860,8 +3155,7 @@ function renderFinish(lesson, order) {
     box.addEventListener("change", () => store(courseKey("anki-include-known"), box.checked ? "1" : "0"));
     includeKnown = h("label", { class: "anki-known", for: "anki-include-known" }, box, " ", ui("span", "anki_include_known"));
   }
-  return h("footer", { class: "lesson-finish", id: "lesson-finish" },
-    button,
+  return h("footer", { class: "lesson-anki", id: "lesson-anki" },
     h("div", { class: "anki-actions" },
       ui("button", "anki_lesson", { type: "button", class: "button secondary", onclick: () => downloadAnki(lesson, false) }),
       cumulative, includeKnown));
@@ -2870,8 +3164,10 @@ function renderFinish(lesson, order) {
 function renderPagination(lesson, suffix = "") {
   const list = entries();
   const index = list.findIndex((entry) => entry.id === lesson.id);
-  const previous = list.slice(0, index).reverse().find(available);
-  const next = list.slice(index + 1).find(available);
+  // The workbook's Previous/Next skip chapters that have no workbook.
+  const eligible = (entry) => available(entry) && (suffix !== "/workbook" || entryHasWorkbook(entry));
+  const previous = list.slice(0, index).reverse().find(eligible);
+  const next = list.slice(index + 1).find(eligible);
   const link = (entry, key, rel) => (entry
     ? h("a", { class: `page-link ${rel}`, href: `#${encodeURIComponent(entry.id)}${suffix}`, rel },
       rel === "prev" ? h("span", { "aria-hidden": "true" }, "← ") : null,
@@ -2929,7 +3225,6 @@ async function downloadAnki(lesson, cumulative) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   const [msg, lang] = tl("anki_done", { n: cards.length });
   toast(msg, lang);
-  if (stepperFor(lesson) && !stepTicks(lesson.id).anki) setTick(lesson, "anki", true);
 }
 
 // ------------------------------------------------------------------ navigation drawer
@@ -2978,15 +3273,12 @@ async function init() {
   const picked = pickCourse(state.index);
   state.baseUrl = picked.base;
   state.indexEntry = picked.entry;
-  state.english = store("english-chrome") !== "0";
   try {
     state.course = await loadJSON(new URL("course.json", state.baseUrl).href);
   } catch (error) { showError(error); return; }
   if (state.course.id && (state.index?.courses || []).some((course) => course.id === state.course.id)) store("last-course", state.course.id);
   state.notesHidden = setting("notes-hidden", "notes-hidden") === "1";
   state.oral = setting("oral", "pensa-oral") === "1";
-  // English interface by default: the toggle opts into target-language chrome.
-  state.english = setting("english", "english-chrome") !== "0";
   applyChrome();
   installStressStripper();
   if (stressHiddenEverywhere()) stripStressNodes(document.body);
@@ -3020,18 +3312,6 @@ function boot() {
     if (!narrowNav()) toggleSidebar();
     else if ($("#course-nav").classList.contains("open")) closeNav(true); else openNav();
   });
-  $("#english-toggle").addEventListener("click", () => {
-    state.english = !state.english;
-    store(courseKey("english"), state.english ? "1" : "0");
-    const scroll = window.scrollY;
-    applyChrome();
-    if (state.view === "lesson" && state.current) renderLesson(state.current);
-    else if (state.view === "overview") showOverview(false);
-    else if (state.view === "intro") showIntro(false);
-    else if (state.view === "whats-next") showWhatsNext(false);
-    window.scrollTo(0, scroll);
-    $("#english-toggle").focus();
-  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && glossPop) { event.preventDefault(); closeGloss(); return; }
     if (event.key === "Escape") closeGloss(); // also cancels a lookup still loading
@@ -3043,6 +3323,7 @@ function boot() {
   }, true);
   $("#lightbox").addEventListener("click", (event) => { if (event.target === event.currentTarget) event.currentTarget.close(); });
   window.addEventListener("hashchange", () => {
+    invalidatePendingViews();
     const hash = decodeURIComponent(location.hash.slice(1));
     if (document.getElementById(hash)?.classList.contains("seg")) return;
     // Back/forward between steps of the open lesson scrolls instead of re-rendering it.
@@ -3062,28 +3343,22 @@ function boot() {
   });
   window.addEventListener("resize", () => {
     if (!narrowNav()) closeNav(false);
+    // The sticky header's height changes at the narrow breakpoint.
+    if (chapterPlayer && Math.round($(".site-header")?.getBoundingClientRect().height || 0) !== chapterPlayer.headerHeight) observeChapterAudio();
     syncNavToggle();
     placeGloss();
     scheduleAlign();
   });
   document.fonts?.ready?.then(scheduleAlign);
   window.visualViewport?.addEventListener("resize", placeGloss);
-  // Timing: any input counts as activity; leaving the page saves the time so far.
-  for (const type of ["scroll", "keydown", "pointerdown", "pointermove", "touchstart", "input"]) {
-    window.addEventListener(type, noteActivity, { passive: true, capture: true });
-  }
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") { timerTick(); flushTiming(); } else timer.last = Date.now();
-  });
-  window.addEventListener("pagehide", () => { timerTick(); flushTiming(); });
   init();
 }
 
 // Pure helpers for Node tests (tests/fast/static-app.test.cjs loads this file in a vm).
 globalThis.IllustratedReader = {
   stripStress, latinLetters, formsTable, lexemeFormsIndex, containsLexeme, commonPrefix,
-  knownList, isWorkbookExercise, isNapishi, sectionExercises, napishiOf, buildSteps, nextStep, addTime, timingExport, STEP_KINDS,
-  exerciseBook, hasWorkbook, isWorkbookStep,
+  knownList, isWorkbookExercise, isNapishi, sectionExercises, napishiOf, buildSteps, STEP_KINDS,
+  exerciseBook, hasWorkbook, isWorkbookStep, entryHasWorkbook, placeMarginNotes, tableCellParts, grammarIndexChapter,
   UI_DEFAULTS
 };
 if (typeof document !== "undefined" && document.getElementById?.("main")) boot();
