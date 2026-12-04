@@ -1,0 +1,980 @@
+{
+  "schema_version": "0.2.0-proposed",
+  "id": "ru-mir-01-l41",
+  "course_id": "ru-mir-01",
+  "order": 41,
+  "title": "Ломоносов (после главы 10)",
+  "part": 5,
+  "status": "draft",
+  "text_status": "draft",
+  "content_version": "0.1.0-reading-draft",
+  "provenance": {
+    "author": "Claude Opus 5.5 (model-written side reading), from an owner-approved draft by Claude Opus",
+    "model": "claude-opus-5-5",
+    "prompt": "docs/russian-mir-readings-design.md; content/ru/plan/OWNER-SPEC.md (Side readings); content/ru/plan/chapters.json row 41; scratchpad draft lomonosov-draft.md; Codex review cx 1204-142401-973",
+    "review_required": "A fluent Russian reader before the reading leaves draft",
+    "notes": [
+      "Written from the owner-approved Lomonosov draft (Claude Opus), keeping its eight sections, content and both closing quotations; the letter's own «болван» sentence was added as a quotation, with three short sourced details (the 1739 Khotin ode, the Poltava mosaic, the voyages with his father from age ten). 704 running words against the plan's advisory 900: the owner asked for about 750, so the length warnings are left; nothing was padded.",
+      "Facts corrected or softened from the draft: Kholmogory is on the Northern Dvina near the sea, not on its shore; 'studied in one year what others did in three' became 'learned very fast and was soon among the best pupils' (Verevkin: two promotions in his first year, sent to Petersburg in 1735 «ради отличных успехов»); 'the first Russian professor' became 'he and Trediakovsky were the first Russian professors' (both 1745); 'once even fought' was cut (only the 1743 house arrest stays); 'the Empress loved his verse' became the 2,000-rouble reward for an ode (unnamed; it was the 1748 ode); the altyn a day is the Academy's stipend, per the letter; 'Pushkin a hundred years later' became 'in 1834'. After the Codex review: the unsourced childhood details (seeing the aurora, the compass, 'his first knowledge of the world') and 'he read alone, far from home' were cut; 'soon he read better than anyone' became Verevkin's 'within two years the best reader in his parish church'; 'day and night' became Verevkin's 'always carried them with him'; «врата учёности» is attributed through Verevkin («Сам он потом называл их вратами своей учености»); 'almost only Germans' became 'almost all foreigners'; 'long night / the sun hardly sets' became 'long nights in winter, short ones in summer'.",
+      "Fact-to-source: birth, family, ships, mother's death at nine, admission as a nobleman's son, Marburg/Wolff, Freiberg, marriage, return 1741, professor 1745, house arrest 1743, laboratory 1748, glass and mosaics, Venus 1761, the Grammar, the university 1755, death 1765: ru-wikipedia-lomonosov. Voyages with his father every summer from age ten, as far as the Northern Ocean; learning to read and becoming the best reader in his church within two years; the neighbours' (Dudin's) two books, always carried and learnt by heart, called «врата учености»; leaving at night while the house slept, with the two books, two shirts and a sheepskin coat; the fish convoy; three weeks to Moscow; two promotions in his first school year and Latin verses a year later; the Khotin ode of 1739 sent to Petersburg: verevkin-1784. The stepmother's hostility to his reading instead of working: solovyov-istoriya-22. The stipend, bread and kvass, paper and shoes, five years, the pupils' taunt: lomonosov-1753-letter. First Russian professors in 1745 and the foreign professors before them: ran-history-gnpbu. The mosaic's place today: spbran-2026-mosaic. The 2,000 roubles: ras-lomonosov-poetry. The ode lines: lomonosov-1747-ode. Pushkin's two sentences: pushkin-1834. General knowledge, not separately sourced: White Sea geography, long winter and short summer nights, kvass, the verst, MSU bearing Lomonosov's name, Shuvalov as the Empress's favourite and the addressee of Lomonosov's university plans (the 1754 letter; confirmed by the reviewer, not re-checked by the writer).",
+      "Grammar: capped at Глава 10. The analyser licenses past-tense perfectives broadly, so beyond-cap constructions were marked by hand with linked form notes at first use: который, multidirectional ходят, comparative/superlative лучше/лучший, genitive plural (соседей, крестьян, вёрст, месяцев, рублей), instrumental plural (учителями, немецкими) and predicate instrumental (учителем был), imperative + -де, the брать → взять pair, non-whitelisted perfective pasts (вошёл, поехали, послала, написал, женился, вернулся, открыли, создал), 3pl subjectless брали/открыли, хотел, чтобы + past, relative где, and in the ode the animate accusative plural (собственных Платонов, быстрых … Невтонов). Pins: село (noun), женился (pf), собственных and быстрых (accusative plural). The remaining reading-grammar-ambiguity notes are harmless analyser alternatives (Ломоносов vs ломонос, numeral nom/acc, по as a surname, из as a name), left unpinned.",
+      "Vocabulary: the reading's own lexemes are in lexicon-deltas/chten-41.json, all dated to lesson 41 (entry, sense, form and card), none editing an existing entry; verb cards are production: false. Proper names were added to course.json names_personal/names_place/names_other (names are licensed course-wide there; Мир never uses these). No stress marks are stored in the lesson, delta or gloss sidecar (owner, 2026-12-04).",
+      "Tap glosses: glosses/chten-41.json covers every token not in the shared forms table, gives phrase glosses with word components where a shared entry would mislead, and overrides shared senses and form labels that are wrong here (Михаил 'the Tsar's brother' → Lomonosov; их/его/её possessive → object pronoun; что 'what' → 'that'; через 'after' → 'through'; дома noun → 'at home'; ходил 'on foot' → 'went out to sea'; case labels for церкви, книги, двери, учеников, физике; year phrases). The shared table is not changed.",
+      "The dialogue warning (dialogue share) does not apply to an article."
+    ],
+    "review_questions": [
+      {
+        "resolved": true,
+        "resolution": "Letter of 10 May 1753 (not 31 May), ПСС т. 10, с. 478–480, first published 1784, ч. 1, с. 324–326; wording checked in a reprint that cites ПСС (Codex review and writer). ё added in «пришёл».",
+        "segment_id": "ru-mir-01-l41-s039",
+        "quote": "«Смотри-де, какой болван лет в двадцать пришёл латине учиться!»",
+        "question": "Source of the pupils' taunt: date and wording of the letter."
+      },
+      {
+        "resolved": true,
+        "resolution": "Accepted by the review: a denezhka is half a kopeck, so «на денежку хлеба и на денежку квасу» is one kopeck; the rest went on paper and shoes.",
+        "segment_id": "ru-mir-01-l41-s042",
+        "quote": "Академия давала ему алтын в день — три копейки.",
+        "question": "Is 'the Academy gave him an altyn a day' a fair rendering of «один алтын в день жалованья», and is bread and kvass = one kopeck right?"
+      },
+      {
+        "resolved": true,
+        "resolution": "Nobleman's son is the account of his admission in January 1731 (ru-wikipedia-lomonosov); the priest's-son claim (Solovyov) belongs to a later episode and is not used.",
+        "segment_id": "ru-mir-01-l41-s035",
+        "quote": "Тогда Михаил сказал неправду: он сказал, что он сын дворянина.",
+        "question": "Nobleman's son or priest's son?"
+      },
+      {
+        "resolved": true,
+        "resolution": "Verevkin's 1784 biography: «Сам он потом называл их вратами своей учености». The text now reads «Потом он сам называл…», sourced to verevkin-1784; no extant text by Lomonosov is claimed.",
+        "segment_id": "ru-mir-01-l41-s019",
+        "quote": "Потом он сам называл эти книги «вратами своей учёности».",
+        "question": "Who reports «врата учёности»?"
+      },
+      {
+        "resolved": true,
+        "resolution": "Yes: «первые русские профессора (с 1745 г.)» (ran-history-gnpbu). Richmann (1741) was the first Russia-born professor, so the headnote now says 'first two Russian professors', not 'Russian-born'.",
+        "segment_id": "ru-mir-01-l41-s059",
+        "quote": "Он и поэт Василий Тредиаковский были первые русские профессора Академии наук.",
+        "question": "Were Lomonosov and Trediakovsky both made professors in 1745?"
+      },
+      {
+        "resolved": true,
+        "resolution": "Yes: on the main staircase of the building on Universitetskaya Embankment, moved there in 1925 (spbran-2026-mosaic).",
+        "segment_id": "ru-mir-01-l41-s064",
+        "quote": "Его большая мозаика «Полтавская баталия» сейчас висит в здании Академии наук в Петербурге.",
+        "question": "Does the Poltava mosaic hang in the Academy building today?"
+      },
+      {
+        "resolved": true,
+        "resolution": "The ode of 1748 (ras-lomonosov-poetry); the text leaves the ode unnamed, which is accurate.",
+        "segment_id": "ru-mir-01-l41-s072",
+        "quote": "Но он писал оды императрице Елизавете, и за одну оду она дала ему две тысячи рублей.",
+        "question": "Which ode earned the 2,000 roubles?"
+      },
+      {
+        "resolved": true,
+        "resolution": "«разумом»: ПСС т. 8 (1959), lines 218–220, checked on feb-web.ru. ПСС prints «раждать»; the reading uses modern «рождать». The grammar note now gives the animate accusative plural, not a genitive.",
+        "segment_id": "ru-mir-01-l41-s079",
+        "quote": "«…Что может собственных Платонов\nИ быстрых разумом Невтонов\nРоссийская земля рождать».",
+        "question": "«разумом» or «разумов»?"
+      },
+      {
+        "resolved": true,
+        "resolution": "Kholmogory (64° N) is south of the Arctic Circle: the text now says only that winter nights are long and summer nights short, not that the sun does not set.",
+        "segment_id": "ru-mir-01-l41-s005",
+        "quote": "Зимой там долгие ночи, а летом — короткие.",
+        "question": "Is the northern-light description accurate?"
+      },
+      {
+        "resolved": true,
+        "resolution": "Yes: Verevkin says he sent it from Marburg to the Academy's president Korff; the review confirms it was written in Freiberg in autumn 1739. The text does not say where it was sent from.",
+        "segment_id": "ru-mir-01-l41-s054",
+        "quote": "В 1739 году он написал оду о победе русской армии под Хотином и послал её в Петербург.",
+        "question": "Was the Khotin ode sent to Petersburg in 1739?"
+      },
+      {
+        "resolved": true,
+        "resolution": "Yes per the review: the university plan to Shuvalov provided separate schools for nobles and разночинцы; the sentence does not claim admission for serfs.",
+        "segment_id": "ru-mir-01-l41-s074",
+        "quote": "Он писал об этом Ивану Шувалову, другу императрицы.",
+        "question": "Is 'not only the children of nobles' a fair summary of the 1755 university?"
+      }
+    ]
+  },
+  "learning_contract": {
+    "grammar_target_id": "G10",
+    "new_lexeme_ids": []
+  },
+  "story": {
+    "sections": [
+      {
+        "id": "ru-mir-01-l41-sec1",
+        "title": "Север",
+        "segments": [
+          {
+            "id": "ru-mir-01-l41-s001",
+            "text": "Далеко на севере России есть Белое море.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s002",
+            "text": "Недалеко от моря, на большой реке Северной Двине, есть старое село Холмогоры.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "село",
+                "gloss": "село: большая деревня, там есть церковь",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": []
+              }
+            ],
+            "pins": [
+              {
+                "start": 62,
+                "end": 66,
+                "token": "село",
+                "lemma": "село"
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s003",
+            "text": "Рядом с селом, на острове, была маленькая деревня Мишанинская."
+          },
+          {
+            "id": "ru-mir-01-l41-s004",
+            "text": "Там в 1711 году родился Михаил Васильевич Ломоносов."
+          },
+          {
+            "id": "ru-mir-01-l41-s005",
+            "text": "Зимой там долгие ночи, а летом — короткие."
+          },
+          {
+            "id": "ru-mir-01-l41-s006",
+            "text": "Отец Михаила, Василий Дорофеевич, был помор.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s007",
+            "text": "Поморы — это люди, которые живут у Белого моря.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "люди, которые живут",
+                "gloss": "люди, которые живут = люди; они живут",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Relative pronoun который 'who, which', agreeing with its noun (here plural): taught after Глава 10."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s008",
+            "text": "Они ловят рыбу и ходят на кораблях по морю, далеко на север.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ходят на кораблях",
+                "gloss": "ходят ↔ идут (один раз)",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Multidirectional ходить: regular trips there and back (here: they sail). One journey would be идут."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s009",
+            "text": "Земли у них мало, а море большое."
+          },
+          {
+            "id": "ru-mir-01-l41-s010",
+            "text": "Отец был не бедный: у него были свои корабли."
+          },
+          {
+            "id": "ru-mir-01-l41-s011",
+            "text": "Мать Михаила умерла, когда ему было девять лет.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s012",
+            "text": "С десяти лет отец каждое лето брал его с собой в море, ловить рыбу.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "С десяти лет",
+                "gloss": "с десяти лет ← десять: с 10 лет",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "с + genitive 'from': десяти is the genitive of десять ('from the age of ten')."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s013",
+            "text": "Иногда они ходили очень далеко, в Северный океан."
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l41-sec2",
+        "title": "Книги",
+        "segments": [
+          {
+            "id": "ru-mir-01-l41-s014",
+            "text": "В деревне мало кто умел читать.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s015",
+            "text": "Михаил учился читать в своей деревне."
+          },
+          {
+            "id": "ru-mir-01-l41-s016",
+            "text": "Через два года он читал в церкви лучше всех.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "лучше всех",
+                "gloss": "лучше ← хорошо; лучше всех = как никто",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Comparative лучше 'better' (of хорошо); лучше всех 'better than everyone, best'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s017",
+            "text": "У соседей Михаил увидел две книги: «Грамматику» Мелетия Смотрицкого и «Арифметику» Леонтия Магницкого.",
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "У соседей",
+                "gloss": "у соседей ← у соседа (сосед → соседи)",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Genitive plural after у: taught in Глава 15."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s018",
+            "text": "Он всегда носил их с собой и скоро знал их наизусть."
+          },
+          {
+            "id": "ru-mir-01-l41-s019",
+            "text": "Потом он сам называл эти книги «вратами своей учёности».",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "«вратами своей учёности»",
+                "gloss": "называл (чем?) вратами ← врата",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Instrumental after называть 'to call (something) X'; врата is plural only."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s020",
+            "text": "Врата — это большие двери."
+          },
+          {
+            "id": "ru-mir-01-l41-s021",
+            "text": "Через эти двери он вошёл в науку.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "вошёл",
+                "gloss": "вошёл = в + шёл",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Perfective past of войти 'to go in, enter' (prefix в- 'into')."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s022",
+            "text": "Дома было трудно.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s023",
+            "text": "У Михаила была мачеха."
+          },
+          {
+            "id": "ru-mir-01-l41-s024",
+            "text": "Она не любила, когда мальчик сидел с книгой, а не работал."
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l41-sec3",
+        "title": "Дорога в Москву",
+        "segments": [
+          {
+            "id": "ru-mir-01-l41-s025",
+            "text": "В деревне нельзя было учиться дальше.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s026",
+            "text": "А в Москве была школа: Славяно-греко-латинская академия."
+          },
+          {
+            "id": "ru-mir-01-l41-s027",
+            "text": "В декабре 1730 года Михаилу было девятнадцать лет."
+          },
+          {
+            "id": "ru-mir-01-l41-s028",
+            "text": "Ночью, когда все спали, он тайно ушёл из дома."
+          },
+          {
+            "id": "ru-mir-01-l41-s029",
+            "text": "С ним были две книги, две рубахи и тулуп."
+          },
+          {
+            "id": "ru-mir-01-l41-s030",
+            "text": "С севера в Москву зимой шли обозы с рыбой.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s031",
+            "text": "Михаил шёл с обозом."
+          },
+          {
+            "id": "ru-mir-01-l41-s032",
+            "text": "Дорога была длинная — больше тысячи вёрст — и холодная.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "больше тысячи вёрст",
+                "gloss": "больше ← много; вёрст ← версты: 1000 вёрст ≈ 1000 км",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "больше 'more' + genitive; вёрст is genitive plural of верста (an old unit, about 1 km)."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s033",
+            "text": "Через три недели, в январе 1731 года, он был в Москве."
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l41-sec4",
+        "title": "Академия",
+        "segments": [
+          {
+            "id": "ru-mir-01-l41-s034",
+            "text": "В академию детей крестьян не брали.",
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "детей крестьян не брали",
+                "gloss": "не брали = академия не брала",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "детей крестьян = 'children of peasants': крестьян is genitive plural ('of peasants'); детей is the object (genitive plural, as often after a negated verb). не брали is a 3rd-person plural with no subject: 'were not admitted'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s035",
+            "text": "Тогда Михаил сказал неправду: он сказал, что он сын дворянина."
+          },
+          {
+            "id": "ru-mir-01-l41-s036",
+            "text": "Его взяли.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "Его взяли",
+                "gloss": "брали → взяли",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "взять, the perfective partner of брать (a different stem): one event. No subject: 'he was admitted'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s037",
+            "text": "Ученики в первом классе были маленькие мальчики, а Михаилу было уже девятнадцать лет.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s038",
+            "text": "Потом Ломоносов писал, что мальчики кричали и показывали на него пальцем:"
+          },
+          {
+            "id": "ru-mir-01-l41-s039",
+            "text": "«Смотри-де, какой болван лет в двадцать пришёл латине учиться!»",
+            "quotation": true,
+            "source_ref": "lomonosov-1753-letter",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "Смотри-де",
+                "gloss": "смотри! — говорят они",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Imperative смотри 'look!' with the old particle -де, which marks someone else's words."
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "лет в двадцать",
+                "gloss": "лет в двадцать ≈ двадцать лет",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Noun before the number = 'about': 'at twenty or so'. латине is an old form of латыни."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s040",
+            "text": "Михаил молчал и учился."
+          },
+          {
+            "id": "ru-mir-01-l41-s041",
+            "text": "Денег у него почти не было.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s042",
+            "text": "Академия давала ему алтын в день — три копейки.",
+            "source_ref": "lomonosov-1753-letter"
+          },
+          {
+            "id": "ru-mir-01-l41-s043",
+            "text": "На хлеб и квас шла только одна копейка, а остальное — на бумагу и на обувь.",
+            "source_ref": "lomonosov-1753-letter"
+          },
+          {
+            "id": "ru-mir-01-l41-s044",
+            "text": "Так он жил пять лет.",
+            "source_ref": "lomonosov-1753-letter"
+          },
+          {
+            "id": "ru-mir-01-l41-s045",
+            "text": "Но учился он очень быстро и скоро был среди лучших учеников.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "среди лучших учеников",
+                "gloss": "лучшие ← хорошие; среди = между",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Superlative лучший 'best'; genitive plural after среди 'among'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s046",
+            "text": "Скоро он писал по-латыни даже стихи."
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l41-sec5",
+        "title": "Петербург и Германия",
+        "segments": [
+          {
+            "id": "ru-mir-01-l41-s047",
+            "text": "В конце 1735 года лучшие ученики из Москвы поехали в Петербург, в Академию наук.",
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "поехали",
+                "gloss": "поехали = начали ехать",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Perfective поехать 'to set off (by vehicle)'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s048",
+            "text": "Ломоносов был среди них."
+          },
+          {
+            "id": "ru-mir-01-l41-s049",
+            "text": "В 1736 году Академия послала его в Германию.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "послала",
+                "gloss": "послала ← посылала",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Perfective past (one completed event); aspect is taught in Глава 11."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s050",
+            "text": "Там, в Марбурге, его учителем был философ Христиан Вольф.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "его учителем был",
+                "gloss": "кем был? — учителем",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Instrumental after быть: the role someone had ('his teacher was …')."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s051",
+            "text": "Ломоносов учился у него математике, физике и философии."
+          },
+          {
+            "id": "ru-mir-01-l41-s052",
+            "text": "Потом во Фрайберге он учился химии и горному делу."
+          },
+          {
+            "id": "ru-mir-01-l41-s053",
+            "text": "В Германии Ломоносов писал стихи по-русски.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s054",
+            "text": "В 1739 году он написал оду о победе русской армии под Хотином и послал её в Петербург.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "написал",
+                "gloss": "писал → написал: ода готова",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Perfective past (one completed event); aspect is taught in Глава 11."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s055",
+            "text": "Он много читал, спорил с учителями и часто не имел денег.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "с учителями",
+                "gloss": "с кем? — с учителями (-ями)",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Instrumental plural (-ами/-ями) after с."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s056",
+            "text": "В Марбурге он женился на дочери своей хозяйки, Елизавете Цильх.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "женился на дочери",
+                "gloss": "женился: она стала его женой",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "жениться на + prepositional 'to marry (of a man)'; here perfective past."
+              }
+            ],
+            "pins": [
+              {
+                "start": 14,
+                "end": 21,
+                "token": "женился",
+                "lemma": "жениться",
+                "feats": {
+                  "aspect": "perf"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l41-sec6",
+        "title": "Профессор",
+        "segments": [
+          {
+            "id": "ru-mir-01-l41-s057",
+            "text": "В 1741 году Ломоносов вернулся в Россию.",
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "вернулся",
+                "gloss": "вернулся = опять пришёл (домой)",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Perfective past of вернуться 'to return'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s058",
+            "text": "В 1745 году он стал профессором химии."
+          },
+          {
+            "id": "ru-mir-01-l41-s059",
+            "text": "Он и поэт Василий Тредиаковский были первые русские профессора Академии наук."
+          },
+          {
+            "id": "ru-mir-01-l41-s060",
+            "text": "До них почти все профессора Академии были иностранцы."
+          },
+          {
+            "id": "ru-mir-01-l41-s061",
+            "text": "Ломоносов работал и в химии, и в физике.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s062",
+            "text": "В 1748 году у него была первая в России химическая лаборатория."
+          },
+          {
+            "id": "ru-mir-01-l41-s063",
+            "text": "Он делал цветное стекло и мозаики."
+          },
+          {
+            "id": "ru-mir-01-l41-s064",
+            "text": "Его большая мозаика «Полтавская баталия» сейчас висит в здании Академии наук в Петербурге."
+          },
+          {
+            "id": "ru-mir-01-l41-s065",
+            "text": "Он писал о теплоте, о воздухе, о северном сиянии."
+          },
+          {
+            "id": "ru-mir-01-l41-s066",
+            "text": "В 1761 году Венера шла по Солнцу, и Ломоносов смотрел на неё."
+          },
+          {
+            "id": "ru-mir-01-l41-s067",
+            "text": "Он увидел, что у Венеры есть атмосфера."
+          },
+          {
+            "id": "ru-mir-01-l41-s068",
+            "text": "Он написал «Российскую грамматику» и писал о том, как писать стихи по-русски."
+          },
+          {
+            "id": "ru-mir-01-l41-s069",
+            "text": "Ломоносов был человек трудный.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s070",
+            "text": "Он громко спорил с немецкими профессорами и кричал на них.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "с немецкими профессорами",
+                "gloss": "с какими? — с немецкими (-ими)",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Instrumental plural of adjectives: -ими/-ыми."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s071",
+            "text": "За это в 1743 году он несколько месяцев сидел под арестом.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "несколько месяцев",
+                "gloss": "несколько + месяцев ← месяцы",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Genitive plural after несколько 'several'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s072",
+            "text": "Но он писал оды императрице Елизавете, и за одну оду она дала ему две тысячи рублей.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "две тысячи рублей",
+                "gloss": "2000 рублей; рублей ← рубли",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Genitive plural рублей after тысяча."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l41-sec7",
+        "title": "Университет",
+        "segments": [
+          {
+            "id": "ru-mir-01-l41-s073",
+            "text": "Ломоносов хотел, чтобы в России был университет, где могут учиться не только дети дворян.",
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "хотел, чтобы в России был",
+                "gloss": "хотел, чтобы был = хотел: пусть будет",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "чтобы + past tense after хотеть: 'wanted there to be'."
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "где могут учиться",
+                "gloss": "университет, где = в университете",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Relative где connects the university to what can happen there: 'a university where …'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s074",
+            "text": "Он писал об этом Ивану Шувалову, другу императрицы."
+          },
+          {
+            "id": "ru-mir-01-l41-s075",
+            "text": "В 1755 году в Москве открыли университет.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "открыли",
+                "gloss": "открыли: кто? — не важно",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Perfective past with no subject (3rd plural): 'the university was opened'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s076",
+            "text": "Сейчас это МГУ, и он носит имя Ломоносова."
+          },
+          {
+            "id": "ru-mir-01-l41-s077",
+            "text": "Ломоносов умер в Петербурге в 1765 году.",
+            "paragraph_start": true
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l41-sec8",
+        "title": "Две цитаты",
+        "segments": [
+          {
+            "id": "ru-mir-01-l41-s078",
+            "text": "В оде 1747 года Ломоносов писал о России:",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s079",
+            "text": "«…Что может собственных Платонов\nИ быстрых разумом Невтонов\nРоссийская земля рождать».",
+            "quotation": true,
+            "source_ref": "lomonosov-1747-ode",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "собственных Платонов",
+                "gloss": "своих Платонов; Платонов ← Платоны",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Animate accusative plural: these forms look like the genitive plural. The poetic word order puts the objects before the subject and the infinitive: '(to show) that the Russian land can bring forth its own Platos and Newtons quick in intellect'."
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "быстрых разумом",
+                "gloss": "быстрых разумом = быстро думают",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": []
+              }
+            ],
+            "pins": [
+              {
+                "start": 12,
+                "end": 23,
+                "token": "собственных",
+                "lemma": "собственный",
+                "feats": {
+                  "case": "accs"
+                }
+              },
+              {
+                "start": 35,
+                "end": 42,
+                "token": "быстрых",
+                "lemma": "быстрый",
+                "feats": {
+                  "case": "accs"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s080",
+            "text": "Невтон — это Ньютон."
+          },
+          {
+            "id": "ru-mir-01-l41-s081",
+            "text": "Ломоносов хотел сказать: в России тоже могут быть свои великие учёные."
+          },
+          {
+            "id": "ru-mir-01-l41-s082",
+            "text": "В 1834 году Пушкин написал о Ломоносове:",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l41-s083",
+            "text": "«Он создал первый университет.",
+            "quotation": true,
+            "source_ref": "pushkin-1834",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "создал",
+                "gloss": "создал = сделал (новое)",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Perfective past of создать 'to create'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l41-s084",
+            "text": "Он, лучше сказать, сам был первым нашим университетом».",
+            "quotation": true,
+            "source_ref": "pushkin-1834",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "лучше сказать",
+                "gloss": "лучше сказать = точнее",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Pushkin's praise is rhetorical: Lomonosov as a one-man university, not a claim that no earlier university existed (the Petersburg Academy had had a small university attached to it since the 1720s)."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [],
+  "reading": {
+    "after_chapter": 10,
+    "form": "article",
+    "headnote_en": "Mikhail Lomonosov (1711–1765) was a fisherman's son from the White Sea coast who walked to Moscow to study and became, with the poet Trediakovsky, one of the first two Russian professors of the Academy of Sciences (1745): a chemist, physicist, poet and grammarian, and the moving spirit behind Moscow University. Russians still tell his life as the story of what a talented boy from the provinces can do. This article was written for this course; the quotations are original: Lomonosov's letter of 10 May 1753 to Ivan Shuvalov, his ode of 1747, and Pushkin's essay of 1834.",
+    "sources": [
+      {
+        "id": "lomonosov-1753-letter",
+        "work": "M. V. Lomonosov, letter to I. I. Shuvalov of 10 May 1753 (the passage on his years in the Moscow Spassky schools: «один алтын в день жалованья», «на денежку хлеба и на денежку квасу, прочее на бумагу, на обувь», «пять лет», «смотри-де, какой болван лет в двадцать пришел латине учиться!»)",
+        "first_published": "1784: Полное собрание сочинений Михайла Васильевича Ломоносова, ч. 1 (СПб.: Академия наук), с. 324–326",
+        "edition": "vostlit.info transcription of a modern reprint of Lomonosov's letters whose note reads «Печатается по: ПСС, т. 10, с. 478–480»; checked there. The printed ПСС т. 10 (1957) was not inspected directly.",
+        "pages": "ПСС т. 10, с. 478–480 (as cited by the reprint)",
+        "rights_basis": "Public domain: Lomonosov d. 1765. Only the letter's own words are used; ё added in «пришёл»."
+      },
+      {
+        "id": "verevkin-1784",
+        "work": "M. I. Verevkin, «Жизнь покойного Михаила Васильевича Ломоносова» (the first biography, printed with the 1784 Academy edition of his works)",
+        "first_published": 1784,
+        "edition": "ru.wikisource transcription of the 1784 text",
+        "pages": "unpaginated (Wikisource transcription)",
+        "rights_basis": "Public domain: Verevkin d. 1795. Facts, and the reported phrase «вратами своей учености»."
+      },
+      {
+        "id": "solovyov-istoriya-22",
+        "work": "S. M. Solovyov, «История России с древнейших времён», т. XXII, гл. V (the account of Lomonosov's youth and stepmother)",
+        "first_published": 1872,
+        "edition": "ru.wikisource transcription",
+        "pages": "unpaginated (Wikisource transcription)",
+        "rights_basis": "Public domain: Solovyov d. 1879. Facts only."
+      },
+      {
+        "id": "lomonosov-1747-ode",
+        "work": "M. V. Lomonosov, «Ода на день восшествия на всероссийский престол ея величества государыни императрицы Елисаветы Петровны 1747 года», lines 218–220: «Что может собственных Платонов / И быстрых разумом Невтонов / Российская земля рождать»",
+        "first_published": 1747,
+        "edition": "Ломоносов М. В. Полное собрание сочинений, т. 8 (М.; Л.: Изд-во АН СССР, 1959), feb-web.ru transcription, checked there; modern orthography («рождать» for ПСС «раждать»)",
+        "pages": "ПСС т. 8, ode at с. 196 ff.; lines 218–220 (с. 206 per the reviewer)",
+        "rights_basis": "Public domain: Lomonosov d. 1765. Only the poem's text is used, not the edition's apparatus."
+      },
+      {
+        "id": "pushkin-1834",
+        "work": "A. S. Pushkin, «Путешествие из Москвы в Петербург», chapter «Ломоносов» (written December 1833 – April 1834)",
+        "first_published": 1841,
+        "edition": "А. С. Пушкин, Собрание сочинений в 10 т., т. 6 (М.: ГИХЛ, 1962); ru.wikisource transcription",
+        "pages": "unpaginated (Wikisource transcription)",
+        "rights_basis": "Public domain: Pushkin d. 1837. Only Pushkin's own words are used."
+      },
+      {
+        "id": "ru-wikipedia-lomonosov",
+        "work": "«Ломоносов, Михаил Васильевич», Russian Wikipedia: birthplace, father's ships, mother's death when he was nine, the nobleman's-son claim on admission (January 1731), Marburg and Freiberg, marriage (26 May 1740) to Elisabeth Christine Zilch, return 1741, professor of chemistry 1745, the 1743 house arrest, the 1748 laboratory, coloured glass and mosaics, Venus 1761, the Russian Grammar (1755), the university (1755), death 4 (15) April 1765",
+        "first_published": "online, continuously revised",
+        "edition": "https://ru.wikipedia.org/wiki/Ломоносов,_Михаил_Васильевич (consulted 2026-12-04)",
+        "pages": "unpaginated",
+        "rights_basis": "Facts only; no text reproduced."
+      },
+      {
+        "id": "ran-history-gnpbu",
+        "work": "«Российская академия наук» (history of the Petersburg Academy), dates.gnpbu.ru: «первые русские профессора (с 1745 г.) — М. В. Ломоносов … и поэт В. К. Тредиаковский»; Richmann (1741) the first Russia-born professor; the early professors (Euler, Delisle, Gmelin …) came from abroad",
+        "first_published": "online",
+        "edition": "https://dates.gnpbu.ru/4-9/Peterb_AN/peterb_an.htm (consulted 2026-12-04)",
+        "pages": "unpaginated",
+        "rights_basis": "Facts only; no text reproduced."
+      },
+      {
+        "id": "spbran-2026-mosaic",
+        "work": "СПбО РАН, «Впервые в истории Академию наук на Университетской набережной ждет масштабная реставрация!» (27 April 2026): the Poltava mosaic on the main staircase of the Academy's building on Universitetskaya Embankment",
+        "first_published": "2026-04-27",
+        "edition": "https://spbran.ru/media/vpervye-v-istorii-akademiyu-nauk-na-universitetskoy-naberezhnoy-zhdet-masshtabnaya-restavraciya-vot-kak-ona-pomenyaetsya",
+        "pages": "unpaginated",
+        "rights_basis": "Facts only; no text reproduced."
+      },
+      {
+        "id": "ras-lomonosov-poetry",
+        "work": "Российская академия наук, «Основоположник новой русской поэзии» (Lomonosov portal): the 2,000-rouble reward for the ode of 1748",
+        "first_published": "online",
+        "edition": "https://www.ras.ru/lomonosov/2ce73c22-78e7-427f-bb92-26aa4fa4c6f4.aspx",
+        "pages": "unpaginated",
+        "rights_basis": "Facts only; no text reproduced."
+      }
+    ]
+  }
+}
