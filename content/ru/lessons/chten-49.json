@@ -1,0 +1,1291 @@
+{
+  "schema_version": "0.2.0-proposed",
+  "id": "ru-mir-01-l49",
+  "course_id": "ru-mir-01",
+  "order": 49,
+  "title": "Ляпунов: устойчивость движения (после главы 31)",
+  "part": 5,
+  "status": "draft",
+  "text_status": "draft",
+  "content_version": "0.1.0-reading-draft",
+  "provenance": {
+    "author": "Claude Opus 5.5 (model-written side reading); the 1892 excerpt is Lyapunov's own text",
+    "model": "claude-opus-5-5",
+    "prompt": "docs/russian-mir-readings-design.md; content/ru/plan/OWNER-SPEC.md (Side readings); content/ru/plan/chapters.json row 49; Чтения swarm writer brief; model lesson chten-41",
+    "review_required": "A fluent Russian reader before the reading leaves draft",
+    "notes": [
+      "Shape: a biography in four sections (Сын астронома, Ученик Чебышёва, Харьков, Что такое устойчивость?), the verbatim excerpt in three (Постановка вопроса is Lyapunov's own heading; Определение and Примеры are ours), and a closing biographical section (Петербург и Одесса). About 570 running words are ours, about 470 are Lyapunov's and Steklov's, and about 115 are the bracketed read-aloud lines; the analyser counts formula symbols too (1,269). The plan's 900 is advisory and the brief's window is 700–1,000: the excerpt cannot be shortened further without breaking the definition (the definition needs the unperturbed motion, the perturbations, the Q and F and the initial moment), so the length warning is left.",
+      "Excerpt: transcribed word for word by the writer from the page images of the 1892 first edition (eKhNUIR scan, files Liapunov_1892___1.pdf and ___2.pdf), modern orthography; every change is listed in reading.sources[lyapunov-1892].edition. The read-aloud lines «[Читается: …]», the «[…]» cut markers and the section titles «Определение» and «Примеры» carry no quotation flag and no source_ref: they are ours.",
+      "Fact-to-source: birth 1857 in Yaroslavl; father an astronomer and director of the Demidov Lyceum, who taught his eldest son; gymnasium in Nizhny Novgorod with a gold medal in 1876; university 1876, from natural sciences to mathematics; Chebyshev as the teacher who shaped his work; the master's thesis on the stability of ellipsoidal forms of equilibrium of a rotating fluid, defended in 1885; autumn 1885 to Kharkov to the chair of mechanics; the first Kharkov years spent preparing courses and counted by Lyapunov himself as a break in his research; work until 4 or 5 a.m.; the 1892 book after careful preparation, published by the Kharkov Mathematical Society; the problem since Lagrange and the inadequacy of the first approximation; the probability theorem from his Kharkov lectures; corresponding member 1900, academician 1901 in the chair of applied mathematics left vacant by Chebyshev's death; the return to Chebyshev's problem (whether figures of equilibrium close to the ellipsoids but not ellipsoidal exist: p. 240–241) and the rigorous proof, in the memoirs of 1905–1914, that they do, by proving the convergence of his successive approximations (pp. 247–249); his wife's death on 31 October 1918, his shot the same day, his death on 3 November in the university surgical clinic without regaining consciousness; Steklov's sentence: steklov-1919. Brothers, father's death when he was 11, the 1870 move with his mother, Mendeleev's lectures, the marriage (1886, cousin, Sechenov's niece), spring 1902 move, June 1917 move to Odessa because of tuberculosis, the control-theory legacy: ru-wikipedia-lyapunov. Defence in September 1892 at Moscow University with Zhukovsky as an opponent: akhiezer-1980 (Wikipedia gives 30 September; English Wikipedia 12 September, so no day is given). French translation 1907: eudml-1907. Title page imprint: lyapunov-1892.",
+      "Science notes (English margin notes): the direct method and the Lyapunov function, the first method by series, the probability theorem as the Lyapunov form of the central limit theorem (1901), the intermediate-axis effect, the inertia ellipsoid's semi-axes 1/√I, and Kepler's third law behind the period drift of a perturbed circular orbit: wikipedia-science-notes. The modern ε–δ restatement of the definition is read off Lyapunov's own definition. General knowledge, not separately sourced: the ball in a bowl and on a hilltop, and linearisation as 'keeping only the linear terms' (Steklov's 'отбрасываются все члены … в степенях выше первой', steklov-1919 p. 245).",
+      "Grammar (cap Глава 31): beyond-cap or archaic constructions get a linked margin note at first use, found by the analyser (genitive of numerals четырёх, present passive participles рассматриваемого and the short form выбираемы, the Latin letter k) and by hand (суть, 1pl 'let us' рассмотрим, passive -ся выражаются, является вопрос, бы in the relative clause, как … так и, -ою in собою/мгновенною, как бы … ни, the agentive instrumental with притягиваемая and составляемым). Pins: оба (nom.), показываем (finite verb), ничего (ru-nichego).",
+      "Second, narrow Codex check of the re-derived labels, the science notes and s008/s089 (cx 1204-162615-16250): fixed seven taps (Сам s014; его s022 and s047 = it; него s027 = оно; Один s031 acc.; ему s048 = он, the moment; известные s059 'known'); the Lyapunov-function note now requires a continuously differentiable function; the rigid-body note says 'for three distinct principal moments'; the probability note says 'converges in distribution to a standard normal variable' and no longer names the proof method (not checked by the writer); s008 has an English note giving Chebyshev's question in full (homogeneous mass, uniform rotation, continuous family); s089 is now sourced to Steklov p. 249; directional в/на and other prepositions glossed in context; Ляпунова labelled gen. or acc. per segment.",
+      "Vocabulary: 129 new lexemes dated to this lesson; 62 more words used here (движение, уравнение, скорость, предел, инерция, полёт …) belong to readings 45–48 and were dropped from this delta when it was reconciled with them by ID and by lemma + part of speech. The new lexemes cover the general vocabulary of the biography and the mathematical terms of the excerpt: устойчивость, равновесие, возмущение, невозмущённый, вещественный, неравенство, модуль, предел, эллипсоид инерции, радиус-вектор …), each with one recognition card. Words already owned by the lexicon keep their entries; where the shared gloss carries a Мир-specific or wrong sense the gloss sidecar overrides it (Шарик → шарик 'small ball', not the dog; по старому → старому 'old'; решить 'to solve', not 'to decide'; члены 'terms of an equation'; пропуск 'omission'; равно 'equals', not всё равно; стали/стал 'became'; Михаил Васильевич is Lyapunov's father). Every token in the text has an authored gloss in the sidecar. Proper names, formula symbols and the spoken letter names (ку, ка, эф, тэ, жи, эпсилон, эль, е) are declared incidental, with glosses in the sidecar.",
+      "Codex review (cx 1204-161230-17505, GPT-6.1 Sol): verdict blocked on annotations, quotation fidelity confirmed against the scan images. Fixed: B1 wrong taps (из неё = the problem; решить 'to solve' in s030; под + instr.; то свойство = тот; собою; радиус-вектор/скорость as distance and speed in s080; и = 'even' in s096); B2 case/number/gender labels, re-derived for every token by choosing among pymorphy's analyses with spaCy ru_core_news_sm 3.8 morphology and then correcting the remaining errors by hand; B3 first-use notes added (predicate instrumental s002, стать + instr. s003, считать + acc. + instr. s014, delimitative по- s022, называть + acc. + instr. s031, passive -ся at Читается s037; the s045 note now says -ся is passive 'here', not always); B4 the Lyapunov-function note now states positivity and V(0) = 0, the orbit note says 'can have a different period', the probability note mentions centring, normalising and Lyapunov's condition, and these notes are sourced (wikipedia-science-notes); B5 Chebyshev's problem narrowed in s008 and s089 to the existence of near-ellipsoidal figures, per Steklov; B6 spoken forms given at the first appearance of Q, F, L, E (margin notes) and s076 reads «модуль разности … и …»; B7 the s020 margin gloss is Russian, English moved to the note. Suggestions taken: noun card fronts for переменная, производная, постоянная; the s043 note; no comma before «и так далее» in the read-aloud lines."
+    ],
+    "review_questions": [
+      {
+        "resolved": false,
+        "segment_id": "ru-mir-01-l49-s096",
+        "quote": "«…в ней одной видел смысл жизни и часто говорил, что без научного творчества и самая жизнь для него ничего не стоит».",
+        "question": "Steklov's sentence was checked in the 2007 reprint (Нелинейная динамика), not in the 1919 Известия printing. The reprint has visible typos elsewhere (e.g. «беззаботное служение науки» just before, probably «беззаветное служение науке»), so the quoted words should be checked against the 1919 printing if a scan can be found. Codex located the 1919 printing on Math-Net.ru (p. 385); its OCR text supports the wording, but no page image was compared. The quotation is attributed to the text as checked in the 2007 reprint. The segment also triggers the 'speaker' warning because it opens with «…»: it is a quotation, not dialogue."
+      },
+      {
+        "resolved": true,
+        "resolution": "Codex review: 'в сентябре 1892 года' is supported by Akhiezer; no day is given.",
+        "segment_id": "ru-mir-01-l49-s020",
+        "quote": "Одним из оппонентов на защите был Николай Жуковский.",
+        "question": "The defence date differs between sources (30 September in Russian Wikipedia, 12 September in English Wikipedia; Akhiezer says only 'September'), so the text says «в сентябре». Is 'September 1892' safe?"
+      },
+      {
+        "resolved": true,
+        "resolution": "Codex review: acceptable variants (жи, большое for capitals, нулевое, модуль); the scope of модуль in s076 is now «модуль разности … и …».",
+        "segment_id": "ru-mir-01-l49-s073",
+        "quote": "[Читается: модуль эпсилон жи меньше или равен е большое жи; жи равно один, два, и так далее до ка.]",
+        "question": "Are these read-aloud conventions natural for a Russian mathematician: «жи» for j, «е большое» for capital E, «ку большое» for capital Q, «нулевое» for the subscript 0, «модуль» for |…|?"
+      }
+    ]
+  },
+  "learning_contract": {
+    "grammar_target_id": "G31",
+    "new_lexeme_ids": [],
+    "incidental": [
+      {
+        "form": "Александр Александра Александру Михайлович Ляпунов Ляпунова — A. M. Lyapunov, proper name"
+      },
+      {
+        "form": "Михаил Васильевич — Mikhail Vasilyevich Lyapunov, his father"
+      },
+      {
+        "form": "Борис — Boris Lyapunov, his brother"
+      },
+      {
+        "form": "Ярославле — Yaroslavl, place name"
+      },
+      {
+        "form": "Демидовского — the Demidov Lyceum, proper name"
+      },
+      {
+        "form": "Нижний Новгород — Nizhny Novgorod, place name"
+      },
+      {
+        "form": "Петербургский — St Petersburg (adjective), proper name"
+      },
+      {
+        "form": "Менделеева — Mendeleev, proper name"
+      },
+      {
+        "form": "Пафнутий Львович Чебышёв Чебышёва — P. L. Chebyshev, proper name"
+      },
+      {
+        "form": "Харьков Харькове Харьковское — Kharkov, place name"
+      },
+      {
+        "form": "Наталье Наталья Рафаиловне Рафаиловна Сеченовой — N. R. Lyapunova, née Sechenova"
+      },
+      {
+        "form": "Иван Сеченова — I. M. Sechenov, proper name"
+      },
+      {
+        "form": "Жуковский — N. E. Zhukovsky, proper name"
+      },
+      {
+        "form": "Лагранжа Ньютона — Lagrange, Newton, proper names"
+      },
+      {
+        "form": "Одессу Новороссийском — Odessa; the Novorossiya University, proper names"
+      },
+      {
+        "form": "Владимир Стеклов — V. A. Steklov, proper name"
+      },
+      {
+        "form": "k q qₖ qⱼ qₙ qₛ t ₖ ⱼ f fₖ fₙ fₛ ε εₖ εⱼ l lₙ lₛ e eₖ eⱼ j x — symbols in Lyapunov's formulas"
+      },
+      {
+        "form": "ку ка тэ эф жи эпсилон эль е — names of the letters q, k, t, f, j, ε, L, E as formulas are read aloud"
+      }
+    ]
+  },
+  "story": {
+    "sections": [
+      {
+        "id": "ru-mir-01-l49-sec1",
+        "title": "Сын астронома",
+        "segments": [
+          {
+            "id": "ru-mir-01-l49-s001",
+            "text": "Александр Михайлович Ляпунов родился в 1857 году в Ярославле.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s002",
+            "text": "Его отец, Михаил Васильевич, был известным астрономом и директором Демидовского лицея.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "был известным астрономом и директором",
+                "gloss": "был кем? — астрономом (тв. п.)",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Predicate instrumental: after быть in the past (and future) the noun or adjective describing the subject is usually in the instrumental: был астрономом 'was an astronomer'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s003",
+            "text": "У Александра было два младших брата, и оба тоже стали известными людьми: Сергей — композитором, Борис — лингвистом.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "оба",
+                "gloss": "оба = и один, и другой",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "оба 'both' takes the genitive singular like два: оба брата."
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "стали известными людьми",
+                "gloss": "стать кем? — людьми (тв. п.)",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "стать + instrumental 'to become …': стали известными людьми 'became well-known people'; Сергей — композитором 'Sergei (became) a composer'."
+              }
+            ],
+            "pins": [
+              {
+                "start": 39,
+                "end": 42,
+                "token": "оба",
+                "lemma": "оба",
+                "feats": {
+                  "case": "nomn",
+                  "pos": "NUMR"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s004",
+            "text": "Отец сам учил старшего сына, но умер, когда Александру было одиннадцать лет.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s005",
+            "text": "В 1870 году мать с сыновьями переехала в Нижний Новгород, и в 1876 году Александр окончил там гимназию с золотой медалью."
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l49-sec2",
+        "title": "Ученик Чебышёва",
+        "segments": [
+          {
+            "id": "ru-mir-01-l49-s006",
+            "text": "В том же году Ляпунов поступил в Петербургский университет.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s007",
+            "text": "Он с интересом слушал лекции Менделеева, но главным учителем для него стал великий математик Пафнутий Львович Чебышёв."
+          },
+          {
+            "id": "ru-mir-01-l49-s008",
+            "text": "Чебышёв предложил молодому учёному трудную задачу: может ли вращающаяся жидкая масса, частицы которой притягиваются друг к другу по закону Ньютона, иметь формы равновесия, близкие к эллипсоиду, но не эллипсоидальные?",
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "формы равновесия, близкие к эллипсоиду",
+                "gloss": "формы равновесия = фигуры равновесия",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Chebyshev's question, as Steklov states it: a homogeneous liquid mass rotating uniformly about an axis, its particles attracting by Newton's law, can keep an ellipsoidal shape up to a certain angular velocity ω. If ω is increased by a small ε, are there figures of equilibrium other than ellipsoids, changing continuously with ε and turning into the ellipsoid when ε = 0?"
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "частицы которой",
+                "gloss": "частицы которой = её частицы",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Relative который in the genitive, placed after its noun: масса, частицы которой … 'a mass whose particles …'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s009",
+            "text": "Полностью решить её Ляпунов тогда не смог."
+          },
+          {
+            "id": "ru-mir-01-l49-s010",
+            "text": "Но из неё выросла его магистерская диссертация — об устойчивости эллипсоидальных форм равновесия вращающейся жидкости."
+          },
+          {
+            "id": "ru-mir-01-l49-s011",
+            "text": "Он защитил её в 1885 году."
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l49-sec3",
+        "title": "Харьков",
+        "segments": [
+          {
+            "id": "ru-mir-01-l49-s012",
+            "text": "Осенью 1885 года Ляпунов переехал в Харьков и начал преподавать механику в университете.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s013",
+            "text": "Первые годы он писал курсы лекций для студентов и почти не занимался наукой."
+          },
+          {
+            "id": "ru-mir-01-l49-s014",
+            "text": "Сам он считал это время перерывом в научной работе.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "считал это время перерывом",
+                "gloss": "считать что? чем? — время перерывом",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "считать + accusative + instrumental: 'to consider X (to be) Y'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s015",
+            "text": "В 1886 году он женился на своей двоюродной сестре Наталье Рафаиловне Сеченовой, племяннице знаменитого физиолога Ивана Сеченова.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s016",
+            "text": "Ляпунов работал очень много, каждый день до четырёх или пяти часов ночи.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "до четырёх или пяти",
+                "gloss": "до четырёх ← четыре; до пяти ← пять",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Genitive of the numerals after до: четыре → четырёх, пять → пяти. «Пять часов ночи» is 5 a.m.: the small hours count as 'night' in Russian."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s017",
+            "text": "Свою главную книгу, «Общая задача об устойчивости движения», он долго и тщательно готовил и выпустил только в 1892 году.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "долго и тщательно готовил и выпустил",
+                "gloss": "готовил — долго; выпустил — раз",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Aspect at work: the imperfective готовил for the long preparation, the perfective выпустил for the single event of publication."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s018",
+            "text": "Её напечатало Харьковское математическое общество."
+          },
+          {
+            "id": "ru-mir-01-l49-s019",
+            "text": "В сентябре того же года Ляпунов защитил эту книгу как докторскую диссертацию в Московском университете.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s020",
+            "text": "Одним из оппонентов на защите был Николай Жуковский.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "Одним из оппонентов",
+                "gloss": "один из оппонентов — Жуковский",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "один из + genitive plural: 'one of'. At a Russian dissertation defence the official opponents are the appointed examiners who argue against the thesis in public. Zhukovsky was then a professor at Moscow University."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l49-sec4",
+        "title": "Что такое устойчивость?",
+        "segments": [
+          {
+            "id": "ru-mir-01-l49-s021",
+            "text": "Шарик лежит на дне чашки.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s022",
+            "text": "Если его чуть-чуть толкнуть, он немного покатается и вернётся на дно.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "покатается",
+                "gloss": "по- + катается = немного, недолго",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Delimitative по-: a perfective meaning 'for a little while' (покататься 'to roll about a bit')."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s023",
+            "text": "А если шарик лежит на вершине горки, хватит самого маленького толчка, и он скатится вниз.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "хватит самого маленького толчка",
+                "gloss": "хватит + gen. = будет достаточно",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Impersonal хватить + genitive: 'the smallest push is enough'. самого маленького: самый + adjective is the superlative."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s024",
+            "text": "В первом случае равновесие устойчиво, во втором — неустойчиво."
+          },
+          {
+            "id": "ru-mir-01-l49-s025",
+            "text": "С движением всё сложнее.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s026",
+            "text": "Что будет, если движение планеты, волчка или снаряда немного нарушить?"
+          },
+          {
+            "id": "ru-mir-01-l49-s027",
+            "text": "Останется ли новое движение близким к старому или уйдёт от него далеко?"
+          },
+          {
+            "id": "ru-mir-01-l49-s028",
+            "text": "До Ляпунова такие задачи обычно решали только «в первом приближении»: в уравнениях оставляли лишь самые простые, линейные члены.",
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "«в первом приближении»",
+                "gloss": "приближение: x² ≈ 0",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Linearisation: one drops every term of second order and higher in the small deviations and studies the linear equations that remain."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s029",
+            "text": "Но движение, устойчивое в первом приближении, иногда на самом деле неустойчиво."
+          },
+          {
+            "id": "ru-mir-01-l49-s030",
+            "text": "Ляпунов дал точное общее определение устойчивости и нашёл строгие методы, которые работают, даже когда уравнения нельзя решить."
+          },
+          {
+            "id": "ru-mir-01-l49-s031",
+            "text": "Один из них сейчас называют вторым методом Ляпунова.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "называют",
+                "gloss": "называть что? чем? — его вторым методом",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "называть + accusative + instrumental: 'to call X Y'. Here the object (один из них) comes first and the instrumental (вторым методом Ляпунова) follows."
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "вторым методом Ляпунова",
+                "gloss": "второй метод = прямой метод",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Lyapunov's 'second' (direct) method proves stability with an auxiliary function, today called a Lyapunov function. In the simplest case, an equilibrium of a smooth autonomous system: if a continuously differentiable function is zero at the equilibrium, positive everywhere else near it, and its derivative along the motion is never positive, then the equilibrium is stable (stable, not necessarily attracting), and the equations need not be solved. The 'first' method works with series expansions of the solutions."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s032",
+            "text": "Ниже — начало первой главы книги (страницы 1–3): подлинный текст Ляпунова в современной орфографии.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s033",
+            "text": "Знак […] отмечает пропуск, а в квадратных скобках мы показываем, как формулы читают вслух.",
+            "pins": [
+              {
+                "start": 53,
+                "end": 63,
+                "token": "показываем",
+                "lemma": "показывать",
+                "feats": {
+                  "aspect": "impf",
+                  "mood": "indc",
+                  "number": "plur",
+                  "person": "1per",
+                  "pos": "VERB",
+                  "tense": "pres",
+                  "verbform": "fin"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s034",
+            "text": "Заголовок «Постановка вопроса» — Ляпунова, заголовки «Определение» и «Примеры» — наши."
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l49-sec5",
+        "title": "Постановка вопроса",
+        "segments": [
+          {
+            "id": "ru-mir-01-l49-s035",
+            "text": "1. Рассмотрим какую-либо материальную систему с k степенями свободы.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "Рассмотрим",
+                "gloss": "рассмотрим = давайте рассмотрим",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "1st person plural of a perfective verb used as 'let us …', the usual voice of a mathematical text: рассмотрим, назовём, примем, приведём."
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "k",
+                "gloss": "k (ка): число степеней свободы",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Latin letters in a Russian formula are read by their Russian names: k = «ка», q = «ку», t = «тэ», f = «эф». The reading of each new formula is given below in square brackets."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s036",
+            "text": "Пусть q₁, q₂, …, qₖ суть k независимых переменных, которыми мы условились определять её положение.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "суть",
+                "gloss": "суть = есть (мн. ч.) = являются",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Old 3rd plural of быть ('are'), which nineteenth-century mathematical prose keeps: q₁, …, qₖ суть … переменных = 'q₁, …, qₖ are … variables'. Today one writes являются or a dash."
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "которыми мы условились определять её положение",
+                "gloss": "условились = договорились",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "'by which we have agreed to fix its position': the q are generalised coordinates."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s037",
+            "text": "[Читается: ку один, ку два и так далее до ку ка.]",
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "Читается",
+                "gloss": "читается = его читают",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Passive -ся: with a thing as subject, an imperfective verb in -ся often has a passive meaning: формула читается 'the formula is read'. Not every -ся verb is passive: вращается 'rotates', притягиваются 'attract one another'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s038",
+            "text": "[…]",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s039",
+            "text": "Рассматривая названные переменные, как функции времени t, первые производные их по t будем означать через q′₁, q′₂, …, q′ₖ.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "будем означать через",
+                "gloss": "означать через = обозначать",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Old mathematical usage: означать через X 'to denote by X' (today обозначать). Lyapunov uses the same pattern with назовём … через and означим через."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s040",
+            "text": "[Читается: ку штрих один, ку штрих два и так далее.]",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s041",
+            "text": "Во всякой динамической задаче, в которой силы определённым образом заданы, эти функции будут удовлетворять некоторым k дифференциальным уравнениям второго порядка.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "определённым образом заданы",
+                "gloss": "заданы = известны",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "When the forces are given, the coordinates obey k second-order differential equations (Lagrange's equations)."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s042",
+            "text": "Пусть для уравнений этих найдено какое-либо частное решение",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s043",
+            "text": "q₁ = f₁(t), q₂ = f₂(t), …, qₖ = fₖ(t),",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "q₁ = f₁(t)",
+                "gloss": "f₁(t), …, fₖ(t) — вместе одно решение",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "A particular solution: one known motion of the system, given by k functions of time."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s044",
+            "text": "[Читается: ку один равно эф один от тэ и так далее.]",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s045",
+            "text": "в котором величины qⱼ выражаются вещественными функциями t, дающими при всяком t только возможные для них значения.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "выражаются",
+                "gloss": "выражаются = их выражают",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Here -ся gives a passive meaning, as in читается above: величины выражаются функциями 'the quantities are expressed by functions'. More below: сравнивается, предполагаются, сообщаются."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s046",
+            "text": "Этому частному решению будет соответствовать некоторое определённое движение нашей системы.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s047",
+            "text": "Сравнивая его в известном отношении с другими, возможными для неё при тех же силах, движение это будем называть невозмущённым, а все остальные, с которыми оно сравнивается, возмущёнными.",
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "движение это будем называть невозмущённым",
+                "gloss": "называть + instr.: X называть Y-ым",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "The unperturbed motion is the reference motion whose stability is in question; every neighbouring motion of the same system under the same forces is a perturbed one."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s048",
+            "text": "Разумея под t₀ некоторый данный момент времени, назовём соответствующие ему значения величин qⱼ, q′ⱼ в каком-либо движении через qⱼ₀, q′ⱼ₀.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "назовём",
+                "gloss": "назовём … через = обозначим",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "назвать через: 'to denote by' (old usage). The subscript 0 marks values at the moment t₀ and is read «нулевое»."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s049",
+            "text": "[Читается: тэ нулевое; ку жи нулевое, ку штрих жи нулевое.]",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s050",
+            "text": "Пусть",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s051",
+            "text": "q₁₀ = f₁(t₀) + ε₁, q₂₀ = f₂(t₀) + ε₂, …, qₖ₀ = fₖ(t₀) + εₖ,",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s052",
+            "text": "q′₁₀ = f′₁(t₀) + ε′₁, q′₂₀ = f′₂(t₀) + ε′₂, …, q′ₖ₀ = f′ₖ(t₀) + ε′ₖ,",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s053",
+            "text": "[Читается: ку один нулевое равно эф один от тэ нулевого плюс эпсилон один; ку штрих один нулевое равно эф штрих один от тэ нулевого плюс эпсилон штрих один.]",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s054",
+            "text": "где εⱼ, ε′ⱼ суть некоторые вещественные постоянные.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s055",
+            "text": "Заданием этих постоянных, которые будем называть возмущениями, определится возмущённое движение.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "Заданием этих постоянных",
+                "gloss": "заданием = когда мы задаём",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "The perturbations ε, ε′ are the small changes in the initial coordinates and velocities at t₀; fixing them fixes the perturbed motion."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s056",
+            "text": "[…]",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s057",
+            "text": "Говоря о возмущённых движениях, близких к невозмущённому, будем разуметь движения, для которых возмущения численно достаточно малы.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s058",
+            "text": "Пусть Q₁, Q₂, …, Qₙ суть какие-либо данные непрерывные вещественные функции величин q₁, q₂, …, qₖ, q′₁, q′₂, …, q′ₖ.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "Q₁, Q₂, …, Qₙ",
+                "gloss": "ку большое один, …, ку большое эн",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Stability is defined with respect to chosen quantities Q (any continuous functions of the coordinates and velocities): a motion can be stable with respect to some quantities and unstable with respect to others, as the examples below show."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s059",
+            "text": "Для невозмущённого движения они обратятся в некоторые известные функции t, которые означим соответственно через F₁, F₂, …, Fₙ.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "F₁, F₂, …, Fₙ",
+                "gloss": "эф большое один, …, эф большое эн",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "F is the value that Q takes along the unperturbed motion: a known function of time."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s060",
+            "text": "Для возмущённого движения они будут некоторыми функциями величин t, ε₁, ε₂, …, εₖ, ε′₁, ε′₂, …, ε′ₖ.",
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s061",
+            "text": "Когда все εⱼ, ε′ⱼ равны нулю, величины",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s062",
+            "text": "Q₁ − F₁, Q₂ − F₂, …, Qₙ − Fₙ",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s063",
+            "text": "[Читается: ку большое один минус эф большое один и так далее.]",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s064",
+            "text": "будут равными нулю для всякого t.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s065",
+            "text": "Но если постоянные εⱼ, ε′ⱼ, не будучи нулями, предполагаются все бесконечно малыми, то является вопрос, можно ли назначить такие бесконечно малые пределы для величин Qₛ − Fₛ, которых последние никогда не превзошли бы по числовым значениям?",
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "является вопрос",
+                "gloss": "является = возникает",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "являться here is old 'to appear, arise'; today it is mostly the formal 'to be' (+ instr.)."
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "не превзошли бы",
+                "gloss": "не превзошли бы: условное бы",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Conditional бы in a relative clause after a question: 'limits that the latter would never exceed'. которых is genitive after the negated verb."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s066",
+            "text": "Решение этого вопроса, который составит предмет наших изысканий, зависит как от характера рассматриваемого невозмущённого движения, так и от выбора функций Q₁, Q₂, …, Qₙ и момента времени t₀.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "рассматриваемого",
+                "gloss": "рассматриваемый = который рассматривают",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Present passive participle in -емый/-имый: 'being considered'. It recurs below: задаваемые 'assigned', притягиваемая 'attracted', составляемым 'formed'."
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "как от характера",
+                "gloss": "как …, так и … = и …, и …",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "The pair как … так и … means 'both … and …'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s067",
+            "text": "При определённом выборе последних, ответ на этот вопрос будет, следовательно, характеризовать в известном отношении невозмущённое движение, определяя собою то свойство последнего, которое будем называть устойчивостью, или противоположное ему, которое будем называть неустойчивостью.",
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "определяя собою",
+                "gloss": "собою = собой",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "-ою is an older, still literary form of the instrumental ending -ой (собою = собой, мгновенною = мгновенной). определять собою: 'to constitute'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s068",
+            "text": "Мы будем исключительно заниматься теми случаями, когда решение рассматриваемого вопроса не зависит от выбора момента t₀, в который сообщаются возмущения.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s069",
+            "text": "Поэтому примем здесь следующее определение:",
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l49-sec6",
+        "title": "Определение",
+        "segments": [
+          {
+            "id": "ru-mir-01-l49-s070",
+            "text": "Пусть L₁, L₂, …, Lₙ суть произвольно задаваемые положительные числа.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "L₁, L₂, …, Lₙ",
+                "gloss": "эль один, …, эль эн",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "The L are bounds one may choose as small as one likes: the 'target' accuracy for Q − F."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s071",
+            "text": "Если при всяких Lₛ, как бы они малы ни были, могут быть выбираемы положительные числа E₁, E₂, …, Eₖ, E′₁, E′₂, …, E′ₖ, так, чтобы при всяких вещественных εⱼ, ε′ⱼ, удовлетворяющих условиям",
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "E₁, E₂, …, Eₖ",
+                "gloss": "е большое один, …, е большое ка",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "The E are bounds on the initial perturbations, chosen to suit the given L."
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "как бы они малы ни были",
+                "gloss": "как бы … ни = неважно, как",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Concessive как бы … ни + past: 'however small they may be'."
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "могут быть выбираемы",
+                "gloss": "могут быть выбираемы = их можно выбрать",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Short form of the present passive participle (выбираемый → выбираемы), an old bookish construction: 'can be chosen'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s072",
+            "text": "|εⱼ| ≤ Eⱼ, |ε′ⱼ| ≤ E′ⱼ, *) (j = 1, 2, …, k)",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "*)",
+                "gloss": "*) — сноска ниже",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "The asterisk refers to Lyapunov's own footnote, quoted after the definition."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s073",
+            "text": "[Читается: модуль эпсилон жи меньше или равен е большое жи; жи равно один, два и так далее до ка.]",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s074",
+            "text": "и при всяком t, превосходящем t₀, выполнялись неравенства",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s075",
+            "text": "|Q₁ − F₁| < L₁, |Q₂ − F₂| < L₂, …, |Qₙ − Fₙ| < Lₙ,",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s076",
+            "text": "[Читается: модуль разности ку большое один и эф большое один меньше эль один и так далее.]",
+            "paragraph_start": true,
+            "pins": [
+              {
+                "start": 68,
+                "end": 71,
+                "token": "эль",
+                "lemma": "эль",
+                "feats": {
+                  "case": "nomn",
+                  "pos": "NOUN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s077",
+            "text": "— то невозмущённое движение по отношению к величинам Q₁, Q₂, …, Qₙ устойчиво; в противном случае — неустойчиво.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "устойчиво; в противном случае — неустойчиво",
+                "gloss": "устойчиво ↔ неустойчиво",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "In modern terms: the motion is stable with respect to Q₁, …, Qₙ if for every ε > 0 there is a δ > 0 such that any perturbation smaller than δ at t₀ keeps |Qₛ − Fₛ| < ε for all t > t₀. Lyapunov's L play the part of today's ε, his E of today's δ; his own ε are the perturbations themselves."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s078",
+            "text": "*) Вообще под |x| условимся разуметь числовое значение вещественного или модуль мнимого количества x.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l49-sec7",
+        "title": "Примеры",
+        "segments": [
+          {
+            "id": "ru-mir-01-l49-s079",
+            "text": "Приведём примеры.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          },
+          {
+            "id": "ru-mir-01-l49-s080",
+            "text": "Если материальная точка, притягиваемая неподвижным центром обратно пропорционально квадрату расстояния, описывает круговую траекторию, то движение её по отношению к радиусу-вектору, проведённому из центра притяжения, а также по отношению к её скорости устойчиво.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "притягиваемая",
+                "gloss": "притягиваемая = которую притягивает",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Present passive participle again: 'attracted (by a fixed centre)'. неподвижным центром is the agent in the instrumental."
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "устойчиво",
+                "gloss": "расстояние и скорость: устойчиво",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "A slightly perturbed circular orbit is a nearby ellipse: the distance from the centre and the speed stay close to their old values, so the motion is stable with respect to them."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s081",
+            "text": "То же движение по отношению к прямоугольным координатам точки неустойчиво.",
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "неустойчиво",
+                "gloss": "координаты x, y: неустойчиво",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "But a nearby orbit can have a slightly different period (Kepler's third law: the period depends on the size of the orbit), so the perturbed point slowly runs ahead of or behind the unperturbed one and in time reaches the far side of the orbit: its Cartesian coordinates do not stay close."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s082",
+            "text": "[…]",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s083",
+            "text": "Когда твёрдое тело, имеющее неподвижную точку и не подверженное действию сил, вращается вокруг наибольшей или наименьшей из осей эллипсоида инерции, соответствующего этой точке, движение его устойчиво по отношению к угловой скорости и углам, составляемым мгновенною осью с какими-либо неподвижными или неизменно связанными с телом направлениями.",
+            "paragraph_start": true,
+            "quotation": true,
+            "source_ref": "lyapunov-1892",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "составляемым мгновенною осью",
+                "gloss": "углы, которые составляет мгновенная ось",
+                "gloss_kind": "form",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Present passive participle with the agent in the instrumental: 'the angles formed by the instantaneous axis (with fixed directions)'."
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "наибольшей или наименьшей из осей эллипсоида инерции",
+                "gloss": "наибольшая/наименьшая ось ↔ средняя ось",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "The longest axis of the ellipsoid of inertia belongs to the smallest moment of inertia and the shortest axis to the largest. So, for three distinct principal moments of inertia, this is the result familiar from the 'tennis-racket' (Dzhanibekov) effect: free rotation about the axis of greatest or least moment of inertia is stable; about the middle axis (next sentence) it is unstable."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s084",
+            "text": "Когда же оно вращается вокруг средней оси эллипсоида инерции, движение его по отношению к тем же величинам неустойчиво.",
+            "quotation": true,
+            "source_ref": "lyapunov-1892"
+          }
+        ]
+      },
+      {
+        "id": "ru-mir-01-l49-sec8",
+        "title": "Петербург и Одесса",
+        "segments": [
+          {
+            "id": "ru-mir-01-l49-s085",
+            "text": "В 1900 году Академия наук избрала Ляпунова членом-корреспондентом, а в 1901 году — академиком, на кафедру, которую раньше занимал Чебышёв.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s086",
+            "text": "Весной 1902 года он переехал в Петербург."
+          },
+          {
+            "id": "ru-mir-01-l49-s087",
+            "text": "Ещё в Харькове Ляпунов читал лекции по теории вероятностей и доказал в очень общей форме теорему о сумме большого числа случайных величин.",
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "теорему о сумме большого числа случайных величин",
+                "gloss": "теорема: сумма → закон Гаусса",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Lyapunov (1900–1901) proved, under a general condition on their moments (today 'Lyapunov's condition'), that the suitably centred and normalised sum of independent random quantities converges in distribution to a standard normal variable as the number of terms grows."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s088",
+            "text": "Сегодня это одна из форм центральной предельной теоремы."
+          },
+          {
+            "id": "ru-mir-01-l49-s089",
+            "text": "А в Петербурге он вернулся к старой задаче Чебышёва и строго доказал, что такие формы равновесия существуют."
+          },
+          {
+            "id": "ru-mir-01-l49-s090",
+            "text": "Летом 1917 года Ляпунов уехал с женой в Одессу.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s091",
+            "text": "Она была больна туберкулёзом, и врачи надеялись на южный климат."
+          },
+          {
+            "id": "ru-mir-01-l49-s092",
+            "text": "31 октября 1918 года Наталья Рафаиловна умерла."
+          },
+          {
+            "id": "ru-mir-01-l49-s093",
+            "text": "В тот же день Ляпунов выстрелил в себя."
+          },
+          {
+            "id": "ru-mir-01-l49-s094",
+            "text": "3 ноября он умер в больнице, не приходя в сознание.",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "не приходя в сознание",
+                "gloss": "не приходя = и не пришёл",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Verbal adverb with не: 'without regaining consciousness'."
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s095",
+            "text": "В мае 1919 года его друг, математик Владимир Стеклов, сказал на заседании Академии наук, что Ляпунов жил наукой:",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s096",
+            "text": "«…в ней одной видел смысл жизни и часто говорил, что без научного творчества и самая жизнь для него ничего не стоит».",
+            "quotation": true,
+            "source_ref": "steklov-1919",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "и самая жизнь",
+                "gloss": "самая жизнь = даже сама жизнь",
+                "gloss_kind": "define",
+                "covers_lexeme_ids": [],
+                "reveal_en": "Steklov's sentence continues his account of Lyapunov's way of life: «ею он жил» ('he lived by it', i.e. by science) comes just before the quoted words."
+              }
+            ],
+            "pins": [
+              {
+                "start": 100,
+                "end": 106,
+                "token": "ничего",
+                "lexeme_id": "ru-nichego"
+              }
+            ]
+          },
+          {
+            "id": "ru-mir-01-l49-s097",
+            "text": "В 1907 году «Общую задачу» перевели на французский язык.",
+            "paragraph_start": true
+          },
+          {
+            "id": "ru-mir-01-l49-s098",
+            "text": "Сегодня работы Ляпунова об устойчивости — основа теории автоматического управления, например управления полётом самолётов и ракет."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [],
+  "reading": {
+    "after_chapter": 31,
+    "form": "article",
+    "headnote_en": "Aleksandr Lyapunov (1857–1918), a pupil of Chebyshev who taught for seventeen years in Kharkov before joining the Academy in St Petersburg, laid the foundations of the modern theory of stability: his «Общая задача об устойчивости движения» (Kharkov, 1892) gave the definition of a stable motion that control theory still uses. This article was written for this course; after it comes the opening of the book's first chapter, pp. 1–3 of the 1892 Kharkov edition, in Lyapunov's own words, unaltered except for modern spelling and the typesetting of the formulas, with two sentences and one example cut ([…]). Everything in square brackets is ours, including «[Читается: …]», which shows how a formula is read aloud; the section titles «Определение» and «Примеры» are ours too.",
+    "sources": [
+      {
+        "id": "lyapunov-1892",
+        "work": "A. M. Lyapunov, «Общая задача об устойчивости движения. Рассуждение А. Ляпунова», глава I «Предварительный анализ», §1 («Постановка вопроса»), pp. 1–3: from «Рассмотрим какую-либо материальную систему…» to «…движение его по отношению к тем же величинам неустойчиво», with the footnote on |x|",
+        "first_published": "Харьков: Издание Харьковского Математического Общества, Типография Зильберберга, 1892 (XI + 251 pp.; preface dated «Харьков, 5 апреля 1892 г.»)",
+        "edition": "The first edition (1892), read in the page scans in the repository eKhNUIR of V. N. Karazin Kharkiv National University (https://ekhnuir.karazin.ua/handle/123456789/14050; files Liapunov_1892___1.pdf, cover, title page and preface, and Liapunov_1892___2.pdf, pp. 1–14; consulted 2026-12-04), and transcribed word for word from the page images by the writer. No later reprint or edition (1935, 1950, Собрание сочинений) was used, and none of their notes. Orthography modernised: ѣ → е, і → и, final ъ dropped, -аго/-яго → -ого/-его, -ыя/-ія → -ые/-ие, ея → её, нея → неё, онѣ → они, всѣ → все, матерьяльную → материальную, разстояния → расстояния, разсматр- → рассматр-, безконечно-малыми/-малые → бесконечно малыми/малые; ё supplied (её, неё, определённым, определённое, определённом, невозмущённый, возмущённый, назовём, приведём, проведённому, твёрдое). Kept as printed: суть, разуметь, означать через, назовём … через, собою, мгновенною, the commas in «Рассматривая названные переменные, как функции», «При определённом выборе последних, ответ» and «так, чтобы». The original's italics (невозмущённым, возмущёнными, возмущениями, близких, устойчивостью, неустойчивостью, по отношению к величинам) are not reproduced. Formulas: long display formulas are separate segments, as in the original (q₁ = f₁(t) …; the q₀ and q′₀ lines; the conditions on |ε|; the inequalities; Q₁ − F₁ …); short displayed lists (q₁, q₂, …, qₖ; q′₁, …, q′ₖ; the list q₁, …, q′ₖ after «функции величин»; t, ε₁, …, ε′ₖ) are run into the sentence; subscripts and primes set as Unicode characters; ≦ as ≤. The footnote marker after «значения» on p. 1 is omitted with its footnote (on coordinates with a restricted range); the footnote on |x| (p. 3) is quoted with its marker. Cuts, each marked […]: p. 1, «Мы будем предполагать, что за переменные эти взяты такие величины, которые остаются вещественными для всяких действительных положений системы.»; p. 2, «Мы будем предполагать, что им можно приписывать всякие численно достаточно малые значения.»; p. 3, the example of the elliptic orbit («Если же рассматриваемая точка описывает эллиптическую траекторию…» to «…в невозмущённом движении.»).",
+        "pages": "с. 1–3 (глава I, §1); title page and preface (с. V–XI) for the imprint and date",
+        "rights_basis": "Public domain: published 1892; Lyapunov d. 1918. Only the 1892 text is used; the scan is not reproduced."
+      },
+      {
+        "id": "steklov-1919",
+        "work": "V. A. Steklov, «Александр Михайлович Ляпунов», speech at the public session of the Russian Academy of Sciences, 3 May 1919: Lyapunov's life (birth, father, gymnasium, university, Chebyshev, master's thesis 1885, Kharkov 1885–1902, his own view of the first Kharkov years, the 1892 book, the state of the problem since Lagrange and the first approximation, the probability theorem, election 1900/1901 to Chebyshev's chair, return to Chebyshev's problem, Odessa and his death, his working hours) and the quoted sentence «…в ней одной видел смысл жизни и часто говорил, что без научного творчества и самая жизнь для него ничего не стоит»",
+        "first_published": "Известия Российской Академии Наук, 1919, т. 13, № 8–11, с. 367–388",
+        "edition": "Reprint in Нелинейная динамика, 2007, т. 3, № 3, с. 239–253 (Math-Net.ru PDF, https://www.mathnet.ru/rus/nd139, consulted 2026-12-04), which states that it reprints the 1919 text; the 1919 printing itself was not inspected. Only Steklov's words are used, not the 2007 editors' note.",
+        "pages": "Нелинейная динамика 2007: с. 240 (birth to university), 242 (master's thesis, Kharkov), 244–245 (the 1892 book, Lagrange, first approximation), 240–241 (Chebyshev's problem), 247 (probability, Academy, return to Chebyshev's problem), 248–249 (the memoirs of 1905–1914; convergence proved and existence of non-ellipsoidal figures established), 251 (Odessa, death, working habits, the quoted sentence)",
+        "rights_basis": "Public domain: published 1919; Steklov d. 1926. One sentence quoted verbatim; otherwise facts only."
+      },
+      {
+        "id": "akhiezer-1980",
+        "work": "N. I. Akhiezer, report for the 175th anniversary of Kharkov University (1980) on Lyapunov, Steklov and Bernstein: the doctoral defence at Moscow University in September 1892 with N. E. Zhukovsky and B. K. Mlodzeevsky as opponents",
+        "first_published": "Журнал математичної фізики, аналізу, геометрії, 2019, т. 15, № 1 (chronicle: «Із історії Харківського математичного товариства»)",
+        "edition": "https://jmag.ilt.kharkiv.ua/index.php/jmag/article/view/jm15-0145r (PDF, consulted 2026-12-04)",
+        "pages": "p. 2 of the PDF",
+        "rights_basis": "Facts only; no text reproduced."
+      },
+      {
+        "id": "ru-wikipedia-lyapunov",
+        "work": "«Ляпунов, Александр Михайлович», Russian Wikipedia: younger brothers Sergei (composer) and Boris (linguist); father's death when he was 11; the move of his mother and the boys to Nizhny Novgorod in 1870; Mendeleev's lectures; marriage in January 1886 to his cousin Natalya Rafailovna Sechenova, daughter of Rafail Sechenov, the physiologist's brother; defence on 30 September 1892 with Zhukovsky and Mlodzeevsky (cross-check of akhiezer-1980); move to St Petersburg in spring 1902; Odessa from June 1917 because of his wife's tuberculosis; the stability theory as the basis of automatic control of aircraft and rockets",
+        "first_published": "online, continuously revised",
+        "edition": "https://ru.wikipedia.org/wiki/Ляпунов,_Александр_Михайлович (consulted 2026-12-04)",
+        "pages": "unpaginated",
+        "rights_basis": "Facts only; no text reproduced."
+      },
+      {
+        "id": "eudml-1907",
+        "work": "A. Liapounoff, «Problème général de la stabilité du mouvement», French translation of the 1892 book (by É. Davaux)",
+        "first_published": "Annales de la Faculté des sciences de Toulouse, 2e série, t. 9 (1907), pp. 203–474",
+        "edition": "EuDML record https://eudml.org/doc/72801 (consulted 2026-12-04); the translation itself was not read",
+        "pages": "203–474",
+        "rights_basis": "Facts only (the year of the French translation)."
+      },
+      {
+        "id": "wikipedia-science-notes",
+        "work": "English Wikipedia articles checked for the English margin notes: «Lyapunov stability» (section «Lyapunov's second method for stability»: the first method by series, the second by a function V with V(0) = 0, V > 0 elsewhere, dV/dt ≤ 0); «Central limit theorem» (section «Lyapunov CLT»: independent, not necessarily identically distributed variables under Lyapunov's moment condition; the history passage dating Lyapunov's general proof to 1901); «Tennis racket theorem» (rotation about the first and third principal axes stable, about the intermediate axis unstable); «Moment of inertia» (inertia ellipsoid with semi-axes 1/√I); «Kepler's laws of planetary motion» (third law: the period grows with the size of the orbit)",
+        "first_published": "online, continuously revised",
+        "edition": "https://en.wikipedia.org/wiki/Lyapunov_stability, …/Central_limit_theorem, …/Tennis_racket_theorem, …/Moment_of_inertia, …/Kepler%27s_laws_of_planetary_motion (wikitext consulted 2026-12-04)",
+        "pages": "unpaginated",
+        "rights_basis": "Facts only; no text reproduced."
+      }
+    ]
+  }
+}
