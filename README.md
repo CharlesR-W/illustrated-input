@@ -10,6 +10,7 @@ those files reference:
 
 - Мир (`ru-mir-01`, draft): `content/ru/`; offline book: `downloads/ru-mir-01.html`, `downloads/ru-mir-01.epub`
 - Ἐν Σκιλλοῦντι (`grc-skil-01`, draft): `content/grc/`; offline book: `downloads/grc-skil-01.html`, `downloads/grc-skil-01.epub`
+- Ἀναγνώσματα (`grc-anag-01`, draft): `content/grc-anag/`; offline book: `downloads/grc-anag-01.html`, `downloads/grc-anag-01.epub`
 - Y Brenin a Fu ac a Fydd (`cy-brenin-01`, published): `content/cy/`; offline book: `downloads/cy-brenin-01.html`, `downloads/cy-brenin-01.epub`
 - Kvöldvakan (`is-kvold-01`, draft): `content/is/`; offline book: `downloads/is-kvold-01.html`, `downloads/is-kvold-01.epub`
 - Dare e avere (`it-dante-01`, draft): `content/it-dante/`; offline book: `downloads/it-dante-01.html`, `downloads/it-dante-01.epub`
