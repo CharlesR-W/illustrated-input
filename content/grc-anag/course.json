@@ -8,7 +8,7 @@
     "english_name": "Ancient Greek"
   },
   "title": "Ἀναγνώσματα",
-  "subtitle": "Annotated readings: Xenophon, Plato and others",
+  "subtitle": "Annotated readings: Xenophon, Plato, Sophocles and others",
   "status": "draft",
   "custom": true,
   "content_version": "0.1.0-pilot",
@@ -24,7 +24,7 @@
   "plan_path": "plan/chapters.json",
   "grammar_licensing": "advisory",
   "intro_title_en": "About these readings",
-  "intro_en": "Unaltered Greek texts, in sittings of 15–30 minutes, graded from Xenophon's Socrates towards Plato, history and the Agamemnon. Tap any word for its dictionary form, parse and sense in this passage. English margin notes appear only where a sentence is hard to construe. There are no exercises: the Anki download gives one recognition card for each word not already in your deck.",
+  "intro_en": "Unaltered Greek texts, in sittings of 15–30 minutes, graded from Xenophon's Socrates towards Plato and history, with the end of Sophocles' Ajax alongside. Tap any word for its dictionary form, parse and sense in this passage. English margin notes appear only where a sentence is hard to construe. There are no exercises: the Anki download gives one recognition card for each word not already in your deck.",
   "ui_strings": {
     "grc": {
       "nav_lessons": "Ἀναγνώσματα",
@@ -364,6 +364,18 @@
       "url": "https://github.com/alekkeersmaekers/glaux",
       "license": "CC-BY-SA-4.0",
       "lang": "en"
+    },
+    {
+      "text": "Greek text: Sophocles, Ajax, ed. F. Storr, Sophocles, vol. 2: Ajax, Electra, Trachiniae, Philoctetes (Loeb Classical Library; London: Heinemann; New York: Macmillan, 1913), digitised by the Perseus Digital Library (canonical-greekLit, tlg0011.tlg003.perseus-grc2). Normalised for this course: elision mark ’ (U+2019) for ʼ (U+02BC); the edition's brackets [ ] (lines the editor deletes) are kept; one line per verse.",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0011/tlg003/tlg0011.tlg003.perseus-grc2.xml",
+      "license": "CC-BY-SA-4.0",
+      "lang": "en"
+    },
+    {
+      "text": "Lemmas and parses of the Ajax seeded from the Ancient Greek Dependency Treebank (Perseus Digital Library; Ajax annotated by D. L. Libatique, release editor G. G. A. Celano), as distributed in GLAUx (A. Keersmaekers, commit b077d8f, sentences marked manual), then checked and corrected for this course; English senses and notes are the course's own.",
+      "url": "https://github.com/PerseusDL/treebank_data",
+      "license": "CC-BY-SA-3.0",
+      "lang": "en"
     }
   ],
   "parts": [
@@ -374,6 +386,14 @@
       "title": "Ξενοφῶντος Ἀπομνημονεύματα",
       "from": 1,
       "to": 3
+    },
+    {
+      "number": 2,
+      "part": 2,
+      "kind": "readings",
+      "title": "Σοφοκλέους Αἴας",
+      "from": 4,
+      "to": 4
     }
   ],
   "anki": {
@@ -429,6 +449,18 @@
       "grammar_target_id": "G00",
       "published": true,
       "path": "lessons/anag-03.json",
+      "workbook": false
+    },
+    {
+      "id": "grc-anag-01-l04",
+      "order": 4,
+      "title": "Ὁ μὲν σφαγεὺς ἕστηκεν",
+      "part": 2,
+      "status": "draft",
+      "text_status": "draft",
+      "grammar_target_id": "G00",
+      "published": true,
+      "path": "lessons/anag-04.json",
       "workbook": false
     }
   ],
