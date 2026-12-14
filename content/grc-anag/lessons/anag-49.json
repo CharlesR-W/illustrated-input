@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0059-003-tei.xml, 47c–48d; 456 words."
     ]
@@ -174,7 +174,7 @@
             "id": "grc-anag-01-l49-s019",
             "text": "ἀληθῆ λέγεις.",
             "source_ref": "burnet-crito",
-            "speaker": "Crito"
+            "speaker": "Socrates"
           },
           {
             "id": "grc-anag-01-l49-s020",
@@ -222,7 +222,17 @@
             "text": "ἃς δὲ σὺ λέγεις τὰς σκέψεις περί τε ἀναλώσεως χρημάτων καὶ δόξης καὶ παίδων τροφῆς, μὴ ὡς ἀληθῶς ταῦτα, ὦ Κρίτων, σκέμματα ᾖ τῶν ῥᾳδίως ἀποκτεινύντων καὶ ἀναβιωσκομένων γ’ ἄν, εἰ οἷοί τ’ ἦσαν, οὐδενὶ ξὺν νῷ, τούτων τῶν πολλῶν.",
             "source_ref": "burnet-crito",
             "paragraph_start": true,
-            "speaker": "Socrates"
+            "speaker": "Socrates",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ἃς δὲ σὺ λέγεις τὰς σκέψεις",
+                "gloss": "This opening hangs loose: “as for the considerations you raise …”. The main verb comes later, μὴ … σκέμματα ᾖ: “I suspect these are really the concerns of …”.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           },
           {
             "id": "grc-anag-01-l49-s026",
@@ -251,7 +261,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "Socrates applies the example to justice and asks whether a good life matters more than staying alive.",
+    "headnote_en": "The argument of the previous part moves from the body to the soul. If ignoring the expert ruins the body, and life with a ruined body is not worth living, then still less is life worth living once the part of us that justice improves and injustice destroys is ruined. So what matters is not what the many say but what the one man who understands justice says, and what we must value is not living but living well. Socrates then turns to Crito's plan: the only question is whether escaping would be just.",
     "sources": [
       {
         "work": "Plato, Crito",
@@ -262,6 +272,6 @@
         "pages": "47c–48d"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }

@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Thucydides (ed. Stuart Jones). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Thucydides (ed. Stuart Jones). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0003-001-tei.xml, 2.43.2–2.46.2; 475 words."
     ]
@@ -28,7 +28,17 @@
             "id": "grc-anag-01-l142-s001",
             "text": "κοινῇ γὰρ τὰ σώματα διδόντες ἰδίᾳ τὸν ἀγήρων ἔπαινον ἐλάμβανον καὶ τὸν τάφον ἐπισημότατον, οὐκ ἐν ᾧ κεῖνται μᾶλλον, ἀλλ’ ἐν ᾧ ἡ δόξα αὐτῶν παρὰ τῷ ἐντυχόντι αἰεὶ καὶ λόγου καὶ ἔργου καιρῷ αἰείμνηστος καταλείπεται.",
             "source_ref": "jones-thucydides",
-            "paragraph_start": true
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "καὶ λόγου καὶ ἔργου καιρῷ",
+                "gloss": "παρὰ τῷ ἐντυχόντι … καιρῷ: 'on every occasion that arises for word or deed', their fame is left ever-remembered.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -98,7 +108,17 @@
           {
             "id": "grc-anag-01-l142-s008",
             "text": "τὸ δ’ εὐτυχές, οἳ ἂν τῆς εὐπρεπεστάτης λάχωσιν, ὥσπερ οἵδε μὲν νῦν, τελευτῆς, ὑμεῖς δὲ λύπης, καὶ οἷς ἐνευδαιμονῆσαί τε ὁ βίος ὁμοίως καὶ ἐντελευτῆσαι ξυνεμετρήθη.",
-            "source_ref": "jones-thucydides"
+            "source_ref": "jones-thucydides",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "τὸ δ’ εὐτυχές, οἳ ἂν τῆς εὐπρεπεστάτης λάχωσιν",
+                "gloss": "Supply ἐστί: 'Good fortune belongs to those who win the most fitting lot', which for the dead is their death (τελευτῆς), for you your grief (λύπης).",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -188,7 +208,17 @@
           {
             "id": "grc-anag-01-l142-s019",
             "text": "τῆς τε γὰρ ὑπαρχούσης φύσεως μὴ χείροσι γενέσθαι ὑμῖν μεγάλη ἡ δόξα καὶ ἧς ἂν ἐπ’ ἐλάχιστον ἀρετῆς πέρι ἢ ψόγου ἐν τοῖς ἄρσεσι κλέος ᾖ.",
-            "source_ref": "jones-thucydides"
+            "source_ref": "jones-thucydides",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "καὶ ἧς ἂν ἐπ’ ἐλάχιστον ἀρετῆς πέρι ἢ ψόγου ἐν τοῖς ἄρσεσι κλέος ᾖ",
+                "gloss": "'And great is the glory of her who is least talked of among men, whether for praise or for blame'.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -227,7 +257,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "Pericles evokes an enduring memorial, addresses the bereaved and sends the mourners home.",
+    "headnote_en": "Pericles ends the speech. The dead have won a tomb in every land, kept in the memory of all men rather than on stone, and the living should take them as their model. He turns to the bereaved: parents should count themselves fortunate, and those still young enough should hope for more children; the old should be lightened by their sons' glory, and the sons and brothers will find it hard to equal the dead. To the widows he offers a single, famous line of advice, then tells the mourners to lament their own and go home.",
     "sources": [
       {
         "work": "Thucydides, Histories",
@@ -238,6 +268,6 @@
         "pages": "2.43.2–2.46.2"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }

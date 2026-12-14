@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0059-003-tei.xml, 51a–52a; 366 words."
     ]
@@ -94,7 +94,17 @@
             "text": "ὃς δ’ ἂν ὑμῶν παραμείνῃ, ὁρῶν ὃν τρόπον ἡμεῖς τάς τε δίκας δικάζομεν καὶ τἆλλα τὴν πόλιν διοικοῦμεν, ἤδη φαμὲν τοῦτον ὡμολογηκέναι ἔργῳ ἡμῖν ἃ ἂν ἡμεῖς κελεύωμεν ποιήσειν ταῦτα, καὶ τὸν μὴ πειθόμενον τριχῇ φαμεν ἀδικεῖν, ὅτι τε γεννηταῖς οὖσιν ἡμῖν οὐ πείθεται, καὶ ὅτι τροφεῦσι, καὶ ὅτι ὁμολογήσας ἡμῖν πείσεσθαι οὔτε πείθεται οὔτε πείθει ἡμᾶς, εἰ μὴ καλῶς τι ποιοῦμεν,προτιθέντων ἡμῶν καὶ οὐκ ἀγρίως ἐπιταττόντων ποιεῖν ἃ ἂν κελεύωμεν, ἀλλὰ ἐφιέντων δυοῖν θάτερα, ἢ πείθειν ἡμᾶς ἢ ποιεῖν, τούτων οὐδέτερα ποιεῖ.",
             "source_ref": "burnet-crito",
             "paragraph_start": true,
-            "speaker": "Socrates"
+            "speaker": "Socrates",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "τούτων οὐδέτερα ποιεῖ",
+                "gloss": "The third wrong, in short: although we offer (προτιθέντων … ἐφιέντων, gen. abs.) the choice of persuading us or obeying, he does neither.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -117,7 +127,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "The Laws compare what citizens owe their city to what children owe their parents, and argue that staying is a choice.",
+    "headnote_en": "The Laws go on speaking. Your country, they say, is more to be revered than mother, father and all your ancestors: you must persuade it or do what it orders, at war, in court and everywhere, and never use force against it. Then they show why this binds Socrates: any Athenian who dislikes them may leave with his property, so whoever stays has agreed in practice to obey. The reading breaks mid-argument, as the Laws begin to press that charge on Socrates himself.",
     "sources": [
       {
         "work": "Plato, Crito",
@@ -128,6 +138,6 @@
         "pages": "51a–52a"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }

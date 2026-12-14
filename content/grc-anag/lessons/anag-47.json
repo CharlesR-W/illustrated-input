@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0059-003-tei.xml, 45a–46a; 400 words."
     ]
@@ -86,7 +86,17 @@
             "id": "grc-anag-01-l47-s007",
             "text": "χρὴ δέ, ἅπερ ἂν ἀνὴρ ἀγαθὸς καὶ ἀνδρεῖος ἕλοιτο, ταῦτα αἱρεῖσθαι, φάσκοντά γε δὴ ἀρετῆς διὰ παντὸς τοῦ βίου ἐπιμελεῖσθαι· ὡς ἔγωγε καὶ ὑπὲρ σοῦ καὶ ὑπὲρ ἡμῶν τῶν σῶν ἐπιτηδείων αἰσχύνομαι μὴ δόξῃ ἅπαν τὸ πρᾶγμα τὸ περὶ σὲ ἀνανδρίᾳ τινὶ τῇ ἡμετέρᾳ πεπρᾶχθαι, καὶ ἡ εἴσοδος τῆς δίκης εἰς τὸ δικαστήριον ὡς εἰσῆλθεν ἐξὸν μὴ εἰσελθεῖν, καὶ αὐτὸς ὁ ἀγὼν τῆς δίκης ὡς ἐγένετο, καὶ τὸ τελευταῖον δὴ τουτί, ὥσπερ κατάγελως τῆς πράξεως, κακίᾳ τινὶ καὶ ἀνανδρίᾳ τῇ ἡμετέρᾳ διαπεφευγέναι ἡμᾶς δοκεῖν, οἵτινές σε οὐχὶ ἐσώσαμεν οὐδὲ σὺ σαυτόν, οἷόν τε ὂν καὶ δυνατὸν εἴ τι καὶ μικρὸν ἡμῶν ὄφελος ἦν.",
             "source_ref": "burnet-crito",
-            "speaker": "Crito"
+            "speaker": "Crito",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "καὶ ἡ εἴσοδος τῆς δίκης",
+                "gloss": "Crito lists the case's arrival in court, the trial itself, and this final failure to save Socrates as things that may look cowardly.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -121,7 +131,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "Crito offers money and sanctuary in Thessaly, then urges Socrates to think of his children before the chance is gone.",
+    "headnote_en": "Crito, almost without a pause, presses every argument he has: the money is ready, the informers come cheap, friends in Thessaly will protect Socrates, and staying would mean betraying himself and abandoning his sons. He ends by insisting that it must all be done tonight. Expect long, breathless sentences; the longest, at 45e, lists the whole affair, from the trial to this last chance, as a disgrace to Crito and his friends.",
     "sources": [
       {
         "work": "Plato, Crito",
@@ -132,6 +142,6 @@
         "pages": "45a–46a"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }

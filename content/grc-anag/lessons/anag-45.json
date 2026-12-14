@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0059-003-tei.xml, 43a–44b; 373 words."
     ]
@@ -249,7 +249,17 @@
             "text": "ἐδόκει τίς μοι γυνὴ προσελθοῦσα καλὴ καὶ εὐειδής, λευκὰ ἱμάτια ἔχουσα, καλέσαι με καὶ εἰπεῖν· ὦ Σώκρατες, ἤματί κεν τριτάτῳ Φθίην ἐρίβωλον ἵκοιο.",
             "source_ref": "burnet-crito",
             "paragraph_start": true,
-            "speaker": "Socrates"
+            "speaker": "Socrates",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ἤματί κεν τριτάτῳ Φθίην ἐρίβωλον ἵκοιο",
+                "gloss": "Homer, Iliad 9.363: Achilles, threatening to sail home, says “on the third day I would reach fertile Phthia.” Socrates takes it to mean he will die on the third day.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -286,7 +296,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "After the trial, Socrates waits in prison for the sacred ship to return from Delos, when Athens can carry out his sentence. His old friend Crito arrives before dawn with money and a plan for escape. Their conversation becomes an argument about what it would be just to do.\n\nThis reading: Crito comes to prison at dawn with grim news about the ship, and Socrates tells him a strangely reassuring dream.",
+    "headnote_en": "Plato’s Crito is set in 399 BC, in the Athenian prison where Socrates, condemned to death, is waiting to be executed. Athens carries out no executions while its sacred ship is away on the yearly mission to Delos, and that has held up his death for weeks. Before dawn his old friend Crito, a rich man of his own age, comes in with news of the ship and, as we soon learn, a plan of escape. This reading is the opening exchange, quick and conversational, ending with a dream Socrates had that night.",
     "sources": [
       {
         "work": "Plato, Crito",
@@ -297,6 +307,6 @@
         "pages": "43a–44b"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }

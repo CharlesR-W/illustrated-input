@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Thucydides (ed. Stuart Jones). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Thucydides (ed. Stuart Jones). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0003-001-tei.xml, 2.41.1–2.43.1; 494 words."
     ]
@@ -28,7 +28,17 @@
             "id": "grc-anag-01-l141-s001",
             "text": "‘ξυνελών τε λέγω τήν τε πᾶσαν πόλιν τῆς Ἑλλάδος παίδευσιν εἶναι καὶ καθ’ ἕκαστον δοκεῖν ἄν μοι τὸν αὐτὸν ἄνδρα παρ’ ἡμῶν ἐπὶ πλεῖστ’ ἂν εἴδη καὶ μετὰ χαρίτων μάλιστ’ ἂν εὐτραπέλως τὸ σῶμα αὔταρκες παρέχεσθαι.",
             "source_ref": "jones-thucydides",
-            "paragraph_start": true
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ἐπὶ πλεῖστ’ ἂν εἴδη",
+                "gloss": "The core: δοκεῖν ἄν μοι τὸν αὐτὸν ἄνδρα … τὸ σῶμα αὔταρκες παρέχεσθαι, 'I think the same man among us would show himself self-sufficient for the most varied activities'.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -144,7 +154,33 @@
           {
             "id": "grc-anag-01-l141-s013",
             "text": "τὴν δὲ τῶν ἐναντίων τιμωρίαν ποθεινοτέραν αὐτῶν λαβόντες καὶ κινδύνων ἅμα τόνδε κάλλιστον νομίσαντες ἐβουλήθησαν μετ’ αὐτοῦ τοὺς μὲν τιμωρεῖσθαι, τῶν δὲ ἐφίεσθαι, ἐλπίδι μὲν τὸ ἀφανὲς τοῦ κατορθώσειν ἐπιτρέψαντες, ἔργῳ δὲ περὶ τοῦ ἤδη ὁρωμένου σφίσιν αὐτοῖς ἀξιοῦντες πεποιθέναι, καὶ ἐν αὐτῷ τῷ ἀμύνεσθαι καὶ παθεῖν μᾶλλον ἡγησάμενοι ἢ [τὸ] ἐνδόντες σῴζεσθαι, τὸ μὲν αἰσχρὸν τοῦ λόγου ἔφυγον, τὸ δ’ ἔργον τῷ σώματι ὑπέμειναν καὶ δι’ ἐλαχίστου καιροῦ τύχης ἅμα ἀκμῇ τῆς δόξης μᾶλλον ἢ τοῦ δέους ἀπηλλάγησαν.",
-            "source_ref": "jones-thucydides"
+            "source_ref": "jones-thucydides",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "τοὺς μὲν τιμωρεῖσθαι, τῶν δὲ ἐφίεσθαι",
+                "gloss": "τοὺς μέν = the enemy; τῶν δέ = the other goals (wealth, hope of riches): 'to punish the enemy, and only so to aim at the rest'.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ἐν αὐτῷ τῷ ἀμύνεσθαι καὶ παθεῖν μᾶλλον ἡγησάμενοι ἢ [τὸ] ἐνδόντες σῴζεσθαι",
+                "gloss": "'Thinking it better to fight back and die in the very act than to save themselves by giving in'.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "δι’ ἐλαχίστου καιροῦ τύχης ἅμα ἀκμῇ τῆς δόξης μᾶλλον ἢ τοῦ δέους ἀπηλλάγησαν",
+                "gloss": "'In the briefest moment of fortune, at the height of their glory rather than of their fear, they departed (from life)'.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -171,7 +207,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "The praise of Athens turns to the men who died defending it and to what the living owe the city.",
+    "headnote_en": "Pericles sums up his portrait: Athens is the school of Greece, and its power, won by these habits, proves the praise true; the city needs no Homer, having left lasting monuments of harm and good on every sea and land. Then he turns to the dead, whose courage at the end outweighs any private failings. None held back for wealth or for the hope of escaping poverty; they chose to stand and die rather than save themselves by giving in. The living must be no less bold against the enemy, and should gaze on the city's power day by day until they become its lovers.",
     "sources": [
       {
         "work": "Thucydides, Histories",
@@ -182,6 +218,6 @@
         "pages": "2.41.1–2.43.1"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }
