@@ -706,10 +706,13 @@ function focusHeading(selector) {
 function courseCredits() {
   const credits = state.course?.credits || [];
   if (!credits.length) return null;
-  return h("div", { class: "course-credits" }, credits.map((credit) =>
-    h("p", { lang: credit.lang || "en" }, credit.text, " ",
-      credit.url ? h("a", { href: credit.url, rel: "noopener" }, credit.link_text || new URL(credit.url).hostname) : null,
-      credit.license ? ` · ${credit.license}` : null)));
+  // Collapsed and placed after the contents: long per-work attributions must not push the text down.
+  return h("details", { class: "course-credits", lang: "en" },
+    h("summary", null, `Sources and credits (${credits.length})`),
+    credits.map((credit) =>
+      h("p", { lang: credit.lang || "en" }, credit.text, " ",
+        credit.url ? h("a", { href: credit.url, rel: "noopener" }, credit.link_text || new URL(credit.url).hostname) : null,
+        credit.license ? ` · ${credit.license}` : null)));
 }
 
 // The reader's own suggestion for re-reading, under the course's "How to read this book".
@@ -746,8 +749,9 @@ function showIntro(focus) {
     h("div", { class: "intro-card", lang: "en" },
       h("p", { class: "eyebrow", lang: targetLang() }, state.course.title || ""),
       h("h1", { id: "intro-title" }, introTitle),
-      body, readingList() ? null : readingPasses(), courseCredits(),
-      h("div", { class: "intro-actions" }, ui("button", readingList() ? "browse_readings" : "start", { class: "button primary", type: "button", onclick: begin })))
+      body, readingList() ? null : readingPasses(),
+      h("div", { class: "intro-actions" }, ui("button", readingList() ? "browse_readings" : "start", { class: "button primary", type: "button", onclick: begin })),
+      courseCredits())
   );
   showView("intro");
   document.title = `${introTitle} · ${state.course.title}`;
@@ -1019,7 +1023,6 @@ function showOverview(focus) {
       drillsUrl() ? ui("a", "drills", { class: "button secondary", id: "drills-link", href: drillsUrl(), target: "_blank", rel: "noopener" }) : null,
       whatsNext() ? ui("a", "whats_next", { class: "button secondary", href: "#whats-next" }) : null),
     renderDownloads(),
-    courseCredits(),
     h("div", { class: "parts" }, primerPath() ? h("section", { class: "part primer-part" },
       h("ol", { class: "chapter-list" }, h("li", null, h("a", { href: "#primer" },
         unnumbered ? null : h("span", { class: "chapter-number", "aria-hidden": "true" }, "0"),
@@ -1027,7 +1030,8 @@ function showOverview(focus) {
       bookParts.map(renderPart)),
     readingParts.length ? h("section", { class: "readings", "aria-labelledby": "readings-title" },
       ui("h2", "readings", { class: "readings-title", id: "readings-title" }),
-      h("div", { class: "parts" }, readingParts.map(renderPart))) : null
+      h("div", { class: "parts" }, readingParts.map(renderPart))) : null,
+    courseCredits()
   ].filter(Boolean));
   showView("overview");
   document.title = course.title || "Illustrated Input";
@@ -1140,6 +1144,7 @@ function renderLesson(lesson) {
     renderCover(lesson),
     renderReadingHeadnote(lesson.reading),
     story,
+    renderReadingSources(lesson.reading),
     renderWordsWithHistory(lesson),
     renderGrammar(lesson),
     renderFamilies(lesson),
@@ -1312,12 +1317,17 @@ function renderReadingHeadnote(reading) {
   if (!reading) return null;
   const text = readingList() ? Core.readingHeadnoteText(state.course, reading.headnote_en) : reading.headnote_en;
   const headnote = typeof text === "string" ? paragraphsOf(text, "en") : [];
-  const sources = (Array.isArray(reading.sources) ? reading.sources : []).map(source => {
+  return headnote.length ? h("div", { class: "reading-headnote", lang: "en" }, headnote) : null;
+}
+
+// Source lines follow the text so the reading itself starts near the top of the page.
+function renderReadingSources(reading) {
+  const sources = (Array.isArray(reading?.sources) ? reading.sources : []).map(source => {
     const details = [source?.work, source?.edition, source?.pages]
       .map(value => typeof value === "string" || typeof value === "number" ? String(value).trim() : "").filter(Boolean);
     return details.length ? h("p", { class: "reading-source" }, `Source: ${details.join(" · ")}`) : null;
   }).filter(Boolean);
-  return headnote.length || sources.length ? h("div", { class: "reading-headnote", lang: "en" }, headnote, sources) : null;
+  return sources.length ? h("div", { class: "reading-sources", lang: "en" }, sources) : null;
 }
 
 function renderToolbar(macronDisplays) {
