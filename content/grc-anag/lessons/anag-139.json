@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Thucydides (ed. Stuart Jones). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Thucydides (ed. Stuart Jones). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0003-001-tei.xml, 2.36.1–2.38.2; 388 words."
     ]
@@ -55,7 +55,17 @@
           {
             "id": "grc-anag-01-l139-s005",
             "text": "κτησάμενοι γὰρ πρὸς οἷς ἐδέξαντο ὅσην ἔχομεν ἀρχὴν οὐκ ἀπόνως ἡμῖν τοῖς νῦν προσκατέλιπον.",
-            "source_ref": "jones-thucydides"
+            "source_ref": "jones-thucydides",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "πρὸς οἷς ἐδέξαντο",
+                "gloss": "πρὸς οἷς = πρὸς τούτοις ἅ, 'on top of what they received'; ὅσην ἔχομεν ἀρχήν is the object of both κτησάμενοι and προσκατέλιπον: 'all the empire we now hold'.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -106,7 +116,17 @@
           {
             "id": "grc-anag-01-l139-s011",
             "text": "μέτεστι δὲ κατὰ μὲν τοὺς νόμους πρὸς τὰ ἴδια διάφορα πᾶσι τὸ ἴσον, κατὰ δὲ τὴν ἀξίωσιν, ὡς ἕκαστος ἔν τῳ εὐδοκιμεῖ, οὐκ ἀπὸ μέρους τὸ πλέον ἐς τὰ κοινὰ ἢ ἀπ’ ἀρετῆς προτιμᾶται, οὐδ’ αὖ κατὰ πενίαν, ἔχων γέ τι ἀγαθὸν δρᾶσαι τὴν πόλιν, ἀξιώματος ἀφανείᾳ κεκώλυται.",
-            "source_ref": "jones-thucydides"
+            "source_ref": "jones-thucydides",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "οὐκ ἀπὸ μέρους τὸ πλέον ἐς τὰ κοινὰ ἢ ἀπ’ ἀρετῆς προτιμᾶται",
+                "gloss": "τὸ πλέον … ἢ, 'rather … than': a man is preferred for public life (ἐς τὰ κοινά) for merit, not for his class (ἀπὸ μέρους).",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -164,7 +184,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "Pericles honours earlier generations and describes the laws, liberties and pleasures of Athens with pride.",
+    "headnote_en": "Pericles begins with the ancestors who handed down a free land, and with the fathers and the present generation who won and enlarged the empire; the wars themselves he passes over. Then he describes the city: a constitution called democracy, where a man rises by merit rather than class or wealth; a free and tolerant private life, yet obedience to magistrates and to the laws, written and unwritten; and festivals, fine homes and goods from every land to refresh the mind.",
     "sources": [
       {
         "work": "Thucydides, Histories",
@@ -175,6 +195,6 @@
         "pages": "2.36.1–2.38.2"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }

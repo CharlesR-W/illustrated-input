@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Thucydides (ed. Stuart Jones). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Thucydides (ed. Stuart Jones). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0003-001-tei.xml, 2.34.1–2.35.3; 376 words."
     ]
@@ -176,7 +176,17 @@
           {
             "id": "grc-anag-01-l138-s018",
             "text": "ὅ τε γὰρ ξυνειδὼς καὶ εὔνους ἀκροατὴς τάχ’ ἄν τι ἐνδεεστέρως πρὸς ἃ βούλεταί τε καὶ ἐπίσταται νομίσειε δηλοῦσθαι, ὅ τε ἄπειρος ἔστιν ἃ καὶ πλεονάζεσθαι, διὰ φθόνον, εἴ τι ὑπὲρ τὴν αὑτοῦ φύσιν ἀκούοι.",
-            "source_ref": "jones-thucydides"
+            "source_ref": "jones-thucydides",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ὅ τε ἄπειρος ἔστιν ἃ καὶ πλεονάζεσθαι",
+                "gloss": "Supply νομίσειε: the uninformed listener may think that some things (ἔστιν ἅ) are even exaggerated.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           },
           {
             "id": "grc-anag-01-l138-s019",
@@ -208,7 +218,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "In the first winter of the Peloponnesian War, Athens holds a public burial for its dead. Thucydides describes the ceremony and gives the speech delivered by Pericles. It begins with the difficulty of praising the dead in words and turns into a portrait of the city for which they died.\n\nThis reading: Athens buries its first war dead, and Pericles opens by asking how any speech can do them justice.",
+    "headnote_en": "Thucydides wrote his history of the war between Athens and Sparta as it happened, and his prose is famously compressed: abstract nouns and neuter adjectives stand for whole ideas, and sentences balance one clause against another. He writes old Attic, so expect ξυν- for συν-, ἐς for εἰς and -σσ- for -ττ-; the popups give the usual forms. In the winter of 431/430 BC, at the end of the war's first year, Athens holds its ancestral public funeral for the fallen. The bones lie in state under a tent, then travel in cypress coffins, one for each tribe, with an empty bier for the missing, to the public tomb in the city's finest suburb; only the dead of Marathon were buried where they fell. Pericles son of Xanthippus, chosen to speak, mounts a high platform and opens by asking whether any speech can do justice to such deeds: too little for those who knew the dead, too much for the envious.",
     "sources": [
       {
         "work": "Thucydides, Histories",
@@ -219,6 +229,6 @@
         "pages": "2.34.1–2.35.3"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }

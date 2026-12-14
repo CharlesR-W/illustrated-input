@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Thucydides (ed. Stuart Jones). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Thucydides (ed. Stuart Jones). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0003-001-tei.xml, 2.39.1–2.40.5; 405 words."
     ]
@@ -33,7 +33,25 @@
           {
             "id": "grc-anag-01-l140-s002",
             "text": "τήν τε γὰρ πόλιν κοινὴν παρέχομεν, καὶ οὐκ ἔστιν ὅτε ξενηλασίαις ἀπείργομέν τινα ἢ μαθήματος ἢ θεάματος, ὃ μὴ κρυφθὲν ἄν τις τῶν πολεμίων ἰδὼν ὠφεληθείη, πιστεύοντες οὐ ταῖς παρασκευαῖς τὸ πλέον καὶ ἀπάταις ἢ τῷ ἀφ’ ἡμῶν αὐτῶν ἐς τὰ ἔργα εὐψύχῳ·",
-            "source_ref": "jones-thucydides"
+            "source_ref": "jones-thucydides",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ὃ μὴ κρυφθὲν",
+                "gloss": "μὴ κρυφθέν is conditional: '(anything) which an enemy might see and profit from, if it were not hidden'.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              },
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "οὐ ταῖς παρασκευαῖς τὸ πλέον καὶ ἀπάταις ἢ τῷ ἀφ’ ἡμῶν αὐτῶν ἐς τὰ ἔργα εὐψύχῳ",
+                "gloss": "τὸ πλέον … ἢ, 'more … than': trusting less in preparations and tricks than in our own courage for action (τὸ εὔψυχον, an adjective used as a noun).",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           },
           {
             "id": "grc-anag-01-l140-s003",
@@ -118,7 +136,17 @@
           {
             "id": "grc-anag-01-l140-s012",
             "text": "μόνοι γὰρ τόν τε μηδὲν τῶνδε μετέχοντα οὐκ ἀπράγμονα, ἀλλ’ ἀχρεῖον νομίζομεν, καὶ οἱ αὐτοὶ ἤτοι κρίνομέν γε ἢ ἐνθυμούμεθα ὀρθῶς τὰ πράγματα, οὐ τοὺς λόγους τοῖς ἔργοις βλάβην ἡγούμενοι, ἀλλὰ μὴ προδιδαχθῆναι μᾶλλον λόγῳ πρότερον ἢ ἐπὶ ἃ δεῖ ἔργῳ ἐλθεῖν.",
-            "source_ref": "jones-thucydides"
+            "source_ref": "jones-thucydides",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ἀλλὰ μὴ προδιδαχθῆναι",
+                "gloss": "Supply βλάβην ἡγούμενοι: the harm, we think, is rather not to have been taught by discussion before going into action.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -162,7 +190,17 @@
           {
             "id": "grc-anag-01-l140-s018",
             "text": "βεβαιότερος δὲ ὁ δράσας τὴν χάριν ὥστε ὀφειλομένην δι’ εὐνοίας ᾧ δέδωκε σῴζειν·",
-            "source_ref": "jones-thucydides"
+            "source_ref": "jones-thucydides",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ὥστε ὀφειλομένην δι’ εὐνοίας ᾧ δέδωκε σῴζειν",
+                "gloss": "The giver of a favour is the firmer friend, 'so as to keep it owing (ὀφειλομένην) by goodwill toward the man he gave it to' (ᾧ = τούτῳ ᾧ).",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           },
           {
             "id": "grc-anag-01-l140-s019",
@@ -189,7 +227,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "Pericles sets Athens’ openness, deliberation and courage against the habits of its rivals.",
+    "headnote_en": "The portrait of Athens continues, now set against Sparta. The city is open to foreigners; its citizens live in a relaxed way yet face danger just as bravely; they love beauty without extravagance and wisdom without softness. Admitting poverty is no disgrace; failing to escape it through work is worse. Citizens combine their private work with attention to public affairs, and withdrawal is condemned; Athenians debate before they act, joining boldness to reflection. They even make their friends by doing favours rather than receiving them.",
     "sources": [
       {
         "work": "Thucydides, Histories",
@@ -200,6 +238,6 @@
         "pages": "2.39.1–2.40.5"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }
