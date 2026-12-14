@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0059-024-tei.xml, 85b–86c; 398 words."
     ]
@@ -252,7 +252,17 @@
             "text": "εἰ οὖν ὅν τ’ ἂν ᾖ χρόνον καὶ ὃν ἂν μὴ ᾖ ἄνθρωπος, ἐνέσονται αὐτῷ ἀληθεῖς δόξαι, αἳ ἐρωτήσει ἐπεγερθεῖσαι ἐπιστῆμαι γίγνονται, ἆρ’ οὖν τὸν ἀεὶ χρόνον μεμαθηκυῖα ἔσται ἡ ψυχὴ αὐτοῦ;",
             "source_ref": "burnet-meno",
             "paragraph_start": true,
-            "speaker": "Socrates"
+            "speaker": "Socrates",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ὅν τ’ ἂν ᾖ χρόνον καὶ ὃν ἂν μὴ ᾖ ἄνθρωπος",
+                "gloss": "both during the time when he is a human being and when he is not (ἄνθρωπος goes with both ᾖ; understand χρόνον after the second ὃν)",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           },
           {
             "id": "grc-anag-01-l74-s031",
@@ -321,7 +331,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "Socrates argues that the boy recovered his own knowledge and ends with a spirited defence of inquiry.",
+    "headnote_en": "This reading follows straight on from the previous part. Socrates turns back to Meno: the boy answered with opinions that were his own, yet nobody ever taught him geometry, so he must have had them before this life. From this Socrates argues that the soul is immortal and that learning is recollection. He ends by saying that, whatever else is uncertain, we are better and braver if we believe we should search for what we do not know.",
     "sources": [
       {
         "work": "Plato, Meno",
@@ -332,6 +342,6 @@
         "pages": "85b–86c"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }
