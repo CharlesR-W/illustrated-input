@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0059-001-tei.xml, 3e–5a; 427 words."
     ]
@@ -144,7 +144,8 @@
             "id": "grc-anag-01-l56-s017",
             "text": "ἦ που, ὦ Εὐθύφρων, ἀγνοεῖται ὑπὸ τῶν πολλῶν ὅπῃ ποτὲ ὀρθῶς ἔχει· οὐ γὰρ οἶμαί γε τοῦ ἐπιτυχόντος [ὀρθῶς] αὐτὸ πρᾶξαι ἀλλὰ πόρρω που ἤδη σοφίας ἐλαύνοντος.",
             "source_ref": "burnet-euthyphro",
-            "speaker": "Socrates"
+            "speaker": "Socrates",
+            "inference_aids": []
           }
         ]
       },
@@ -227,7 +228,17 @@
             "id": "grc-anag-01-l56-s027",
             "text": "ταῦτα δὴ οὖν καὶ ἀγανακτεῖ ὅ τε πατὴρ καὶ οἱ ἄλλοι οἰκεῖοι, ὅτι ἐγὼ ὑπὲρ τοῦ ἀνδροφόνου τῷ πατρὶ φόνου ἐπεξέρχομαι οὔτε ἀποκτείναντι, ὥς φασιν ἐκεῖνοι, οὔτ’ εἰ ὅτι μάλιστα ἀπέκτεινεν, ἀνδροφόνου γε ὄντος τοῦ ἀποθανόντος, οὐ δεῖν φροντίζειν ὑπὲρ τοῦ τοιούτου—ἀνόσιον γὰρ εἶναι τὸ ὑὸν πατρὶ φόνου ἐπεξιέναι—κακῶς εἰδότες, ὦ Σώκρατες, τὸ θεῖον ὡς ἔχει τοῦ ὁσίου τε πέρι καὶ τοῦ ἀνοσίου.",
             "source_ref": "burnet-euthyphro",
-            "speaker": "Euthyphro"
+            "speaker": "Euthyphro",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "οὐ δεῖν φροντίζειν",
+                "gloss": "Still the family’s view (the infinitives depend on “they say”): “one should not worry about such a man; for it is unholy, they say, for a son to prosecute his father for homicide.”",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -257,7 +268,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "Euthyphro startles Socrates with the news that he is prosecuting his own father over a death.",
+    "headnote_en": "In this reading Euthyphro reveals whom he is prosecuting: his own father, for homicide. A hired labourer on the family’s farm on Naxos killed one of their household slaves in a drunken rage; Euthyphro’s father had him bound and thrown into a ditch, sent to Athens to ask a religious adviser what should be done, and meanwhile neglected him, so that he died of hunger and cold before the messenger returned. Euthyphro’s relatives call it unholy for a son to prosecute his father; he answers that it makes no difference whether the dead man was a relative or a stranger: what matters is whether the killing was just. Socrates asks whether he really knows the divine law so exactly.",
     "sources": [
       {
         "work": "Plato, Euthyphro",
@@ -268,6 +279,6 @@
         "pages": "3e–5a"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }

@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0059-024-tei.xml, 81a–82b; 425 words."
     ]
@@ -78,7 +78,17 @@
             "text": "οἱ μὲν λέγοντές εἰσι τῶν ἱερέων τε καὶ τῶν ἱερειῶν ὅσοις μεμέληκε περὶ ὧν μεταχειρίζονται λόγον οἵοις τ’ εἶναι διδόναι· λέγει δὲ καὶ Πίνδαρος καὶ ἄλλοι πολλοὶ τῶν ποιητῶν ὅσοι θεῖοί εἰσιν.",
             "source_ref": "burnet-meno",
             "paragraph_start": true,
-            "speaker": "Socrates"
+            "speaker": "Socrates",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "περὶ ὧν μεταχειρίζονται",
+                "gloss": "about the things they practise (ὧν is attracted into the genitive of περί)",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -238,7 +248,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "Socrates invokes poets and priests to defend inquiry, and Meno asks him to show how recollection works.",
+    "headnote_en": "This reading follows straight on from the previous part. Against Meno's puzzle Socrates sets what he has heard from priests, priestesses and inspired poets, and quotes some lines of Pindar: the soul is immortal and has already learned everything, so what we call learning is really recollection. Meno asks him to show that this is so, and Socrates has one of Meno's household slaves called over.",
     "sources": [
       {
         "work": "Plato, Meno",
@@ -249,6 +259,6 @@
         "pages": "81a–82b"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }

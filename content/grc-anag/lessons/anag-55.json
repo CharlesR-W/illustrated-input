@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0059-001-tei.xml, 2a–3e; 537 words."
     ]
@@ -61,7 +61,17 @@
             "id": "grc-anag-01-l55-s005",
             "text": "γραφὴν σέ τις, ὡς ἔοικε, γέγραπται· οὐ γὰρ ἐκεῖνό γε καταγνώσομαι, ὡς σὺ ἕτερον.",
             "source_ref": "burnet-euthyphro",
-            "speaker": "Euthyphro"
+            "speaker": "Euthyphro",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ὡς σὺ ἕτερον",
+                "gloss": "Supply γέγραψαι: 'I won't accuse you of that, of having indicted someone else.'",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           },
           {
             "id": "grc-anag-01-l55-s006",
@@ -278,7 +288,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "Shortly before his trial in 399 BCE, Socrates meets Euthyphro outside the office of the king archon, the official who handles religious and homicide cases. Socrates is facing a charge of impiety, while Euthyphro has come to prosecute his own father. Socrates asks this confident expert to explain what piety is.\n\nThis reading: Euthyphro finds Socrates unexpectedly at the court, and they talk wryly about Meletus’ charges.",
+    "headnote_en": "Plato’s Euthyphro is set in Athens in the spring of 399 BCE, a few weeks before Socrates’ trial. Socrates has come to the Stoa of the King Archon, the magistrate who takes in cases of impiety and homicide, to answer the indictment the young Meletus has brought against him for corrupting the young and making new gods. There he meets Euthyphro, a seer who speaks about divine matters in the Assembly and is laughed at for it, and who has come to prosecute his own father for homicide. The conversation becomes a search for what the holy (τὸ ὅσιον) is: Euthyphro offers one definition after another, and Socrates questions each. This reading is the opening exchange: Euthyphro is surprised to find Socrates at a court, and Socrates describes Meletus and his charge with gentle irony.",
     "sources": [
       {
         "work": "Plato, Euthyphro",
@@ -289,6 +299,6 @@
         "pages": "2a–3e"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }
