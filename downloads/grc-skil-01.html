@@ -28,6 +28,9 @@ a { color: var(--accent); }
 nav.toc ol { list-style: none; padding-left: 0; }
 nav.toc ol ol { padding-left: 1.2rem; }
 nav.toc li { margin: .15rem 0; }
+.lesson-summary { display: block; color: var(--muted); font-size: .85em; }
+.lesson-metre { color: var(--muted); font: .9rem/1.45 "Reading Metre", monospace; margin-top: .5rem; }
+.lesson-metre pre { margin: .2rem 0 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .part-title { text-align: center; font-size: 1.6rem; margin: 3rem 0 1rem; break-before: page; page-break-before: always; }
 .part-title .part-number { display: block; color: var(--muted); font-size: 1rem; letter-spacing: .04em; }
 .chapter { break-before: page; page-break-before: always; padding-top: 1rem; }
@@ -38,6 +41,8 @@ nav.toc li { margin: .15rem 0; }
 .section-number { color: var(--muted); }
 .story-para { margin: 0 0 .7rem; text-align: justify; hyphens: auto; font-size: 1.08rem; }
 .story-para.turn { text-indent: 0; }
+.story-para.verse-line { margin: 0; padding-inline-start: 1em; text-indent: -1em; text-align: start; hyphens: manual; }
+.story-speaker { font: bold .85em sans-serif; }
 .para-notes { margin: -.35rem 0 .9rem; padding-left: .7rem; border-left: 2px solid var(--line); color: var(--muted); font-size: .85rem; line-height: 1.4; }
 .para-notes .note { white-space: pre-line; }
 .gloss-op { color: var(--accent); padding: 0 .1em; }

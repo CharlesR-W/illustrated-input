@@ -87,6 +87,9 @@ a.lesson-link:hover { background: var(--hover-tint); }
 .lesson-link[aria-current="page"] { background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 4px 14px var(--shadow-tint); font-weight: 700; }
 .lesson-link.planned { color: var(--planned); }
 .lesson-number { color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
+.lesson-summary { display: block; color: var(--muted); font: .84rem/1.4 var(--sans); overflow-wrap: anywhere; }
+:is(.lesson-link, .chapter-list li > :first-child) > .lesson-summary { grid-column: 2 / -1; margin-top: -.2rem; }
+#continue-link .lesson-summary { margin-top: .2rem; color: inherit; }
 
 /* ---------- main column */
 main { width: 100%; max-width: 76rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 3.5rem) 4rem; container-type: inline-size; }
@@ -139,7 +142,17 @@ main:focus { outline: none; }
 .reading-headnote { max-width: 68ch; margin: 0 0 1.5rem; padding-inline-start: 1rem; border-inline-start: 2px solid var(--line); }
 .reading-headnote p { margin: .35rem 0; }
 .reading-source { color: var(--muted); font: .85rem/1.45 var(--sans); }
+@font-face {
+  font-family: "Reading Metre";
+  src: url("fonts/metre.woff2") format("woff2");
+  unicode-range: U+23D1-23D9;
+}
+.lesson-metre { margin: 0 0 1rem; color: var(--muted); font: .9rem/1.45 "Reading Metre", ui-monospace, monospace; }
+.lesson-metre pre { margin: .25rem 0 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .lesson-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 1.6rem; }
+@media not all and (any-hover: hover) {
+  #gloss-hover-toggle { display: none; }
+}
 .chapter-audio { max-width: 41rem; margin: -.6rem 0 1.6rem; padding: .75rem .9rem .6rem; background: var(--card); border: 1px solid var(--line); border-radius: .8rem; }
 .chapter-audio-label { margin: 0 0 .45rem; color: var(--forest); font-size: .9rem; font-weight: 700; }
 .chapter-audio-duration { color: var(--muted); font-weight: 500; }
@@ -172,6 +185,8 @@ main:focus { outline: none; }
 .section-body { position: relative; }
 .prose-col { font: 1.2rem/1.75 var(--serif); text-wrap: pretty; min-width: 0; }
 .story-para { margin: 0 0 .8em; }
+.verse-line { margin: 0; padding-inline-start: 1em; text-indent: -1em; }
+.story-speaker { color: var(--forest); font: 700 .84rem var(--sans); }
 .seg { border-radius: .2rem; scroll-margin-top: calc(var(--header) + 2rem); }
 .story { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .seg.flash, .note.flash { animation: flash 1.6s ease-out; }
@@ -380,6 +395,8 @@ main:focus { outline: none; }
 .page-link { font-weight: 700; text-decoration: none; }
 .page-link:hover .page-title { text-decoration: underline; }
 .page-title { font-family: var(--serif); font-weight: 400; }
+.lesson-pagination:has(.lesson-summary) .page-link { max-width: 48%; }
+.page-link .lesson-summary { margin-top: .2rem; }
 .toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; max-width: calc(100vw - 2rem); padding: .7rem 1rem; color: var(--on-forest); background: var(--forest-2); border-radius: .5rem; box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); pointer-events: none; transition: .2s; }
 .toast.show { opacity: 1; transform: none; }
 

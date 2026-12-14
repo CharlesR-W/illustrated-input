@@ -13,6 +13,7 @@ const UI_DEFAULTS = {
   readings: "Readings", reading: "Reading", readings_range: "Readings {from}–{to}", contents_continue_reading: "Continue · Reading {n}",
   drills: "Speaking drills",
   hide_notes: "Hide notes", show_notes: "Show notes", notes: "Notes",
+  macrons: "Macrons", gloss_hover: "Popups on hover",
   grammar: "Grammar", grammar_note_en: "Note (English)",
   in_story: "in the story", pensa: "Exercises", oral_mode: "Oral mode", check: "Check", reveal: "Show",
   retry: "Try again", reveal_all: "Show all", show_answer: "Show answer", hide_answer: "Hide answer", example: "Example", correct: "Correct!",
@@ -69,7 +70,7 @@ const POS_EN = {
 
 const state = {
   baseUrl: null, course: null, lessons: new Map(), lexicon: undefined, current: null,
-  notesHidden: false, oral: false, drafts: new Map(), activeField: null, view: null,
+  notesHidden: false, macrons: false, glossHover: false, oral: false, drafts: new Map(), activeField: null, view: null,
   index: null, indexEntry: null, book: "chapter", navBook: null, known: undefined, primer: null
 };
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -582,6 +583,11 @@ function drillsUrl() {
   return typeof url === "string" && /^https:\/\/[^\s"<>]+$/.test(url) ? url : null;
 }
 
+function lessonSummary(entry) {
+  const summary = typeof entry?.summary_en === "string" ? entry.summary_en.trim() : "";
+  return summary ? h("span", { class: "lesson-summary", lang: "en" }, summary) : null;
+}
+
 function renderNav() {
   const nav = $("#lesson-nav");
   nav.setAttribute("aria-label", t("nav_lessons"));
@@ -615,7 +621,8 @@ function renderNav() {
       const isCurrent = state.current?.id === entry.id && state.view === "lesson" && (!books || state.book === navBook);
       const inner = [
         h("span", { class: "lesson-number", "aria-hidden": "true" }, pad(chapterNumber(entry, order))),
-        h("span", { class: "lesson-name", lang: targetLang() }, entry.title || entry.id)
+        h("span", { class: "lesson-name", lang: targetLang() }, entry.title || entry.id),
+        lessonSummary(entry)
       ];
       if (!available(entry)) {
         return h("li", null, h("span", { class: "lesson-link planned" }, inner, ui("span", "planned", { class: "visually-hidden" })));
@@ -960,13 +967,14 @@ function showOverview(focus) {
         const content = [
           h("span", { class: "chapter-number", "aria-hidden": "true" }, pad(chapterNumber(entry, order))),
           h("span", { class: "chapter-title", lang: targetLang() }, entry.title || entry.id),
-          !available(entry) ? ui("span", "planned", { class: "chapter-state" }) : null
+          !available(entry) ? ui("span", "planned", { class: "chapter-state" }) : null,
+          lessonSummary(entry)
         ];
         if (!available(entry)) return h("li", { class: "is-planned" }, h("span", null, content));
         return h("li", { class: entryHasWorkbook(entry) ? "has-workbook" : null },
           h("a", { href: `#${encodeURIComponent(entry.id)}` }, content),
           entryHasWorkbook(entry) ? h("a", { class: "chapter-workbook", href: `#${encodeURIComponent(entry.id)}/workbook`,
-            "aria-label": `${t("workbook")}: ${chapterLabel(entry, order)}`, lang: "en" }, t("workbook")) : null);
+            "aria-label": [`${t("workbook")}: ${chapterLabel(entry, order)}`, entry.summary_en].filter(Boolean).join(". "), lang: "en" }, t("workbook")) : null);
       })),
       renderAfterword(part));
   };
@@ -977,9 +985,11 @@ function showOverview(focus) {
       course.subtitle ? h("p", { class: "overview-subtitle", lang: targetLang() }, course.subtitle) : null),
     h("div", { class: "overview-actions" },
       target ? h("a", { class: "button primary", id: "continue-link", href: `#${encodeURIComponent(target.entry.id)}` },
-        !target.resumed ? ui("span", "contents_start")
-        : targetReading ? ui("span", "contents_continue_reading", {}, { n: targetReading })
-        : ui("span", "contents_continue", {}, { n: targetOrder })) : null,
+        h("span", null,
+          !target.resumed ? ui("span", "contents_start")
+          : targetReading ? ui("span", "contents_continue_reading", {}, { n: targetReading })
+          : ui("span", "contents_continue", {}, { n: targetOrder }),
+          lessonSummary(target.entry))) : null,
       introText() ? ui("a", "how_to_read", { class: "button secondary", href: "#intro" }) : null,
       grammarReferenceAvailable() ? h("a", { class: "button secondary", href: "#grammar-reference", lang: "en" }, "Grammar reference") : null,
       drillsUrl() ? ui("a", "drills", { class: "button secondary", id: "drills-link", href: drillsUrl(), target: "_blank", rel: "noopener" }) : null,
@@ -1092,15 +1102,18 @@ function renderLesson(lesson) {
     return;
   }
   const lastOfPart = part && part.members.at(-1)?.entry.id === lesson.id;
+  const macronDisplays = [];
+  const story = renderStory(lesson, macronDisplays);
   article.replaceChildren(...[
     renderLessonHeader(lesson, order, part),
+    renderMetre(lesson.metre),
     renderChapterPreview(lesson),
-    renderToolbar(),
+    renderToolbar(macronDisplays),
     renderChapterAudio(lesson),
     renderStepper(lesson),
     renderCover(lesson),
     renderReadingHeadnote(lesson.reading),
-    renderStory(lesson),
+    story,
     renderWordsWithHistory(lesson),
     renderGrammar(lesson),
     renderFamilies(lesson),
@@ -1242,6 +1255,12 @@ function renderLessonHeader(lesson, order, part) {
     lesson.status && lesson.status !== "published" ? ui("span", statusKey, { class: "status-badge" }) : null);
 }
 
+function renderMetre(metre) {
+  if (typeof metre?.name_en !== "string" || typeof metre.scheme !== "string") return null;
+  return h("div", { class: "lesson-metre", lang: "en" },
+    h("span", null, metre.name_en), h("pre", null, metre.scheme));
+}
+
 // lesson.preview (optional): one line under the chapter header naming what the chapter
 // introduces, with a target-language example. Any sub-field may be missing.
 function previewParts(preview) {
@@ -1271,7 +1290,7 @@ function renderReadingHeadnote(reading) {
   return headnote.length || sources.length ? h("div", { class: "reading-headnote", lang: "en" }, headnote, sources) : null;
 }
 
-function renderToolbar() {
+function renderToolbar(macronDisplays) {
   const notesButton = h("button", { type: "button", class: "pill", id: "notes-toggle", "aria-pressed": String(state.notesHidden),
     title: "Hide the margin notes and underlines for a clean re-read" });
   const setLabel = () => {
@@ -1289,7 +1308,24 @@ function renderToolbar() {
     setLabel();
     scheduleAlign();
   });
-  return h("div", { class: "lesson-toolbar" }, notesButton);
+  const toggle = (key, label, id, onChange) => ui("button", label, {
+    type: "button", class: "pill", id, "aria-pressed": String(state[key]),
+    onclick: (event) => {
+      state[key] = !state[key];
+      store(id, state[key] ? "1" : "0");
+      event.currentTarget.setAttribute("aria-pressed", String(state[key]));
+      onChange();
+    }
+  });
+  const macrons = macronDisplays.length ? toggle("macrons", "macrons", "macrons-toggle", () => {
+    closeGloss();
+    for (const update of macronDisplays) update(state.macrons);
+    scheduleAlign();
+  }) : null;
+  const hover = toggle("glossHover", "gloss_hover", "gloss-hover-toggle", () => {
+    if (!state.glossHover && hoveredWord) closeGloss();
+  });
+  return h("div", { class: "lesson-toolbar" }, notesButton, macrons, hover);
 }
 
 function mediaImage(aid, kind) {
@@ -1329,8 +1365,10 @@ function renderPronunciationNote(note) {
     note.note ? h("span", { class: "pronunciation-extra", lang: note.rule_lang || "en" }, " ", note.note) : null);
 }
 
-function renderStory(lesson) {
+function renderStory(lesson, macronDisplays) {
   const sections = Core.storySections(lesson);
+  const verse = lesson.layout === "verse";
+  const showSpeakers = verse || lesson.reading?.form === "annotated original";
   const story = h("div", { class: "story", id: "story" }, sections.map((section, sectionIndex) => {
     const prose = h("div", { class: "prose-col", lang: targetLang() });
     const margin = h("div", { class: "margin-col", role: "complementary", "aria-label": t("notes") });
@@ -1339,16 +1377,22 @@ function renderStory(lesson) {
     const paragraphs = [];
     for (const segment of section.segments || []) {
       const last = paragraphs.at(-1);
-      if (!last || segment.paragraph_start || (segment.speaker && segment.speaker !== last.speaker)) paragraphs.push({ speaker: segment.speaker || null, segments: [segment] });
+      if (verse || !last || segment.paragraph_start || (segment.speaker && segment.speaker !== last.speaker)) paragraphs.push({ speaker: segment.speaker || null, segments: [segment] });
       else last.segments.push(segment);
     }
+    let lastSpeaker = null;
     for (const { speaker, segments } of paragraphs) {
-      const paragraph = h("p", { class: `story-para${speaker ? " turn" : ""}` });
+      const paragraph = h("p", { class: `story-para${verse ? " verse-line" : ""}${speaker ? " turn" : ""}` });
+      if (showSpeakers && speaker && speaker !== lastSpeaker) {
+        const label = speaker.startsWith("char-") ? speaker.slice(5).split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ") : speaker;
+        paragraph.append(h("span", { class: "story-speaker", lang: "en" }, label, ":"), " ");
+      }
+      lastSpeaker = speaker;
       const floats = [];
       const scenes = [];
       const strip = [];
       segments.forEach((segment, i) => {
-        const rendered = renderSegment(segment, lesson, seenGlosses);
+        const rendered = renderSegment(segment, lesson, seenGlosses, macronDisplays);
         if (i) paragraph.append(" ");
         paragraph.append(rendered.sentence);
         margin.append(...rendered.notes);
@@ -1398,27 +1442,27 @@ function marginGlossKey(aid) {
 
 // Display text [from, to) as word spans (docs/reader-glosses.md tokens) and the text between
 // them. data-at is the word's source offset, which the dictionary popup looks up.
-function wordNodes(text, from, to, words) {
+function wordNodes(slice, from, to, words) {
   const nodes = [];
   let cursor = from;
   for (const word of words) {
     if (word.end <= from || word.start >= to) continue;
     const start = Math.max(word.start, from);
     const end = Math.min(word.end, to);
-    if (start > cursor) nodes.push(text.slice(cursor, start));
+    if (start > cursor) nodes.push(slice(cursor, start));
     nodes.push(h("span", { class: "w", role: "button", tabindex: "-1", "aria-haspopup": "dialog",
-      "aria-describedby": "gloss-keys", "data-at": String(word.start) }, text.slice(start, end)));
+      "aria-describedby": "gloss-keys", "data-at": String(word.start) }, slice(start, end)));
     cursor = end;
   }
-  if (cursor < to) nodes.push(text.slice(cursor, to));
+  if (cursor < to) nodes.push(slice(cursor, to));
   return nodes;
 }
 
 
 // Ruby ranges are the outer partition; the existing word/anchor renderer is reused
 // inside each base. An anchor crossing a ruby boundary has linked fragments, never
-// duplicate IDs. Every .w retains its exact original source offset and text.
-function japaneseStoryNodes(text, words, ranges, readings) {
+// duplicate IDs. Every .w retains its exact original source offset.
+function japaneseStoryNodes(length, words, ranges, readings, slice) {
   const pieces = new Map();
   const base = (from, to) => {
     const nodes = [];
@@ -1426,17 +1470,17 @@ function japaneseStoryNodes(text, words, ranges, readings) {
     for (const range of ranges) {
       if (range.end <= from || range.start >= to) continue;
       const start = Math.max(from, range.start), end = Math.min(to, range.end);
-      if (cursor < start) nodes.push(...wordNodes(text, cursor, start, words));
+      if (cursor < start) nodes.push(...wordNodes(slice, cursor, start, words));
       const part = pieces.get(range.anchorId) || 0;
       pieces.set(range.anchorId, part + 1);
       const anchor = h("span", { class: "anchor", id: part ? `${range.anchorId}-p${part}` : range.anchorId,
-        "data-note-anchor": range.anchorId }, wordNodes(text, start, end, words));
+        "data-note-anchor": range.anchorId }, wordNodes(slice, start, end, words));
       for (const word of anchor.querySelectorAll(".w")) word.setAttribute("aria-describedby", ["gloss-keys", ...range.noteEls.map(note => note.id)].join(" "));
       wireAnchor(anchor, range.noteEls);
       nodes.push(anchor);
       cursor = end;
     }
-    if (cursor < to) nodes.push(...wordNodes(text, cursor, to, words));
+    if (cursor < to) nodes.push(...wordNodes(slice, cursor, to, words));
     return nodes;
   };
   const nodes = [];
@@ -1447,12 +1491,41 @@ function japaneseStoryNodes(text, words, ranges, readings) {
       h("rp", null, "("), h("rt", null, span.reading), h("rp", null, ")")));
     cursor = span.end;
   }
-  nodes.push(...base(cursor, text.length));
+  nodes.push(...base(cursor, length));
   return nodes;
 }
 
-function renderSegment(segment, lesson, seenGlosses = null) {
+// Map source boundaries to the display variant without changing any gloss or aid offsets.
+// A combining macron can add a code unit even when both render as one letter.
+function macronOffsets(text, display) {
+  if (typeof display !== "string" || !display) return null;
+  const graphemes = new Intl.Segmenter();
+  const variant = graphemes.segment(display)[Symbol.iterator]();
+  const fold = value => value.normalize("NFD").replaceAll("\u0304", "");
+  const offsets = [];
+  for (const { segment, index } of graphemes.segment(text)) {
+    const next = variant.next().value;
+    if (!next || fold(segment) !== fold(next.segment)) return null;
+    for (let i = 0; i < segment.length; i++) offsets[index + i] = next.index;
+  }
+  if (!variant.next().done) return null;
+  offsets[text.length] = display.length;
+  return offsets;
+}
+
+function renderSegment(segment, lesson, seenGlosses, macronDisplays) {
   const text = segment.text || "";
+  const display = segment.text_macron;
+  const offsets = macronOffsets(text, display);
+  const slices = [];
+  const slice = offsets ? (start, end) => {
+    const node = document.createTextNode(state.macrons ? display.slice(offsets[start], offsets[end]) : text.slice(start, end));
+    slices.push({ node, start, end });
+    return node;
+  } : text.slice.bind(text);
+  if (offsets) macronDisplays.push((show) => {
+    for (const { node, start, end } of slices) node.data = show ? display.slice(offsets[start], offsets[end]) : text.slice(start, end);
+  });
   const words = Core.glossTokens(text, state.course);
   const aids = Core.presentedAids(segment);
   const spans = [];
@@ -1493,24 +1566,24 @@ function renderSegment(segment, lesson, seenGlosses = null) {
       stripNotes(range.items, anchorId);
       return { ...range, anchorId, noteEls };
     });
-    sentence.append(...japaneseStoryNodes(text, words, anchored, readings));
+    sentence.append(...japaneseStoryNodes(text.length, words, anchored, readings, slice));
   } else {
   let cursor = 0;
   ranges.forEach((range, k) => {
-    if (range.start > cursor) sentence.append(...wordNodes(text, cursor, range.start, words));
+    if (range.start > cursor) sentence.append(...wordNodes(slice, cursor, range.start, words));
     const anchorId = `${segment.id}-a${k}`;
     const noteEls = range.items.map(({ aid, index }) => buildNote(aid, `${segment.id}-n${index}`, anchorId));
     notes.push(...noteEls);
     stripNotes(range.items, anchorId);
     // Not a button: its words are the tap targets; tapping one opens the dictionary and
     // lights its note (wireStoryWords). The words carry the note as their description.
-    const anchor = h("span", { class: "anchor", id: anchorId }, wordNodes(text, range.start, range.end, words));
+    const anchor = h("span", { class: "anchor", id: anchorId }, wordNodes(slice, range.start, range.end, words));
     for (const word of anchor.querySelectorAll(".w")) word.setAttribute("aria-describedby", ["gloss-keys", ...noteEls.map((note) => note.id)].join(" "));
     wireAnchor(anchor, noteEls);
     sentence.append(anchor);
     cursor = range.end;
   });
-  if (cursor < text.length) sentence.append(...wordNodes(text, cursor, text.length, words));
+  if (cursor < text.length) sentence.append(...wordNodes(slice, cursor, text.length, words));
   }
   if (loose.length) {
     const markerId = `${segment.id}-m`;
@@ -1662,6 +1735,18 @@ function wireStoryWords(story, lesson) {
     const word = event.target.closest?.(".w");
     if (word) openWord(word, lesson);
   });
+  story.addEventListener("pointerover", (event) => {
+    if (!state.glossHover || event.pointerType !== "mouse") return;
+    const word = event.target.closest?.(".w");
+    if (!word || (glossPop && !hoveredWord)) return;
+    if (word === hoveredWord) clearTimeout(hoverCloseTimer);
+    else openWord(word, lesson, { hover: true });
+  });
+  story.addEventListener("pointerout", (event) => {
+    if (event.pointerType !== "mouse" || !hoveredWord || event.target.closest?.(".w") !== hoveredWord) return;
+    if (hoveredWord.contains(event.relatedTarget) || glossPop?.pop.contains(event.relatedTarget)) return;
+    scheduleHoverClose();
+  });
   story.addEventListener("keydown", (event) => {
     const word = event.target.closest?.(".w");
     if (!word) return;
@@ -1690,9 +1775,17 @@ function rove(word) {
 
 let glossPop = null;
 let glossSeq = 0;
-async function openWord(word, lesson) {
+let hoveredWord = null;
+let hoverCloseTimer;
+function scheduleHoverClose() {
+  clearTimeout(hoverCloseTimer);
+  hoverCloseTimer = setTimeout(closeGloss, 240);
+}
+
+async function openWord(word, lesson, { hover = false } = {}) {
   closeGloss();
-  rove(word);
+  if (hover) hoveredWord = word;
+  else rove(word);
   const sentence = word.closest(".seg");
   const anchor = word.closest(".anchor");
   if (anchor) {
@@ -1738,6 +1831,12 @@ function showGloss(word, sentence, found, readings = []) {
       h("span", { class: "gloss-pos", lang: "en" }, [alt.pos, alt.form].filter(Boolean).join(" ")), " ",
       h("span", { lang: "en" }, alt.en || "")))) : null);
   if (readings.length) pop.prepend(...readings.map(reading => h("p", { class: "gloss-reading", lang }, h("span", null, reading.text), " — ", h("span", null, reading.reading))));
+  if (hoveredWord === word) {
+    pop.addEventListener("pointerenter", () => clearTimeout(hoverCloseTimer));
+    pop.addEventListener("pointerleave", (event) => {
+      if (!word.contains(event.relatedTarget)) scheduleHoverClose();
+    });
+  }
   document.body.append(pop);
   const described = word.getAttribute("aria-describedby");
   word.setAttribute("aria-describedby", [described, "gloss-pop"].filter(Boolean).join(" "));
@@ -1893,6 +1992,8 @@ function popupKeys(event) {
   closeGloss();
 }
 function closeGloss() {
+  clearTimeout(hoverCloseTimer);
+  hoveredWord = null;
   glossSeq += 1;
   unlightNotes();
   if (!glossPop) return;
@@ -3156,7 +3257,8 @@ function renderPagination(lesson, suffix = "") {
     ? h("a", { class: `page-link ${rel}`, href: `#${encodeURIComponent(entry.id)}${suffix}`, rel },
       rel === "prev" ? h("span", { "aria-hidden": "true" }, "← ") : null,
       ui("span", key), h("span", { class: "page-title", lang: targetLang() }, ` · ${entry.title}`),
-      rel === "next" ? h("span", { "aria-hidden": "true" }, " →") : null)
+      rel === "next" ? h("span", { "aria-hidden": "true" }, " →") : null,
+      lessonSummary(entry))
     : h("span"));
   return h("nav", { class: "lesson-pagination", "aria-label": `${t("previous")} / ${t("next")}` },
     link(previous, "previous", "prev"), link(next, "next", "next"));
@@ -3262,6 +3364,8 @@ async function init() {
   } catch (error) { showError(error); return; }
   if (state.course.id && (state.index?.courses || []).some((course) => course.id === state.course.id)) store("last-course", state.course.id);
   state.notesHidden = setting("notes-hidden", "notes-hidden") === "1";
+  state.macrons = store("macrons-toggle") === "1";
+  state.glossHover = store("gloss-hover-toggle") === "1";
   state.oral = setting("oral", "pensa-oral") === "1";
   applyChrome();
   await route();
