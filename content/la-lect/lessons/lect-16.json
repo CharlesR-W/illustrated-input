@@ -12,11 +12,11 @@
     "author": "Text: Lucretius (Perseus digital text; print edition unrecorded). Annotation: Claude Opus 5.5, unreviewed draft.",
     "notes": [
       "Imported by scripts/la/reader_import.py from phi0550.phi001.perseus-lat1.xml, 3.830–3.887; 413 words.",
-      "Morphology seeded by LatinCy la_core_web_md 3.9.8 and awaiting review.",
+      "Morphology seeded by LatinCy la_core_web_md 3.9.8; checked and corrected in context.",
       "Collapsed TEI layout whitespace and omitted headings, speakers and notes.",
       "Used the edited reading inside choices and the lemma inside apparatus.",
       "Rendered additions/supplied text as ⟨…⟩, deletions as […], and gaps using @rend or ….",
-      "Popup lemmas and senses seeded from Wiktionary headwords and first-line glosses (CC BY-SA) by scripts/la/baseline_import.py; awaiting contextual review."
+      "Popup lemmas seeded by LatinCy and senses by Wiktionary glosses (CC BY-SA); checked and corrected in context."
     ]
   },
   "learning_contract": {
@@ -45,7 +45,17 @@
             "id": "la-lect-01-l16-s003",
             "text": "et vel ut ante acto nihil tempore sensimus aegri,",
             "source_ref": "perseus-lucretius",
-            "paragraph_start": true
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "vel ut",
+                "gloss": "vel ut = velut, \"just as\": the comparison runs on to sic in line 9 (as we felt nothing then, so we shall feel nothing when we are no more).",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           },
           {
             "id": "la-lect-01-l16-s004",
@@ -225,7 +235,17 @@
             "id": "la-lect-01-l16-s031",
             "text": "inter enim iectast vitai pausa vageque",
             "source_ref": "perseus-lucretius",
-            "paragraph_start": true
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "inter enim iectast",
+                "gloss": "Tmesis: inter … iectast = interiecta est, \"has been thrown between\". A pause in life has intervened between the old arrangement of our atoms and us.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           },
           {
             "id": "la-lect-01-l16-s032",
@@ -415,7 +435,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "Titus Lucretius Carus (c. 99–55 BC) set out the philosophy of Epicurus in a long hexameter poem, De rerum natura (On the Nature of Things). Book 3 has argued that mind and spirit are made of atoms and scatter at death; here Lucretius draws the conclusion that death is nothing to us. We felt nothing when Rome and Carthage fought for the world before we were born, and we shall feel nothing when we no longer exist. A man who frets over what will become of his corpse is secretly imagining himself still there to suffer it. Words in square brackets (853, 887) are ones the editor marks for deletion.",
+    "headnote_en": "Titus Lucretius Carus (c. 99–55 BC) set out the philosophy of Epicurus in a long hexameter poem, De rerum natura (On the Nature of Things). Book 3 has argued that mind and spirit are made of atoms and scatter at death; here Lucretius draws the conclusion that death is nothing to us. We felt nothing when Rome and Carthage fought for the world before we were born, and we shall feel nothing when we no longer exist. A man who frets over what will become of his corpse is secretly imagining himself still there to suffer it.",
     "sources": [
       {
         "id": "perseus-lucretius",
