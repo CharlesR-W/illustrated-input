@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Xenophon (ed. Marchant). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Xenophon (ed. Marchant). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0032-001-tei.xml, 2.3.50–2.3.56; 445 words."
     ]
@@ -121,7 +121,17 @@
           {
             "id": "grc-anag-01-l130-s014",
             "text": "ἐκεῖνοι δὲ εἰσελθόντες σὺν τοῖς ὑπηρέταις, ἡγουμένου αὐτῶν Σατύρου τοῦ θρασυτάτου τε καὶ ἀναιδεστάτου, εἶπε μὲν ὁ Κριτίας·",
-            "source_ref": "marchant-hellenica"
+            "source_ref": "marchant-hellenica",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ἐκεῖνοι δὲ εἰσελθόντες",
+                "gloss": "ἐκεῖνοι … εἰσελθόντες is left without a verb: the sentence breaks off and resumes with Critias (\"when they had come in, Critias said\").",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           },
           {
             "id": "grc-anag-01-l130-s015",
@@ -205,7 +215,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "Critias cuts off the council’s vote, and Theramenes appeals from the altar before being led away to die.",
+    "headnote_en": "Theramenes has just finished his defence, and the council has murmured its approval. In this reading Critias, seeing the vote slipping away, strikes him off the list of the Three Thousand and condemns him with the Thirty; Theramenes leaps onto the council's altar-hearth and appeals to the councillors, who are silenced by the daggers at the rail. He is dragged through the agora to his death and drinks the hemlock with a jest, and Xenophon ends with a word on the man's composure.",
     "sources": [
       {
         "work": "Xenophon, Hellenica",
@@ -216,6 +226,6 @@
         "pages": "2.3.50–2.3.56"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }
