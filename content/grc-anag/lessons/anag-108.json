@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Epictetus (ed. Schenkl). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Epictetus (ed. Schenkl). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from S-0557-002-perseus-grc2.xml, 32.1–33.8; 408 words."
     ]
@@ -218,7 +218,17 @@
             "id": "grc-anag-01-l108-s025",
             "text": "ἁπτομένῳ δὲ ὧν νόμιμόν ἐστι μεταληπτέον.",
             "source_ref": "schenkl-handbook",
-            "paragraph_start": true
+            "paragraph_start": true,
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ἁπτομένῳ δὲ ὧν νόμιμόν ἐστι μεταληπτέον",
+                "gloss": "ὧν stands for τούτων ἅ: 'in those (pleasures) that are lawful'.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           },
           {
             "id": "grc-anag-01-l108-s026",
@@ -238,7 +248,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "Epictetus asks when to consult a seer and then lays out his first rules for conduct in company.",
+    "headnote_en": "On divination: since a seer can only tell you what will happen, and what happens is neither good nor bad, go to him without hope or fear, and never ask him whether to stand by a friend in danger. Epictetus then begins a sketch of the character you should set yourself and keep, in company or alone: say little, laugh little, avoid oaths and dinners given by outsiders to philosophy, take for the body only what it needs, and do not lecture others on your own restraint.",
     "sources": [
       {
         "work": "Epictetus, Handbook (Encheiridion)",
@@ -249,6 +259,6 @@
         "pages": "32.1–33.8"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }
