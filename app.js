@@ -12,6 +12,9 @@ const UI_DEFAULTS = {
   part: "Part", lesson: "Lesson", lessons_range: "Lessons {from}–{to}", planned: "coming soon",
   readings: "Readings", reading: "Reading", readings_range: "Readings {from}–{to}", contents_continue_reading: "Continue · Reading {n}",
   drills: "Speaking drills",
+  browse_readings: "Browse readings", about_readings: "About these readings", resume_reading: "Continue · {title}",
+  next_work_part: "Next part of this work", previous_work_part: "Previous part of this work", work_parts: "Parts of this work",
+  anki_reading: "Download Anki cards for this reading", anki_reading_empty: "No Anki cards for this reading yet.",
   hide_notes: "Hide notes", show_notes: "Show notes", notes: "Notes",
   macrons: "Macrons", gloss_hover: "Popups on hover",
   grammar: "Grammar", grammar_note_en: "Note (English)",
@@ -532,11 +535,13 @@ function applyChrome() {
   const course = state.course;
   document.documentElement.lang = "en";
   for (const el of document.querySelectorAll("[data-ui]")) {
-    const [text, lang] = tl(el.dataset.ui);
+    const key = readingList() && el.id === "intro-link" ? "about_readings" : el.dataset.ui;
+    const [text, lang] = tl(key);
     el.textContent = text; el.lang = lang;
   }
   for (const el of document.querySelectorAll("[data-ui-label]")) {
-    const [text] = tl(el.dataset.uiLabel);
+    const key = readingList() && el.dataset.uiLabel === "nav_lessons" ? "readings" : el.dataset.uiLabel;
+    const [text] = tl(key);
     el.setAttribute("aria-label", text); el.title = text;
   }
   const language = typeof course.language === "object" ? course.language : {};
@@ -557,6 +562,7 @@ function applyChrome() {
   renderNav();
 }
 
+function readingList() { return state.course?.reading_list === true; }
 function lessonLabel(order) { return `${t("lesson")} ${order}`; }
 // A course part with `kind: "readings"` is a supplement to the book, not one of its parts: it has
 // no "Part N", is listed in its own Readings block, and its chapters are numbered as Readings from 1.
@@ -568,13 +574,17 @@ function readingNumber(id) {
 }
 function chapterNumber(entry, order) { return readingNumber(entry?.id) ?? order; }
 function chapterLabel(entry, order) {
+  if (readingList()) {
+    const { title, reference } = Core.readingIdentity(entry?._entry || entry, entry);
+    return reference || title;
+  }
   const reading = readingNumber(entry?.id);
   return reading ? `${t("reading")} ${reading}` : lessonLabel(order);
 }
 // The eyebrow before a chapter label: "Part 2 · ", or a reading set's own title.
 function partEyebrow(part) {
   if (!part) return null;
-  if (isReadings(part)) return part.title ? h("span", { lang: targetLang() }, `${part.title} · `) : null;
+  if (readingList() || isReadings(part)) return part.title ? h("span", { lang: targetLang() }, `${part.title} · `) : null;
   return part.number !== "" ? h("span", { lang: tl("part")[1] }, `${t("part")} ${part.number} · `) : null;
 }
 // Course `drills_url`: an external page of speaking drills (https only).
@@ -588,9 +598,14 @@ function lessonSummary(entry) {
   return summary ? h("span", { class: "lesson-summary", lang: "en" }, summary) : null;
 }
 
+function readingReference(reference) {
+  return reference ? h("span", { class: "reading-reference" }, reference) : null;
+}
+
 function renderNav() {
   const nav = $("#lesson-nav");
-  nav.setAttribute("aria-label", t("nav_lessons"));
+  const unnumbered = readingList();
+  nav.setAttribute("aria-label", t(unnumbered ? "readings" : "nav_lessons"));
   // Two books in the course bar: chapters and their workbook. The list follows the open
   // book until a tab is chosen; the tabs only switch the list, they do not navigate.
   const books = courseHasWorkbooks();
@@ -607,21 +622,23 @@ function renderNav() {
   const suffix = navBook === "workbook" ? "/workbook" : "";
   const primerRow = primerPath() && !suffix ? h("ol", { class: "lesson-list nav-primer" }, h("li", null,
     h("a", { class: "lesson-link", href: "#primer", "aria-current": state.view === "primer" ? "page" : null },
-      h("span", { class: "lesson-number", "aria-hidden": "true" }, "0"),
+      unnumbered ? null : h("span", { class: "lesson-number", "aria-hidden": "true" }, "0"),
       h("span", { class: "lesson-name primer-entry-title", lang: "en" }, primerTitle())))) : null;
   const allParts = parts();
-  const firstReadings = allParts.find(isReadings);
-  nav.replaceChildren(...[primerRow].filter(Boolean), ...allParts.map((part) => h("section", { class: `nav-part${isReadings(part) ? " nav-readings" : ""}` },
+  const firstReadings = unnumbered ? null : allParts.find(isReadings);
+  nav.replaceChildren(...[primerRow].filter(Boolean), ...allParts.map((part) => h("section", { class: `nav-part${unnumbered || isReadings(part) ? " nav-readings" : ""}` },
     part === firstReadings ? ui("p", "readings", { class: "nav-readings-title" }) : null,
-    isReadings(part) ? (part.title ? h("h2", { class: "nav-part-title" }, h("span", { lang: targetLang() }, part.title)) : null)
+    unnumbered || isReadings(part) ? (part.title ? h("h2", { class: "nav-part-title" }, h("span", { lang: targetLang() }, part.title)) : null)
     : part.number !== "" ? h("h2", { class: "nav-part-title" },
       h("span", { lang: tl("part")[1] }, `${t("part")} ${part.number}`),
       part.title ? h("span", { lang: targetLang() }, ` · ${part.title}`) : null) : null,
-    h("ol", { class: "lesson-list" }, part.members.map(({ entry, order }) => {
+    h(unnumbered ? "ul" : "ol", { class: `lesson-list${unnumbered ? " catalogue-list" : ""}` }, part.members.map(({ entry, order }) => {
       const isCurrent = state.current?.id === entry.id && state.view === "lesson" && (!books || state.book === navBook);
+      const { title, reference } = unnumbered ? Core.readingIdentity(entry) : { title: entry.title };
       const inner = [
-        h("span", { class: "lesson-number", "aria-hidden": "true" }, pad(chapterNumber(entry, order))),
-        h("span", { class: "lesson-name", lang: targetLang() }, entry.title || entry.id),
+        unnumbered ? null : h("span", { class: "lesson-number", "aria-hidden": "true" }, pad(chapterNumber(entry, order))),
+        h("span", { class: "lesson-name", lang: targetLang() }, title || reference || (unnumbered ? t("reading") : entry.id)),
+        title ? readingReference(reference) : null,
         lessonSummary(entry)
       ];
       if (!available(entry)) {
@@ -724,15 +741,16 @@ function showIntro(focus) {
     store(introSeenKey(), "1");
     if (location.hash === "#contents") route(); else location.hash = "contents";
   };
+  const introTitle = state.course.intro_title_en || (readingList() ? t("about_readings") : "How to read this book");
   $("#intro").replaceChildren(
     h("div", { class: "intro-card", lang: "en" },
       h("p", { class: "eyebrow", lang: targetLang() }, state.course.title || ""),
-      h("h1", { id: "intro-title" }, state.course.intro_title_en || "How to read this book"),
-      body, readingPasses(), courseCredits(),
-      h("div", { class: "intro-actions" }, ui("button", "start", { class: "button primary", type: "button", onclick: begin })))
+      h("h1", { id: "intro-title" }, introTitle),
+      body, readingList() ? null : readingPasses(), courseCredits(),
+      h("div", { class: "intro-actions" }, ui("button", readingList() ? "browse_readings" : "start", { class: "button primary", type: "button", onclick: begin })))
   );
   showView("intro");
-  document.title = `${state.course.intro_title_en || "How to read this book"} · ${state.course.title}`;
+  document.title = `${introTitle} · ${state.course.title}`;
   window.scrollTo(0, 0);
   if (focus) focusHeading("#intro-title");
 }
@@ -863,7 +881,7 @@ async function showPrimer(focus, seq = routeSeq) {
 // serve, no shipped workbook flags) has no index: the page then reads the lessons themselves.
 function builtCourse() { return entries().some((entry) => typeof entry.workbook === "boolean"); }
 function grammarIndexPath() { return typeof state.course?.grammar_index_path === "string" && state.course.grammar_index_path ? state.course.grammar_index_path : null; }
-function grammarReferenceAvailable() { return Boolean(grammarIndexPath()) || (!builtCourse() && entries().some(available)); }
+function grammarReferenceAvailable() { return !readingList() && (Boolean(grammarIndexPath()) || (!builtCourse() && entries().some(available))); }
 let grammarIndexLoad = null;
 function loadGrammarIndex() {
   if (!grammarIndexLoad || grammarIndexLoad.course !== state.course) {
@@ -942,31 +960,36 @@ function renderAfterword(part) {
 function continueTarget() {
   const list = entries().filter(available);
   const last = list.find((entry) => entry.id === store(`${state.course.id}:last-lesson`));
-  return last ? { entry: last, resumed: true } : list[0] ? { entry: list[0], resumed: false } : null;
+  if (last) return { entry: last, resumed: true };
+  return !readingList() && list.length ? { entry: list[0], resumed: false } : null;
 }
 
 function showOverview(focus) {
   const course = state.course;
+  const unnumbered = readingList();
   const target = continueTarget();
   const targetOrder = target ? entryOrder(target.entry, entries().indexOf(target.entry)) : null;
-  const targetReading = target ? readingNumber(target.entry.id) : null;
+  const targetReading = target && !unnumbered ? readingNumber(target.entry.id) : null;
+  const resumedReading = target && unnumbered ? Core.readingIdentity(target.entry) : null;
   const allParts = parts();
-  const bookParts = allParts.filter((part) => !isReadings(part));
-  const readingParts = allParts.filter(isReadings);
+  const bookParts = unnumbered ? [] : allParts.filter((part) => !isReadings(part));
+  const readingParts = unnumbered ? allParts : allParts.filter(isReadings);
   const renderPart = (part) => {
-    const readings = isReadings(part);
-    const numbers = part.members.map(({ entry }) => readingNumber(entry.id));
-    return h("section", { class: `part${readings ? " readings-part" : ""}` },
+    const readings = unnumbered || isReadings(part);
+    const numbers = unnumbered ? [] : part.members.map(({ entry }) => readingNumber(entry.id));
+    return h("section", { class: `part${readings && !unnumbered ? " readings-part" : ""}` },
       h(readings ? "h3" : "h2", { class: "part-title" },
         !readings && part.number !== "" ? h("span", { class: "part-number", lang: tl("part")[1] }, `${t("part")} ${part.number}`) : null,
         part.title ? h("span", { class: "part-name", lang: targetLang() }, part.title) : null,
         readings ? (numbers.length ? h("small", { lang: tl("readings_range")[1] }, numbers.length > 1 ? t("readings_range", { from: numbers[0], to: numbers.at(-1) }) : `${t("reading")} ${numbers[0]}`) : null)
           : part.from !== undefined ? h("small", { lang: tl("lessons_range")[1] }, t("lessons_range", { from: part.from, to: part.to })) : null),
       readings && part.source?.dates ? h("p", { class: "part-dates", lang: targetLang() }, part.source.dates) : null,
-      h("ol", { class: "chapter-list" }, part.members.map(({ entry, order }) => {
+      h(unnumbered ? "ul" : "ol", { class: `chapter-list${unnumbered ? " catalogue-list" : ""}` }, part.members.map(({ entry, order }) => {
+        const { title, reference } = unnumbered ? Core.readingIdentity(entry) : { title: entry.title };
         const content = [
-          h("span", { class: "chapter-number", "aria-hidden": "true" }, pad(chapterNumber(entry, order))),
-          h("span", { class: "chapter-title", lang: targetLang() }, entry.title || entry.id),
+          unnumbered ? null : h("span", { class: "chapter-number", "aria-hidden": "true" }, pad(chapterNumber(entry, order))),
+          h("span", { class: "chapter-title", lang: targetLang() }, title || reference || (unnumbered ? t("reading") : entry.id)),
+          title ? readingReference(reference) : null,
           !available(entry) ? ui("span", "planned", { class: "chapter-state" }) : null,
           lessonSummary(entry)
         ];
@@ -986,11 +1009,12 @@ function showOverview(focus) {
     h("div", { class: "overview-actions" },
       target ? h("a", { class: "button primary", id: "continue-link", href: `#${encodeURIComponent(target.entry.id)}` },
         h("span", null,
-          !target.resumed ? ui("span", "contents_start")
+          resumedReading ? ui("span", "resume_reading", {}, { title: resumedReading.title || resumedReading.reference || t("reading") })
+          : !target.resumed ? ui("span", "contents_start")
           : targetReading ? ui("span", "contents_continue_reading", {}, { n: targetReading })
           : ui("span", "contents_continue", {}, { n: targetOrder }),
           lessonSummary(target.entry))) : null,
-      introText() ? ui("a", "how_to_read", { class: "button secondary", href: "#intro" }) : null,
+      introText() ? ui("a", unnumbered ? "about_readings" : "how_to_read", { class: "button secondary", href: "#intro" }) : null,
       grammarReferenceAvailable() ? h("a", { class: "button secondary", href: "#grammar-reference", lang: "en" }, "Grammar reference") : null,
       drillsUrl() ? ui("a", "drills", { class: "button secondary", id: "drills-link", href: drillsUrl(), target: "_blank", rel: "noopener" }) : null,
       whatsNext() ? ui("a", "whats_next", { class: "button secondary", href: "#whats-next" }) : null),
@@ -998,7 +1022,7 @@ function showOverview(focus) {
     courseCredits(),
     h("div", { class: "parts" }, primerPath() ? h("section", { class: "part primer-part" },
       h("ol", { class: "chapter-list" }, h("li", null, h("a", { href: "#primer" },
-        h("span", { class: "chapter-number", "aria-hidden": "true" }, "0"),
+        unnumbered ? null : h("span", { class: "chapter-number", "aria-hidden": "true" }, "0"),
         h("span", { class: "chapter-title primer-entry-title", lang: "en" }, primerTitle()))))) : null,
       bookParts.map(renderPart)),
     readingParts.length ? h("section", { class: "readings", "aria-labelledby": "readings-title" },
@@ -1084,7 +1108,9 @@ async function openLesson(entry, focus = true, stepId = null, seq = routeSeq) {
 
 function setLessonTitle(lesson) {
   const book = state.book === "workbook" ? `${t("workbook")} · ` : "";
-  document.title = `${book}${lesson.title} · ${state.course.title || "Illustrated Input"}`;
+  const reading = readingList() ? Core.readingIdentity(lesson._entry, lesson) : null;
+  const title = reading ? [reading.title, reading.reference].filter(Boolean).join(" · ") || t("reading") : lesson.title;
+  document.title = `${book}${title} · ${state.course.title || "Illustrated Input"}`;
 }
 
 function renderLesson(lesson) {
@@ -1247,11 +1273,14 @@ function renderChapterAudio(lesson) {
 
 function renderLessonHeader(lesson, order, part) {
   const statusKey = `status_${lesson.status || "draft"}`;
+  const reading = readingList() ? Core.readingIdentity(lesson._entry, lesson) : null;
+  const title = reading ? reading.title || reading.reference || t("reading") : lesson.title;
   return h("header", { class: "lesson-header" },
-    h("p", { class: "eyebrow" },
+    reading ? (part?.title ? h("p", { class: "eyebrow", lang: targetLang() }, part.title) : null) : h("p", { class: "eyebrow" },
       partEyebrow(part),
       h("span", { lang: tl("lesson")[1] }, chapterLabel(lesson, order))),
-    h("h1", { id: "lesson-title", lang: targetLang(), tabindex: "-1" }, lesson.title || ""),
+    h("h1", { id: "lesson-title", lang: targetLang(), tabindex: "-1" }, title || ""),
+    reading?.title ? readingReference(reading.reference) : null,
     lesson.status && lesson.status !== "published" ? ui("span", statusKey, { class: "status-badge" }) : null);
 }
 
@@ -1281,7 +1310,8 @@ function renderChapterPreview(lesson) {
 
 function renderReadingHeadnote(reading) {
   if (!reading) return null;
-  const headnote = typeof reading.headnote_en === "string" ? paragraphsOf(reading.headnote_en, "en") : [];
+  const text = readingList() ? Core.readingHeadnoteText(state.course, reading.headnote_en) : reading.headnote_en;
+  const headnote = typeof text === "string" ? paragraphsOf(text, "en") : [];
   const sources = (Array.isArray(reading.sources) ? reading.sources : []).map(source => {
     const details = [source?.work, source?.edition, source?.pages]
       .map(value => typeof value === "string" || typeof value === "number" ? String(value).trim() : "").filter(Boolean);
@@ -1407,7 +1437,7 @@ function renderStory(lesson, macronDisplays) {
     }
     const heading = section.title
       ? h("h2", { class: "section-title", id: `${section.id || `section-${sectionIndex}`}-title`, lang: targetLang() },
-        h("span", { class: "section-number", "aria-hidden": "true" }, `${ROMAN[sectionIndex] || sectionIndex + 1}.`), ` ${section.title}`)
+        readingList() ? null : h("span", { class: "section-number", "aria-hidden": "true" }, `${ROMAN[sectionIndex] || sectionIndex + 1}. `), section.title)
       : null;
     return h("section", { class: "story-section", id: section.id || `section-${sectionIndex + 1}`, "aria-labelledby": heading ? heading.id : null, "data-section": String(sectionIndex + 1) },
       heading,
@@ -1928,14 +1958,21 @@ async function firstMet(analysis, lesson, tappedSegmentId) {
       const word = glossPop?.word;
       closeGloss();
       jumpWithReturn(segment.id, word);
-    } }, h("span", { lang: "en" }, "this chapter · "), h("span", { lang: targetLang() }, `«${openingWords(segment.text, 5)}»`)));
+    } }, h("span", { lang: "en" }, readingList() ? "this reading · " : "this chapter · "), h("span", { lang: targetLang() }, `«${openingWords(segment.text, 5)}»`)));
   }
   const order = entryOrder(entry, list.indexOf(entry));
   const currentIndex = list.findIndex((item) => item.id === lesson.id);
   if (currentIndex >= 0 && order > entryOrder(list[currentIndex], currentIndex)) return null;
   const quote = h("span", { lang: targetLang() });
+  const reading = readingList() ? Core.readingIdentity(entry) : null;
   const link = h("a", { href: `#${encodeURIComponent(entry.id)}` },
-    h("span", { lang: "en" }, chapterLabel(entry, order)), h("span", { lang: targetLang() }, ` · ${entry.title || ""}`), quote);
+    reading ? [
+      reading.reference ? h("span", { lang: "en" }, reading.reference) : null,
+      reading.title ? h("span", { lang: targetLang() }, `${reading.reference ? " · " : ""}${reading.title}`) : null
+    ] : [
+      h("span", { lang: "en" }, chapterLabel(entry, order)),
+      h("span", { lang: targetLang() }, ` · ${entry.title || ""}`)
+    ], quote);
   // The chapter link works at once; the sentence (the earliest one there that reads as this
   // word) arrives with that chapter and its gloss layer.
   fetchLesson(entry).then(async (other) => {
@@ -2084,7 +2121,7 @@ function bindStoryObservers(article) {
 
 function stepperCourse() { return state.course?.stepper === true; }
 function stepperFor(lesson) {
-  if (!lesson || state.course?.stepper === false) return false;
+  if (!lesson || readingList() || state.course?.stepper === false) return false;
   return stepperCourse() || buildSteps(lesson, { core: Core, course: state.course, roman: ROMAN }).some((step) => step.kind === "exercises" || step.kind === "workbook");
 }
 function lessonSteps(lesson) { return lesson._steps ||= buildSteps(lesson, { core: Core, course: state.course, roman: ROMAN }); }
@@ -3230,7 +3267,7 @@ function showStoryFromWorkbook(lesson, segmentId) {
 }
 
 function renderAnki(lesson, order) {
-  const cumulative = order > 1 ? ui("button", "anki_cumulative", { type: "button", class: "button secondary", onclick: () => downloadAnki(lesson, true) }, { n: order }) : null;
+  const cumulative = !readingList() && order > 1 ? ui("button", "anki_cumulative", { type: "button", class: "button secondary", onclick: () => downloadAnki(lesson, true) }, { n: order }) : null;
   let includeKnown = null;
   if (inflectingAnki()) {
     const box = h("input", { type: "checkbox", id: "anki-include-known", checked: setting("anki-include-known") === "1" });
@@ -3239,29 +3276,42 @@ function renderAnki(lesson, order) {
   }
   return h("footer", { class: "lesson-anki", id: "lesson-anki" },
     h("div", { class: "anki-actions" },
-      ui("button", "anki_lesson", { type: "button", class: "button secondary", onclick: () => downloadAnki(lesson, false) }),
+      ui("button", readingList() ? "anki_reading" : "anki_lesson", { type: "button", class: "button secondary", onclick: () => downloadAnki(lesson, false) }),
       cumulative, includeKnown));
 }
 
 function renderPagination(lesson, suffix = "") {
   const list = entries();
   const index = list.findIndex((entry) => entry.id === lesson.id);
-  // Keep supplements on a separate track; workbook links also skip chapters without one.
-  const readingIds = new Set(parts().filter(isReadings).flatMap(part => part.members.map(({ entry }) => entry.id)));
-  const reading = readingIds.has(lesson.id);
-  const eligible = (entry) => readingIds.has(entry.id) === reading && available(entry) &&
-    (suffix !== "/workbook" || entryHasWorkbook(entry));
-  const previous = list.slice(0, index).reverse().find(eligible);
-  const next = list.slice(index + 1).find(eligible);
-  const link = (entry, key, rel) => (entry
-    ? h("a", { class: `page-link ${rel}`, href: `#${encodeURIComponent(entry.id)}${suffix}`, rel },
+  const unnumbered = readingList();
+  const eligible = (entry) => available(entry) && (suffix !== "/workbook" || entryHasWorkbook(entry));
+  let previous, next;
+  if (unnumbered) {
+    const members = partOf(lesson)?.members.map(({ entry }) => entry) || [];
+    const current = list[index];
+    previous = members.find(entry => entry.id === current?.continues_from && eligible(entry));
+    next = members.find(entry => entry.continues_from === lesson.id && eligible(entry));
+    if (!previous && !next) return null;
+  } else {
+    // Keep supplements on a separate track; workbook links also skip chapters without one.
+    const readingIds = new Set(parts().filter(isReadings).flatMap(part => part.members.map(({ entry }) => entry.id)));
+    const reading = readingIds.has(lesson.id);
+    const sameTrack = entry => readingIds.has(entry.id) === reading && eligible(entry);
+    previous = list.slice(0, index).reverse().find(sameTrack);
+    next = list.slice(index + 1).find(sameTrack);
+  }
+  const link = (entry, key, rel) => {
+    if (!entry) return h("span");
+    const { title, reference } = unnumbered ? Core.readingIdentity(entry) : { title: entry.title };
+    return h("a", { class: `page-link ${rel}`, href: `#${encodeURIComponent(entry.id)}${suffix}`, rel },
       rel === "prev" ? h("span", { "aria-hidden": "true" }, "← ") : null,
-      ui("span", key), h("span", { class: "page-title", lang: targetLang() }, ` · ${entry.title}`),
+      ui("span", key), h("span", { class: "page-title", lang: targetLang() }, ` · ${title || reference || t("reading")}`),
       rel === "next" ? h("span", { "aria-hidden": "true" }, " →") : null,
-      lessonSummary(entry))
-    : h("span"));
-  return h("nav", { class: "lesson-pagination", "aria-label": `${t("previous")} / ${t("next")}` },
-    link(previous, "previous", "prev"), link(next, "next", "next"));
+      title ? readingReference(reference) : null,
+      lessonSummary(entry));
+  };
+  return h("nav", { class: "lesson-pagination", "data-reading-parts": unnumbered ? "" : null, "aria-label": unnumbered ? t("work_parts") : `${t("previous")} / ${t("next")}` },
+    link(previous, unnumbered ? "previous_work_part" : "previous", "prev"), link(next, unnumbered ? "next_work_part" : "next", "next"));
 }
 
 async function loadLexicon() {
@@ -3296,14 +3346,22 @@ async function downloadAnki(lesson, cumulative) {
     Promise.all(list.map((entry) => fetchLesson(entry).catch(() => null)))
   ]);
   const labels = {};
-  list.forEach((entry) => { labels[entry.id] = `${courseString("lesson")} ${entry.order ?? ""}`.trim(); });
+  if (!readingList()) list.forEach((entry) => { labels[entry.id] = `${courseString("lesson")} ${entry.order ?? ""}`.trim(); });
   const extra = inflectingAnki() ? { known: await loadKnown(), includeKnown: setting("anki-include-known") === "1" } : {};
   const { cards, text } = Core.ankiExport({
     course: state.course, lexicon, lessons: lessons.filter(Boolean), lessonIds: list.map((entry) => entry.id),
     lessonLabels: labels, unmutation: state.course?.unmutation, ...extra
   });
-  if (!cards.length) { const [msg, lang] = tl("anki_empty"); toast(msg, lang); return; }
-  const name = cumulative ? `${state.course.id}-01-${pad(order)}-anki.txt` : `${state.course.id}-${pad(order)}-anki.txt`;
+  if (!cards.length) { const [msg, lang] = tl(readingList() ? "anki_reading_empty" : "anki_empty"); toast(msg, lang); return; }
+  let name;
+  if (readingList()) {
+    const { title, reference } = Core.readingIdentity(lesson._entry, lesson);
+    const slug = [title, reference].filter(Boolean).join(" ").toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 80);
+    name = `${slug || "reading"}-anki.txt`;
+  } else {
+    name = cumulative ? `${state.course.id}-01-${pad(order)}-anki.txt` : `${state.course.id}-${pad(order)}-anki.txt`;
+  }
   const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = h("a", { href: url, download: name });

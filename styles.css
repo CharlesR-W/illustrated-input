@@ -132,6 +132,18 @@ main:focus { outline: none; }
 .chapter-title { font-family: var(--serif); }
 .chapter-state { color: var(--muted); font-size: .72rem; }
 
+.catalogue-list .lesson-link, .chapter-list.catalogue-list li > :first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .18rem;
+}
+.chapter-list.catalogue-list li > :first-child { padding-block: .65rem; }
+.catalogue-list :is(.lesson-link, li > :first-child) > .lesson-summary { margin: 0; }
+.reading-reference { display: block; color: var(--muted); font: 500 .8rem/1.35 var(--sans); overflow-wrap: anywhere; }
+.lesson-header .reading-reference { margin-top: .5rem; font-size: .95rem; }
+.lesson-header:has(.reading-reference) > .eyebrow { padding-inline-end: 4.5rem; }
+
 /* ---------- lesson header and toolbar */
 .lesson-header { position: relative; margin-bottom: 1rem; }
 .lesson-header h1 { margin: .1rem 0 0; font: 700 clamp(2.1rem, 6vw, 3.6rem)/1.02 var(--serif); letter-spacing: -.02em; outline: none; }
@@ -426,7 +438,7 @@ main:focus { outline: none; }
   .pensum-head, .word-bank, .enghraifft, .pensum-instruction { padding-left: .9rem; padding-right: .9rem; }
   .lesson-anki { flex-direction: column; align-items: stretch; }
   .anki-actions .button { flex: 1; }
-  .page-title { display: none; }
+  .lesson-pagination:not([data-reading-parts]) .page-title { display: none; }
   .site-header { padding: 0 1rem; }
   .pill { padding: .35rem .65rem; font-size: .8rem; }
   .brand-mark { width: 32px; height: 32px; font-size: 1rem; }

@@ -657,6 +657,29 @@
     return String(tag ?? "").trim().replace(/\s+/g, "_").replace(/\//g, "-");
   }
 
+  function readingIdentity(entry, lesson) {
+    const reference = entry?.reading_reference?.trim() ||
+      [...new Set(asList(lesson?.reading?.sources).map(source => source?.pages?.trim()).filter(Boolean))].join("; ");
+    const rawTitle = (entry?.title || lesson?.title || "").trim();
+    const prefix = reference && `${reference} · `;
+    const title = prefix && rawTitle.startsWith(prefix) ? rawTitle.slice(prefix.length) : rawTitle;
+    return { title, reference };
+  }
+
+  function readingHeadnoteText(course, text) {
+    if (course?.reading_list !== true || typeof text !== "string") return text;
+    // Older source files use the former navigation labels in their headnotes.
+    return text.replace(/\blesson (\d+)\b/gi, (_, order) =>
+      course.lessons?.find(row => row.order === Number(order))?.reading_reference || "an earlier part")
+      .replace(/\b(previous|last|next) lesson\b/gi, (_, word) => `${word.toLowerCase() === "last" ? "previous" : word} part`)
+      .replace(/\blesson(s?)\b/gi, (match, plural) => `${match[0] === "L" ? "Reading" : "reading"}${plural}`);
+  }
+
+  function ankiReading(entry, lesson) {
+    const { title, reference } = readingIdentity(entry, lesson);
+    return { label: [title, reference].filter(Boolean).join(" · "), tags: title || reference ? [reference || title] : [] };
+  }
+
   // Head word of a card front: "cadair (b.), cadeiriau" → "cadair"; "dan (+ SM)" → "dan".
   function headWord(front) {
     return String(front ?? "").replace(/\([^)]*\)/g, " ").split(/[,·—–;/]/)[0].replace(/[…?!.]/g, " ").replace(/\s+/g, " ").trim();
@@ -847,6 +870,7 @@
   function buildAnkiCards({ course, lexicon, lessons, lessonIds, lessonLabels = {}, unmutation } = {}) {
     const courseId = course?.id || lexicon?.course_id || "course";
     const lessonMap = asLessonMap(lessons);
+    const readingEntries = course?.reading_list === true ? new Map(asList(course.lessons).map(entry => [entry.id, entry])) : null;
     const ids = inLessonOrder(lessonIds, lessonMap);
     const all = lexiconStages(lexicon);
     const entries = new Map((lexicon?.entries || []).map((entry) => [entry.id, entry]));
@@ -854,6 +878,7 @@
     const seen = new Set();
     for (const lessonId of ids) {
       const lesson = lessonMap.get(lessonId);
+      const reading = readingEntries && ankiReading(readingEntries.get(lessonId), lesson);
       let stages = all.filter((stage) => stage.lesson === lessonId);
       if (!stages.length && lesson?.lexicon_delta?.card_stages) {
         stages = lesson.lexicon_delta.card_stages.filter((stage) => !stage.lesson || stage.lesson === lessonId);
@@ -873,14 +898,14 @@
           : exampleIds.map((id) => segments.get(id)?.text).filter(Boolean)
             .map((text) => (isPattern ? escapeHtml(text) : boldExample(text, stage.front, unmutation)));
         if (!examples.length && stage.example) examples.push(escapeHtml(stage.example));
-        const label = lessonLabels[lessonId] || "";
+        const label = reading?.label ?? lessonLabels[lessonId] ?? "";
         let back = escapeHtml(stage.back);
         if (examples.length) back += `<br><br>${examples.join("<br>")}`;
         if (label) back += `<br><small>${escapeHtml(label)}</small>`;
         const entry = stage._entry || entries.get(lexemeId);
         const pos = isPattern ? "pattern" : entry?.part_of_speech || vocab.get(lexemeId)?.part_of_speech || "";
         const base = course?.anki?.tags_base?.length ? course.anki.tags_base : [courseId];
-        const tags = [...base, ...asList(lesson?.anki_export?.tags), ...asList(stage.tags), pos]
+        const tags = [...base, ...asList(reading?.tags), ...asList(lesson?.anki_export?.tags), ...asList(stage.tags), pos]
           .map(tagSafe).filter(Boolean);
         cards.push({
           guid,
@@ -961,6 +986,7 @@
   function buildRuAnkiCards({ course, lexicon, lessons, lessonIds, lessonLabels = {}, known = [], includeKnown = false } = {}) {
     const courseId = course?.id || lexicon?.course_id || "course";
     const lessonMap = asLessonMap(lessons);
+    const readingEntries = course?.reading_list === true ? new Map(asList(course.lessons).map(entry => [entry.id, entry])) : null;
     const legacyRussian = isRussianCourse(course);
     const checker = answerChecker(course);
     const key = legacyRussian ? ruKey : checker.normalise;
@@ -981,11 +1007,13 @@
     const push = (card) => cards.push({ ...card, front: unstress(card.front), back: unstress(card.back) });
     for (const lessonId of inLessonOrder(lessonIds, lessonMap)) {
       const lesson = lessonMap.get(lessonId);
+      const reading = readingEntries && ankiReading(readingEntries.get(lessonId), lesson);
       const segments = lesson ? segmentIndex(lesson) : new Map();
       const order = lesson?.order ?? Number((/-l(\d+)$/.exec(lessonId) || [])[1]);
       const part = lesson?.part ?? lesson?.rhan;
-      const label = lessonLabels[lessonId] || "";
-      const lessonTags = [`${chapterTag}-${String(order).padStart(2, "0")}`, ...(part ? [`${partTag}-${part}`] : []), ...asList(lesson?.anki_export?.tags)];
+      const label = reading?.label ?? lessonLabels[lessonId] ?? "";
+      const unitTags = reading?.tags ?? [`${chapterTag}-${String(order).padStart(2, "0")}`, ...(part ? [`${partTag}-${part}`] : [])];
+      const lessonTags = [...unitTags, ...asList(lesson?.anki_export?.tags)];
       for (const stage of readingOrderStages(all.filter((st) => st.lesson === lessonId), lesson, course, stage => stage._entry || entries.get(stage.lexeme_id))) {
         const entry = stage._entry;
         const stageId = stage.id || "base";
@@ -1035,6 +1063,7 @@
   function buildScaffoldedAnkiCards({ course, lexicon, lessons, lessonIds, lessonLabels = {}, known = [], includeKnown = false } = {}) {
     const courseId = course?.id || lexicon?.course_id || "course";
     const lessonMap = asLessonMap(lessons);
+    const readingEntries = course?.reading_list === true ? new Map(asList(course.lessons).map(entry => [entry.id, entry])) : null;
     const entries = new Map((lexicon?.entries || []).map(entry => [entry.id, entry]));
     const all = lexiconStages(lexicon);
     const cards = new Map();
@@ -1057,6 +1086,9 @@
     }
     for (const lessonId of ids) {
       const lesson = lessonMap.get(lessonId);
+      const reading = readingEntries && ankiReading(readingEntries.get(lessonId), lesson);
+      const label = reading?.label ?? (lessonLabels[lessonId] || `${course?.ui_strings?.[course?.lang]?.lesson || "Unit"} ${lesson?.order || ""}`);
+      const unitTags = reading?.tags ?? [`${course?.anki?.chapter_tag || "chapter"}-${String(lesson?.order || 0).padStart(2, "0")}`, ...(lesson?.part ? [`${course?.anki?.part_tag || "part"}-${lesson.part}`] : [])];
       const segments = lesson ? segmentIndex(lesson) : new Map();
       const delta = lesson?.lexicon_delta;
       const deltaEntries = new Map((delta?.entries || []).map(entry => [entry.id, entry]));
@@ -1076,8 +1108,7 @@
         const target = stage.cloze?.answer || headWord(citation);
         const aids = [...(segment?.inference_aids || []), ...[...segments.values()].flatMap(seg => seg.inference_aids || [])];
         const gloss = aids.find(aid => aid.gloss && (aid.covers_lexeme_ids?.includes(stage.lexeme_id) || (aid.anchor_text && aid.anchor_text === target)))?.gloss || "";
-        const label = lessonLabels[lessonId] || `${course?.ui_strings?.[course?.lang]?.lesson || "Unit"} ${lesson?.order || ""}`;
-        const tags = kind => [...new Set([...(course?.anki?.tags_base || [courseId]), `${course?.anki?.chapter_tag || "chapter"}-${String(lesson?.order || 0).padStart(2, "0")}`, ...(lesson?.part ? [`${course?.anki?.part_tag || "part"}-${lesson.part}`] : []), ...asList(lesson?.anki_export?.tags), ...asList(stage.tags), pos, kind].map(tagSafe).filter(Boolean))].join(" ");
+        const tags = kind => [...new Set([...(course?.anki?.tags_base || [courseId]), ...unitTags, ...asList(lesson?.anki_export?.tags), ...asList(stage.tags), pos, kind].map(tagSafe).filter(Boolean))].join(" ");
         const example = course?.lang === "ja" && segment ? japaneseExample(segment) : escapeHtml(sentence);
         const back = [escapeHtml(stage.back), escapeHtml(gloss), example, `<small>${escapeHtml(label)}</small>`].filter(Boolean).join("<br><br>");
         cards.delete(guid);
@@ -1384,7 +1415,7 @@
     accepted, promptParts, countBlanks, answerMode, slotAnswers, checkResponse, revealAnswers,
     containsLemma, findAnchor, mergeAnchorRanges, readCompleted, setCompleted, toggleCompleted,
     storySections, segmentIndex, presentedAids, lessonAidIndex,
-    escapeHtml, ankiField, headWord, boldExample, buildAnkiCards, ankiDeckName, buildAnkiTsv,
+    readingIdentity, readingHeadnoteText, escapeHtml, ankiField, headWord, boldExample, buildAnkiCards, ankiDeckName, buildAnkiTsv,
     ankiExport, tsvField, WELSH_UNMUTATION, BLANK, ru, is, grc, generic, genericTokens, answerChecker, isInflectingCourse, normaliseRu: ruNormalise, normaliseIs: isNormalise, glossTokens, glossKey, glossItemRange, glossAt, japaneseGlossForms, japaneseGlossSegment, japaneseReadings, japaneseExample, createVocabularyStore
   };
   if (typeof module !== "undefined" && module.exports) {
@@ -1394,7 +1425,7 @@
       accepted, promptParts, countBlanks, answerMode, slotAnswers, checkResponse, revealAnswers,
       containsLemma, findAnchor, mergeAnchorRanges, readCompleted, setCompleted, toggleCompleted,
       storySections, segmentIndex, presentedAids, lessonAidIndex,
-      escapeHtml, ankiField, headWord, boldExample, buildAnkiCards, ankiDeckName, buildAnkiTsv,
+      readingIdentity, readingHeadnoteText, escapeHtml, ankiField, headWord, boldExample, buildAnkiCards, ankiDeckName, buildAnkiTsv,
       ankiExport, tsvField, WELSH_UNMUTATION, BLANK, ru, is, grc, generic, genericTokens, answerChecker, isInflectingCourse, normaliseRu: ruNormalise, normaliseIs: isNormalise, glossTokens, glossKey, glossItemRange, glossAt, japaneseGlossForms, japaneseGlossSegment, japaneseReadings, japaneseExample, createVocabularyStore
     };
   }
