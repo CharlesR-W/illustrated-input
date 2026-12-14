@@ -9,7 +9,7 @@
   "text_status": "draft",
   "content_version": "0.1.0-reading-draft",
   "provenance": {
-    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline (scripts/grc/baseline_reading.py), not yet checked in context.",
+    "author": "Text: Plato (ed. Burnet). Annotation: dictionary baseline, refined by hand and reviewed by GPT-6.1-Sol (draft).",
     "notes": [
       "Imported by scripts/grc/reader_import.py from 0059-002-tei.xml, 28b–29a; 326 words."
     ]
@@ -28,17 +28,30 @@
             "id": "grc-anag-01-l34-s001",
             "text": "ἴσως ἂν οὖν εἴποι τις· εἶτ’ οὐκ αἰσχύνῃ, ὦ Σώκρατες, τοιοῦτον ἐπιτήδευμα ἐπιτηδεύσας ἐξ οὗ κινδυνεύεις νυνὶ ἀποθανεῖν;",
             "source_ref": "burnet-apology",
-            "paragraph_start": true
+            "paragraph_start": true,
+            "speaker": "Socrates"
           },
           {
             "id": "grc-anag-01-l34-s002",
             "text": "ἐγὼ δὲ τούτῳ ἂν δίκαιον λόγον ἀντείποιμι, ὅτι οὐ καλῶς λέγεις, ὦ ἄνθρωπε, εἰ οἴει δεῖν κίνδυνον ὑπολογίζεσθαι τοῦ ζῆν ἢ τεθνάναι ἄνδρα ὅτου τι καὶ σμικρὸν ὄφελός ἐστιν, ἀλλ’ οὐκ ἐκεῖνο μόνον σκοπεῖν ὅταν πράττῃ, πότερον δίκαια ἢ ἄδικα πράττει, καὶ ἀνδρὸς ἀγαθοῦ ἔργα ἢ κακοῦ.",
-            "source_ref": "burnet-apology"
+            "source_ref": "burnet-apology",
+            "speaker": "Socrates"
           },
           {
             "id": "grc-anag-01-l34-s003",
             "text": "φαῦλοι γὰρ ἂν τῷ γε σῷ λόγῳ εἶεν τῶν ἡμιθέων ὅσοι ἐν Τροίᾳ τετελευτήκασιν οἵ τε ἄλλοι καὶ ὁ τῆς Θέτιδος υἱός, ὃς τοσοῦτον τοῦ κινδύνου κατεφρόνησεν παρὰ τὸ αἰσχρόν τι ὑπομεῖναι ὥστε, ἐπειδὴ εἶπεν ἡ μήτηρ αὐτῷ προθυμουμένῳ Ἕκτορα ἀποκτεῖναι, θεὸς οὖσα, οὑτωσί πως, ὡς ἐγὼ οἶμαι· ὦ παῖ, εἰ τιμωρήσεις Πατρόκλῳ τῷ ἑταίρῳ τὸν φόνον καὶ Ἕκτορα ἀποκτενεῖς, αὐτὸς ἀποθανῇ—αὐτίκα γάρ τοι, φησί, μεθ’ Ἕκτορα πότμος ἑτοῖμος —ὁ δὲ τοῦτο ἀκούσας τοῦ μὲν θανάτου καὶ τοῦ κινδύνου ὠλιγώρησε, πολὺ δὲ μᾶλλον δείσας τὸ ζῆν κακὸς ὢν καὶ τοῖς φίλοις μὴ τιμωρεῖν, αὐτίκα, φησί, τεθναίην, δίκην ἐπιθεὶς τῷ ἀδικοῦντι, ἵνα μὴ ἐνθάδε μένω καταγέλαστος παρὰ νηυσὶ κορωνίσιν ἄχθος ἀρούρης.",
-            "source_ref": "burnet-apology"
+            "source_ref": "burnet-apology",
+            "speaker": "Socrates",
+            "inference_aids": [
+              {
+                "type": "gloss",
+                "presentation": "margin_gloss",
+                "anchor_text": "ὁ δὲ τοῦτο ἀκούσας",
+                "gloss": "The ὥστε clause breaks off at the quotation; ὁ δὲ τοῦτο ἀκούσας takes it up again: ‘so that … he, on hearing this, …’.",
+                "gloss_kind": "paraphrase",
+                "covers_lexeme_ids": []
+              }
+            ]
           }
         ]
       },
@@ -50,12 +63,14 @@
             "id": "grc-anag-01-l34-s004",
             "text": "μὴ αὐτὸν οἴει φροντίσαι θανάτου καὶ κινδύνου;οὕτω γὰρ ἔχει, ὦ ἄνδρες Ἀθηναῖοι, τῇ ἀληθείᾳ· οὗ ἄν τις ἑαυτὸν τάξῃ ἡγησάμενος βέλτιστον εἶναι ἢ ὑπ’ ἄρχοντος ταχθῇ, ἐνταῦθα δεῖ, ὡς ἐμοὶ δοκεῖ, μένοντα κινδυνεύειν, μηδὲν ὑπολογιζόμενον μήτε θάνατον μήτε ἄλλο μηδὲν πρὸ τοῦ αἰσχροῦ.",
             "source_ref": "burnet-apology",
-            "paragraph_start": true
+            "paragraph_start": true,
+            "speaker": "Socrates"
           },
           {
             "id": "grc-anag-01-l34-s005",
             "text": "ἐγὼ οὖν δεινὰ ἂν εἴην εἰργασμένος, ὦ ἄνδρες Ἀθηναῖοι, εἰ ὅτε μέν με οἱ ἄρχοντες ἔταττον, οὓς ὑμεῖς εἵλεσθε ἄρχειν μου, καὶ ἐν Ποτειδαίᾳ καὶ ἐν Ἀμφιπόλει καὶ ἐπὶ Δηλίῳ, τότε μὲν οὗ ἐκεῖνοι ἔταττον ἔμενον ὥσπερ καὶ ἄλλος τις καὶ ἐκινδύνευον ἀποθανεῖν, τοῦ δὲ θεοῦ τάττοντος, ὡς ἐγὼ ᾠήθην τε καὶ ὑπέλαβον, φιλοσοφοῦντά με δεῖν ζῆν καὶ ἐξετάζοντα ἐμαυτὸν καὶ τοὺς ἄλλους, ἐνταῦθα δὲ φοβηθεὶς ἢ θάνατον ἢ ἄλλ’ ὁτιοῦν πρᾶγμα λίποιμι τὴν τάξιν.",
-            "source_ref": "burnet-apology"
+            "source_ref": "burnet-apology",
+            "speaker": "Socrates"
           }
         ]
       },
@@ -67,7 +82,8 @@
             "id": "grc-anag-01-l34-s006",
             "text": "δεινόν τἂν εἴη, καὶ ὡς ἀληθῶς τότ’ ἄν με δικαίως εἰσάγοι τις εἰς δικαστήριον, ὅτι οὐ νομίζω θεοὺς εἶναι ἀπειθῶν τῇ μαντείᾳ καὶ δεδιὼς θάνατον καὶ οἰόμενος σοφὸς εἶναι οὐκ ὤν.",
             "source_ref": "burnet-apology",
-            "paragraph_start": true
+            "paragraph_start": true,
+            "speaker": "Socrates"
           }
         ]
       }
@@ -77,7 +93,7 @@
   "reading": {
     "standalone": true,
     "form": "annotated original",
-    "headnote_en": "Socrates invokes Achilles and his own military service to explain the courage his calling demands.",
+    "headnote_en": "Socrates has finished with Meletus and now answers an imagined critic: is he not ashamed of a way of life that has put him in danger of death? He replies with Achilles, who chose death rather than disgrace, and with his own service as a soldier at Potidaea, Amphipolis and Delium. As he held the post his commanders gave him then, he says, he must hold the post the god has given him now. Achilles’ mother speaks partly in Homer’s own words, with a few Homeric forms.",
     "sources": [
       {
         "work": "Plato, Apology of Socrates",
@@ -88,6 +104,6 @@
         "pages": "28b–29a"
       }
     ],
-    "annotation": "baseline"
+    "annotation": "refined"
   }
 }
