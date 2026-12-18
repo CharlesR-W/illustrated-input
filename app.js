@@ -10,7 +10,7 @@ const UI_DEFAULTS = {
   skip: "Skip to the text", nav_lessons: "Lessons", contents: "Contents",
   continue: "Continue", start: "Start reading", contents_start: "Start", contents_continue: "Continue · Chapter {n}", how_to_read: "How to read this book",
   part: "Part", lesson: "Lesson", lessons_range: "Lessons {from}–{to}", planned: "coming soon",
-  readings: "Readings", reading: "Reading", readings_range: "Readings {from}–{to}", contents_continue_reading: "Continue · Reading {n}",
+  readings: "Readings", reading: "Reading", readings_count: "{n} readings", chapters_count: "{n} chapters", readings_range: "Readings {from}–{to}", contents_continue_reading: "Continue · Reading {n}",
   drills: "Speaking drills",
   browse_readings: "Browse readings", about_readings: "About these readings", resume_reading: "Continue · {title}",
   next_work_part: "Next part of this work", previous_work_part: "Previous part of this work", work_parts: "Parts of this work",
@@ -499,13 +499,17 @@ function parts() {
       const number = part.rhan ?? part.number ?? part.id ?? i + 1;
       const from = part.from ?? part.lessons_from ?? part.first;
       const to = part.to ?? part.lessons_to ?? part.last;
+      // `part.lessons` lists the members and their display order.
+      const listed = Array.isArray(part.lessons) ? part.lessons : null;
       const members = list.filter(({ entry, order }) => {
         const own = entry.rhan ?? entry.part ?? entry.chast;
-        if (Array.isArray(part.lessons)) return part.lessons.includes(entry.id);
+        if (listed) return listed.includes(entry.id);
         return own !== undefined ? Number(own) === Number(number) : order >= from && order <= to;
       });
+      if (listed) members.sort((a, b) => listed.indexOf(a.entry.id) - listed.indexOf(b.entry.id));
       return { number, title: part.title_cy || part.title || "", from, to, members, source: part };
-    });
+      // A listed part whose readings are not in the course yet is not shown.
+    }).filter((part) => !Array.isArray(part.source.lessons) || part.members.length);
   }
   const groups = new Map();
   for (const item of list) {
@@ -593,6 +597,52 @@ function drillsUrl() {
   return typeof url === "string" && /^https:\/\/[^\s"<>]+$/.test(url) ? url : null;
 }
 
+// Course `part_groups` [{ id, title, title_en, collapsed }] with `part.group`: consecutive parts of
+// one group share a collapsible block. Returns [{ parts }] with `group` set for such a block.
+function partBlocks(list) {
+  const groups = new Map((Array.isArray(state.course?.part_groups) ? state.course.part_groups : [])
+    .filter((group) => group && typeof group.id === "string").map((group) => [group.id, group]));
+  const blocks = [];
+  for (const part of list) {
+    const group = groups.get(part.source?.group) || null;
+    if (group && blocks.at(-1)?.group === group) blocks.at(-1).parts.push(part);
+    else blocks.push({ group, parts: [part] });
+  }
+  return blocks;
+}
+function partTitleEn(part) {
+  const text = typeof part?.source?.title_en === "string" ? part.source.title_en.trim() : "";
+  return text ? h("span", { class: "part-title-en", lang: "en" }, text) : null;
+}
+// A group block: open unless `collapsed`, then as the reader last left it; `holdsCurrent` (the
+// reading in progress is inside) opens it without changing the remembered choice.
+function renderPartGroup(block, { className, holdsCurrent, body }) {
+  const { group } = block;
+  const key = `${state.course.id}:part-group:${group.id}`;
+  const saved = store(key);
+  const open = holdsCurrent || (saved ? saved === "open" : group.collapsed !== true);
+  const count = block.parts.flatMap((part) => part.members).filter(({ entry }) => available(entry)).length;
+  const readings = readingList() || block.parts.every(isReadings);
+  const countKey = readings ? "readings_count" : "chapters_count";
+  const countText = t(countKey, { n: count }).replace(count === 1 ? /s$/ : /$^/, "");
+  let byReader = false;
+  const details = h("details", { class: `part-group ${className}`, "data-part-group": group.id, open,
+    ontoggle: () => {
+      if (!byReader) return;
+      byReader = false;
+      store(key, details.open ? "open" : "closed");
+      for (const other of document.querySelectorAll("details[data-part-group]")) {
+        if (other !== details && other.dataset.partGroup === group.id && other.open !== details.open) other.open = details.open;
+      }
+    } },
+    h("summary", { class: "part-group-summary", onclick: () => { byReader = true; } },
+      h("span", { class: "part-group-title", lang: targetLang() }, group.title || ""),
+      typeof group.title_en === "string" && group.title_en.trim() ? h("span", { class: "part-group-title-en", lang: "en" }, group.title_en.trim()) : null,
+      h("span", { class: "part-group-count", lang: "en" }, countText)),
+    body);
+  return details;
+}
+
 function lessonSummary(entry) {
   const summary = typeof entry?.summary_en === "string" ? entry.summary_en.trim() : "";
   return summary ? h("span", { class: "lesson-summary", lang: "en" }, summary) : null;
@@ -626,12 +676,12 @@ function renderNav() {
       h("span", { class: "lesson-name primer-entry-title", lang: "en" }, primerTitle())))) : null;
   const allParts = parts();
   const firstReadings = unnumbered ? null : allParts.find(isReadings);
-  nav.replaceChildren(...[primerRow].filter(Boolean), ...allParts.map((part) => h("section", { class: `nav-part${unnumbered || isReadings(part) ? " nav-readings" : ""}` },
+  const navPart = (part) => h("section", { class: `nav-part${unnumbered || isReadings(part) ? " nav-readings" : ""}` },
     part === firstReadings ? ui("p", "readings", { class: "nav-readings-title" }) : null,
-    unnumbered || isReadings(part) ? (part.title ? h("h2", { class: "nav-part-title" }, h("span", { lang: targetLang() }, part.title)) : null)
+    unnumbered || isReadings(part) ? (part.title ? h("h2", { class: "nav-part-title" }, h("span", { lang: targetLang() }, part.title), partTitleEn(part)) : null)
     : part.number !== "" ? h("h2", { class: "nav-part-title" },
       h("span", { lang: tl("part")[1] }, `${t("part")} ${part.number}`),
-      part.title ? h("span", { lang: targetLang() }, ` · ${part.title}`) : null) : null,
+      part.title ? h("span", { lang: targetLang() }, ` · ${part.title}`) : null, partTitleEn(part)) : null,
     h(unnumbered ? "ul" : "ol", { class: `lesson-list${unnumbered ? " catalogue-list" : ""}` }, part.members.map(({ entry, order }) => {
       const isCurrent = state.current?.id === entry.id && state.view === "lesson" && (!books || state.book === navBook);
       const { title, reference } = unnumbered ? Core.readingIdentity(entry) : { title: entry.title };
@@ -647,7 +697,11 @@ function renderNav() {
       // The workbook list links only chapters that have a workbook.
       if (suffix && !entryHasWorkbook(entry)) return h("li", null, h("span", { class: "lesson-link planned" }, inner));
       return h("li", null, h("a", { class: "lesson-link", href: `#${encodeURIComponent(entry.id)}${suffix}`, "aria-current": isCurrent ? "page" : null }, inner));
-    })))));
+    })));
+  const currentId = state.view === "lesson" ? state.current?.id : null;
+  nav.replaceChildren(...[primerRow].filter(Boolean), ...partBlocks(allParts).flatMap((block) => !block.group ? block.parts.map(navPart)
+    : [renderPartGroup(block, { className: "nav-part-group", body: block.parts.map(navPart),
+      holdsCurrent: block.parts.some((part) => part.members.some(({ entry }) => entry.id === currentId)) })]));
 }
 
 // ------------------------------------------------------------------ routing
@@ -985,6 +1039,7 @@ function showOverview(focus) {
       h(readings ? "h3" : "h2", { class: "part-title" },
         !readings && part.number !== "" ? h("span", { class: "part-number", lang: tl("part")[1] }, `${t("part")} ${part.number}`) : null,
         part.title ? h("span", { class: "part-name", lang: targetLang() }, part.title) : null,
+        partTitleEn(part),
         readings ? (numbers.length ? h("small", { lang: tl("readings_range")[1] }, numbers.length > 1 ? t("readings_range", { from: numbers[0], to: numbers.at(-1) }) : `${t("reading")} ${numbers[0]}`) : null)
           : part.from !== undefined ? h("small", { lang: tl("lessons_range")[1] }, t("lessons_range", { from: part.from, to: part.to })) : null),
       readings && part.source?.dates ? h("p", { class: "part-dates", lang: targetLang() }, part.source.dates) : null,
@@ -1005,6 +1060,10 @@ function showOverview(focus) {
       })),
       renderAfterword(part));
   };
+  // Parts of one group sit together in a collapsible block that spans the contents grid.
+  const renderParts = (list) => partBlocks(list).flatMap((block) => !block.group ? block.parts.map(renderPart)
+    : [renderPartGroup(block, { className: "contents-part-group", body: h("div", { class: "parts" }, block.parts.map(renderPart)),
+      holdsCurrent: Boolean(target?.resumed) && block.parts.some((part) => part.members.some(({ entry }) => entry.id === target.entry.id)) })]);
   $("#overview").replaceChildren(...[
     h("header", { class: "overview-header" },
       h("p", { class: "eyebrow", lang: targetLang() }, course.language?.name || ""),
@@ -1027,10 +1086,10 @@ function showOverview(focus) {
       h("ol", { class: "chapter-list" }, h("li", null, h("a", { href: "#primer" },
         unnumbered ? null : h("span", { class: "chapter-number", "aria-hidden": "true" }, "0"),
         h("span", { class: "chapter-title primer-entry-title", lang: "en" }, primerTitle()))))) : null,
-      bookParts.map(renderPart)),
+      renderParts(bookParts)),
     readingParts.length ? h("section", { class: "readings", "aria-labelledby": "readings-title" },
       ui("h2", "readings", { class: "readings-title", id: "readings-title" }),
-      h("div", { class: "parts" }, readingParts.map(renderPart))) : null,
+      h("div", { class: `parts${allParts.some((part) => Array.isArray(part.source?.lessons)) ? " listed-parts" : ""}` }, renderParts(readingParts))) : null,
     courseCredits()
   ].filter(Boolean));
   showView("overview");
