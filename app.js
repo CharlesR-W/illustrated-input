@@ -51,6 +51,9 @@ const UI_DEFAULTS = {
   ex_type_podstanovka: "Substitute", ex_type_otvet: "Answer", ex_type_soedini: "Join", ex_type_rasstav: "Word order",
   ex_type_napishi: "Write",
   anki_include_known: "Include words I already know",
+  anki_deck_lesson: "Anki deck with audio: this chapter", anki_deck_course: "Anki deck with audio: whole course",
+  anki_deck_size: "{n} cards, {size} MB", anki_deck_pending: "The Anki deck for this chapter is being prepared.",
+  anki_deck_hint: "Open the file in Anki to import it. Importing a newer version later updates the cards and keeps your progress.",
   custom: "custom", families: "Word families",
   family_non_compositional: "The meaning cannot be predicted from the parts.", reveal_english: "English meaning",
   vocabulary_knew: "Knew it", vocabulary_context: "Got it from context", vocabulary_no: "No",
@@ -1099,11 +1102,13 @@ function showOverview(focus) {
   if (focus) focusHeading("#overview-title");
 }
 
+function megabytes(bytes) { return Math.max(0.1, bytes / 1048576).toFixed(1); }
+
 // Offline book files the build generated for this course (content/courses.json `downloads`).
 function renderDownloads() {
   const files = state.indexEntry?.id === state.course?.id ? state.indexEntry?.downloads : null;
   if (!files?.html && !files?.epub) return null;
-  const size = (bytes) => (Number.isFinite(bytes) ? ` (${Math.max(0.1, bytes / 1048576).toFixed(1)} MB)` : "");
+  const size = (bytes) => (Number.isFinite(bytes) ? ` (${megabytes(bytes)} MB)` : "");
   const link = (href, label, bytes) => h("a", { href: new URL(href, location.href).href, download: href.split("/").pop(), lang: "en" }, label, h("small", null, size(bytes)));
   return h("p", { class: "download-links", lang: "en" },
     h("span", { class: "download-label" }, "Download the book: "),
@@ -3335,7 +3340,26 @@ function showStoryFromWorkbook(lesson, segmentId) {
   requestAnimationFrame(() => scrollToSegment(segmentId));
 }
 
+// Ready-made decks with audio: course.anki_decks, which only build.mjs writes (from a validated
+// LanguageBooks manifest, shipped lessons only). Such a course never offers the text file:
+// its cards would use another note type, which blocks later audio updates from a deck.
+function renderAnkiDecks(lesson, decks) {
+  const link = (deck, key) => {
+    if (!deck) return null;
+    const href = `https://github.com/${decks.repo}/releases/download/${encodeURIComponent(decks.tag)}/${encodeURIComponent(deck.file)}`;
+    return h("a", { class: "button secondary", href }, ui("span", key), " ",
+      ui("small", "anki_deck_size", {}, { n: deck.cards.toLocaleString("en"), size: megabytes(deck.bytes) }));
+  };
+  // The build keys decks by the course index's lesson id, which a lesson file may not repeat.
+  const chapter = decks.lessons[lesson._entry?.id ?? lesson.id];
+  return h("footer", { class: "lesson-anki", id: "lesson-anki" },
+    chapter ? null : ui("p", "anki_deck_pending", { class: "anki-note" }),
+    chapter || decks.course ? h("div", { class: "anki-actions anki-decks" }, link(chapter, "anki_deck_lesson"), link(decks.course, "anki_deck_course")) : null,
+    chapter || decks.course ? ui("p", "anki_deck_hint", { class: "anki-note" }) : null);
+}
+
 function renderAnki(lesson, order) {
+  if (state.course.anki_decks) return renderAnkiDecks(lesson, state.course.anki_decks);
   const cumulative = !readingList() && order > 1 ? ui("button", "anki_cumulative", { type: "button", class: "button secondary", onclick: () => downloadAnki(lesson, true) }, { n: order }) : null;
   let includeKnown = null;
   if (inflectingAnki()) {
