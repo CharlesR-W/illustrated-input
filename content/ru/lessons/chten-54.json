@@ -1,0 +1,551 @@
+{
+ "schema_version": "0.2.0-proposed",
+ "id": "ru-mir-01-l54",
+ "course_id": "ru-mir-01",
+ "order": 54,
+ "title": "Толстой: Смерть Ивана Ильича, глава XII (после главы 40)",
+ "part": 5,
+ "status": "draft",
+ "text_status": "draft",
+ "content_version": "0.1.0-reading-draft",
+ "provenance": {
+  "author": "Claude Opus 5.5 (annotation of an unaltered original)",
+  "model": "claude-opus-5-5",
+  "prompt": "Owner request 2026-12-26: Tolstoy, «Смерть Ивана Ильича», chapters VI and XII as unaltered readings with full popups at the end of «Чтения»; docs/russian-mir-readings-design.md (annotated original)",
+  "review_required": "A fluent Russian reader before the reading leaves draft",
+  "notes": [
+   "Text: chapter XII whole. Base text extracted by script from rvb.ru (Собр. соч. в 22 тт., т. 12, 1982) and compared word for word with the ru.wikisource transcription of the Jubilee volume 26 (pp. 112–113) and with ru.wikisource/az.lib.ru. Disagreements were settled from the page images of т. 26 (PDF pp. 123–124): the Jubilee readings followed are «тот, три дня не перестававший крик», «кричать: «не хочу!» и так» (no dash), «мучило» (rvb «мучало»), «Да, всё было не то…» opened with « and not with a dash, its quotation left unclosed as printed, «Что ж «то»? спросил он себя» and «надо сделать», подумал он» without a dash, as printed. Wikisource/az.lib.ru errors not followed: «сдавила» (т. 26: «сдавило»), «опросил» (т. 26: «спросил»), «Уведи…» with an ellipsis character (т. 26 prints three dots). Tolstoy's date «25 марта 1886 г.» after the chapter is not reproduced in the text; it is in the source record.",
+   "Orthography: ё supplied throughout by the course rule (the volume prints ё only in всё); dashes spaced by the course rule; three-dot ellipses kept as in the volume.",
+   "Headnote context for chapters VII–XI (Gerasim, «не то», communion, «Уйдите») is from the story itself.",
+   "Relaxed for an unaltered original (owner's request, 2026-12-26: Tolstoy unaltered, with a popup on every word, after the advanced chapters): the plan's word_target is the chapter's own length, not a composed budget; the vocabulary is whatever Tolstoy uses, so every new lexeme gets a recognition card in the delta, and the checker's dialogue-share, sentence-opening and speaker warnings are left as they are, because the text cannot be changed. Grammar beyond Глава 40 does not arise in a way that needs teaching; margin notes are kept for 19th-century usage, Tolstoy's syntax and the story context. Every token has a contextual popup in the gloss sidecar (seeded from the course's forms table and pymorphy3, then filled and checked in context by a model; see review questions).",
+   "The Jubilee edition prints «несмотря на всё усилия» (s005); this reading is kept as printed, with a margin note (other editions: «все»)."
+  ],
+  "review_questions": [
+   {
+    "resolved": false,
+    "segment_id": "ru-mir-01-l54-s011",
+    "quote": "«Да, всё было не то, — сказал он себе, — но это ничего.",
+    "question": "The Jubilee volume opens this quotation with « and never closes it (the next » belongs to «то»). Kept as printed; should it be closed for readers (as some editions do with a dash)?"
+   },
+   {
+    "resolved": false,
+    "segment_id": "ru-mir-01-l54-s001",
+    "quote": "С этой минуты начался тот, три дня не перестававший крик…",
+    "question": "Glosses were made by a model from analyser seeds and checked by a second model pass and by the lead; no fluent Russian reader has checked them."
+   }
+  ]
+ },
+ "learning_contract": {
+  "grammar_target_id": "G40",
+  "new_lexeme_ids": [],
+  "incidental": [
+   {
+    "form": "Ильич — Ilyich, Ivan Ilyich's patronymic (son of Ilya)"
+   },
+   {
+    "form": "уу — a drawn-out cry, 'oo-oo'"
+   },
+   {
+    "form": "это-то — это + emphatic particle -то: 'this very (justification)'"
+   }
+  ]
+ },
+ "story": {
+  "sections": [
+   {
+    "id": "ru-mir-01-l54-sec1",
+    "title": "XII",
+    "segments": [
+     {
+      "id": "ru-mir-01-l54-s001",
+      "text": "С этой минуты начался тот, три дня не перестававший крик, который так был ужасен, что нельзя было за двумя дверями без ужаса слышать его.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "три дня не перестававший крик",
+        "gloss": "= который не переставал три дня",
+        "gloss_kind": "form",
+        "reveal_en": "A participle phrase placed before the noun: 'the scream that did not stop for three days'."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s002",
+      "text": "В ту минуту, как он ответил жене, он понял, что он пропал, что возврата нет, что пришёл конец, совсем конец, а сомнение так и не разрешено, так и остаётся сомнением.",
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "как он ответил жене",
+        "gloss": "он ответил жене (конец главы XI)",
+        "gloss_kind": "paraphrase",
+        "reveal_en": "At the end of chapter XI, after he had taken communion, his wife asked «Не правда ли, тебе лучше?»; he answered «да» and then screamed «Уйдите, уйдите, оставьте меня!» ('Go away, leave me!')."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s003",
+      "text": "— У! Уу! У! — кричал он на разные интонации. Он начал кричать: «не хочу!» и так продолжал кричать на букву «у».",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "Уу",
+        "gloss": "у-у — долгий крик",
+        "gloss_kind": "form",
+        "reveal_en": "A drawn-out scream 'oo-oo'; he started shouting «не хочу!» ('I don't want to!') and kept on with its last sound, у."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s004",
+      "text": "Все три дня, в продолжение которых для него не было времени, он барахтался в том чёрном мешке, в который просовывала его невидимая непреодолимая сила.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "в том чёрном мешке",
+        "gloss": "образ из главы IX",
+        "gloss_kind": "paraphrase",
+        "reveal_en": "The 'black sack' into which he feels himself pushed is an image first used in chapter IX."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s005",
+      "text": "Он бился, как бьётся в руках палача приговорённый к смерти, зная, что он не может спастись; и с каждой минутой он чувствовал, что, несмотря на всё усилия борьбы, он ближе и ближе становился к тому, что ужасало его.",
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "на всё усилия",
+        "gloss": "всё = все (так в издании)",
+        "gloss_kind": "form",
+        "reveal_en": "The 1936 Jubilee edition prints всё here, as reproduced; read it as plural все усилия 'all the efforts'."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s006",
+      "text": "Он чувствовал, что мученье его и в том, что он всовывается в эту чёрную дыру, и ещё больше в том, что он не может пролезть в неё.",
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "мученье",
+        "gloss": "мученье = мучение",
+        "gloss_kind": "form",
+        "reveal_en": "-ье for -ие: older or colloquial spelling (мученье, признанье, клокотанье)."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s007",
+      "text": "Пролезть же ему мешает признанье того, что жизнь его была хорошая.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s008",
+      "text": "Это-то оправдание своей жизни цепляло и не пускало его вперёд и больше всего мучило его.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s009",
+      "text": "Вдруг какая-то сила толкнула его в грудь, в бок, ещё сильнее сдавило ему дыхание, он провалился в дыру, и там, в конце дыры, засветилось что-то.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s010",
+      "text": "С ним сделалось то, что бывало с ним в вагоне железной дороги, когда думаешь, что едешь вперёд, а едешь назад, и вдруг узнаешь настоящее направление.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s011",
+      "text": "«Да, всё было не то, — сказал он себе, — но это ничего.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "всё было не то",
+        "gloss": "не то = не то, что надо",
+        "gloss_kind": "paraphrase",
+        "reveal_en": "не то 'not the right thing': his whole life was not what it should have been. In s012–s020 «то» in quotation marks means 'the right thing'."
+       }
+      ],
+      "pins": [
+       {
+        "start": 48,
+        "end": 54,
+        "token": "ничего",
+        "lemma": "ничто",
+        "lexeme_id": "ru-nichego"
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s012",
+      "text": "Можно, можно сделать «то».",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s013",
+      "text": "Что ж «то»? спросил он себя и вдруг затих.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s014",
+      "text": "Это было в конце третьего дня, за час до его смерти.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s015",
+      "text": "В это самое время гимназистик тихонько прокрался к отцу и подошёл к его постели.",
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "гимназистик",
+        "gloss": "гимназистик = маленький гимназист, сын",
+        "gloss_kind": "form",
+        "reveal_en": "Diminutive of гимназист 'grammar-school boy' — Ivan Ilyich's young son Vasya."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s016",
+      "text": "Умирающий всё кричал отчаянно и кидал руками.",
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "кидал руками",
+        "gloss": "кидал руками = махал руками",
+        "gloss_kind": "form",
+        "reveal_en": "кидать + instrumental 'to fling (one's arms) about'."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s017",
+      "text": "Рука его попала на голову гимназистика.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s018",
+      "text": "Гимназистик схватил её, прижал к губам и заплакал.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s019",
+      "text": "В это самое время Иван Ильич провалился, увидал свет, и ему открылось, что жизнь его была не то, что надо, но что это можно ещё поправить.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "увидал",
+        "gloss": "увидал = увидел",
+        "gloss_kind": "form",
+        "reveal_en": "увидать, an older or colloquial synonym of увидеть."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s020",
+      "text": "Он спросил себя: что же «то», и затих, прислушиваясь.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s021",
+      "text": "Тут он почувствовал, что руку его целует кто-то.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s022",
+      "text": "Он открыл глаза и взглянул на сына.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s023",
+      "text": "Ему стало жалко его.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s024",
+      "text": "Жена подошла к нему.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s025",
+      "text": "Он взглянул на неё.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s026",
+      "text": "Она с открытым ртом и с неотёртыми слезами на носу и щеке, с отчаянным выражением смотрела на него.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s027",
+      "text": "Ему жалко стало её.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s028",
+      "text": "«Да, я мучаю их, — подумал он. — Им жалко, но им лучше будет, когда я умру».",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s029",
+      "text": "Он хотел сказать это, но не в силах был выговорить.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s030",
+      "text": "«Впрочем, зачем же говорить, надо сделать», подумал он.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s031",
+      "text": "Он указал жене взглядом на сына и сказал:",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s032",
+      "text": "— Уведи... жалко... и тебя... — Он хотел сказать ещё «прости», но сказал «пропусти», и, не в силах уже будучи поправиться, махнул рукою, зная, что поймёт тот, кому надо.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "но сказал «пропусти»",
+        "gloss": "прости — пропусти",
+        "gloss_kind": "paraphrase",
+        "reveal_en": "He meant прости 'forgive me' but said пропусти 'let me through' — the slip itself means something: he is passing through."
+       },
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "не в силах уже будучи поправиться",
+        "gloss": "будучи = так как был",
+        "gloss_kind": "form",
+        "reveal_en": "будучи, the gerund of быть: 'being no longer able to correct himself'."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s033",
+      "text": "И вдруг ему стало ясно, что то, что томило его и не выходило, что вдруг всё выходит сразу, и с двух сторон, с десяти сторон, со всех сторон.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "что то, что томило его",
+        "gloss": "второе «что» повторяет первое",
+        "gloss_kind": "form",
+        "reveal_en": "Tolstoy repeats что after a long clause: 'it became clear to him that what had been tormenting him and would not come out was suddenly coming out all at once'."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s034",
+      "text": "Жалко их, надо сделать, чтобы им не больно было.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s035",
+      "text": "Избавить их и самому избавиться от этих страданий.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s036",
+      "text": "«Как хорошо и как просто, — подумал он. — А боль? — спросил он себя. — Её куда?",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s037",
+      "text": "Ну-ка, где ты, боль?»",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s038",
+      "text": "Он стал прислушиваться.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s039",
+      "text": "«Да, вот она.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s040",
+      "text": "Ну что ж, пускай боль».",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s041",
+      "text": "«А смерть?",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s042",
+      "text": "Где она?»",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s043",
+      "text": "Он искал своего прежнего привычного страха смерти и не находил его.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s044",
+      "text": "Где она?",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s045",
+      "text": "Какая смерть?",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s046",
+      "text": "Страха никакого не было, потому что и смерти не было.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s047",
+      "text": "Вместо смерти был свет.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s048",
+      "text": "— Так вот что! — вдруг вслух проговорил он. — Какая радость!",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s049",
+      "text": "Для него всё это произошло в одно мгновение, и значение этого мгновения уже не изменялось.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s050",
+      "text": "Для присутствующих же агония его продолжалась ещё два часа.",
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "Для присутствующих же",
+        "gloss": "= те, кто были рядом",
+        "gloss_kind": "define",
+        "reveal_en": "присутствующие 'those present' (a participle used as a noun)."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s051",
+      "text": "В груди его клокотало что-то; измождённое тело его вздрагивало.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s052",
+      "text": "Потом реже и реже стало клокотанье и хрипенье.",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s053",
+      "text": "— Кончено! — сказал кто-то над ним.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s054",
+      "text": "Он услыхал эти слова и повторил их в своей душе.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "услыхал",
+        "gloss": "услыхал = услышал",
+        "gloss_kind": "form",
+        "reveal_en": "услыхать, an older or colloquial synonym of услышать."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l54-s055",
+      "text": "«Кончена смерть, — сказал он себе. — Её нет больше».",
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     },
+     {
+      "id": "ru-mir-01-l54-s056",
+      "text": "Он втянул в себя воздух, остановился на половине вздоха, потянулся и умер.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-xii"
+     }
+    ]
+   }
+  ]
+ },
+ "vocabulary": [],
+ "reading": {
+  "after_chapter": 40,
+  "form": "annotated original",
+  "headnote_en": "The last chapter of Tolstoy's «Смерть Ивана Ильича» (1886), given whole and unaltered. In chapters VII–XI Ivan Ilyich, now bedridden, takes comfort only in the peasant servant Gerasim, who does not pretend he is not dying, and comes to suspect that his correct, successful life was «не то», not the right thing; at the end of XI, after taking communion, he answers his wife's question with a hate-filled «Уйдите». Chapter XII is his last three days: the scream, the black sack he cannot get through, and, an hour before the end, the light.",
+  "sources": [
+   {
+    "id": "tolstoy-ivan-ilyich-xii",
+    "work": "Л. Н. Толстой, «Смерть Ивана Ильича», глава XII (the whole chapter, unaltered)",
+    "first_published": "1886: «Сочинения гр. Л. Н. Толстого», ч. 12, «Произведения последних годов» (М.); dated by Tolstoy 25 марта 1886 г.",
+    "edition": "Text of record: Л. Н. Толстой, Полное собрание сочинений (Юбилейное издание), т. 26 (М.: Гослитиздат, 1936), pp. 112–113, read in the ru.wikisource transcription of the volume (Индекс:L. N. Tolstoy. All in 90 volumes. Volume 26.pdf; unproofread OCR) and checked against the page images wherever the sources disagreed. The text was extracted by script from Собрание сочинений в 22 тт., т. 12 (М.: Художественная литература, 1982, pp. 54–107; rvb.ru/tolstoy/01text/vol_12/01text/0280.htm) and compared word for word with the Jubilee volume and with ru.wikisource «Смерть Ивана Ильича (Толстой)» (from az.lib.ru, after Собр. соч. в 12 тт., т. 11, 1984); consulted 2026-12-26. Where they differ the Jubilee reading is followed (see provenance notes). Editorial changes: ё supplied throughout (the volume prints ё only in всё); the volume's stress mark on Ивану and its italics (Tolstoy's emphasis on она/её/нею = death, and on своё) are not reproduced; dashes spaced.",
+    "pages": "т. 26, pp. 112–113",
+    "rights_basis": "Public domain: Tolstoy died in 1910, and he renounced copyright in his works written after 1881; the Jubilee edition text itself is unprotected. Its editorial apparatus is not used; the 1982 edition's notes are not reproduced."
+   }
+  ]
+ }
+}

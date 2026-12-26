@@ -1,0 +1,602 @@
+{
+ "schema_version": "0.2.0-proposed",
+ "id": "ru-mir-01-l53",
+ "course_id": "ru-mir-01",
+ "order": 53,
+ "title": "Толстой: Смерть Ивана Ильича, глава VI (после главы 40)",
+ "part": 5,
+ "status": "draft",
+ "text_status": "draft",
+ "content_version": "0.1.0-reading-draft",
+ "provenance": {
+  "author": "Claude Opus 5.5 (annotation of an unaltered original)",
+  "model": "claude-opus-5-5",
+  "prompt": "Owner request 2026-12-26: Tolstoy, «Смерть Ивана Ильича», chapters VI and XII as unaltered readings with full popups at the end of «Чтения»; docs/russian-mir-readings-design.md (annotated original)",
+  "review_required": "A fluent Russian reader before the reading leaves draft",
+  "notes": [
+   "Text: chapter VI whole. Base text extracted by script from rvb.ru (Собр. соч. в 22 тт., т. 12, 1982) and compared word for word with the ru.wikisource transcription of the Jubilee volume 26 (pp. 92–95) and with ru.wikisource/az.lib.ru. All disagreements were settled from the page images of т. 26 (PDF pp. 103–106): the Jubilee readings followed are «но просто» (rvb misprint «по»), «внутренний голос; но», «другими правильными», «мысль эта не только», «займусь» and «неужели» and «позволь» in lower case after the colon, «по старой привычке, рассеянно», «не за тем, чтобы» (rvb «затем»), «для которой он — как», «или дочь или жена». Wikisource/az.lib.ru errors not followed: «с мама, папа» (т. 26 and rvb: «с мама, с папа»), «Ваня!» (т. 26: «Ваня?»), «подосадовал» (т. 26: «и досадовал»), «причину: и», «С глазу» lower-cased after a comma, and stray full stops.",
+   "Orthography: ё supplied throughout by the course rule (the volume prints ё only in всё; всё/все follow the volume, which distinguishes them); its italics are not reproduced (Tolstoy italicises она, её, ней, нею, нее when they mean death, and своё twice), so the headnote and popups say that «она» = death; the volume's stress mark on «Ивану» is dropped (course rule: no stress marks in readings); dashes spaced by the course rule.",
+   "Context in the headnote and margin notes (the fall while hanging curtains, the School of Jurisprudence, Kiesewetter's logic) comes from the story itself (chapters II–V) and from the Russian Wikipedia article on J. G. C. Kiesewetter's «Grundriß einer allgemeinen Logik», which had Russian school translations; no modern edition's notes are reproduced.",
+   "Relaxed for an unaltered original (owner's request, 2026-12-26: Tolstoy unaltered, with a popup on every word, after the advanced chapters): the plan's word_target is the chapter's own length, not a composed budget; the vocabulary is whatever Tolstoy uses, so every new lexeme gets a recognition card in the delta, and the checker's dialogue-share, sentence-opening and speaker warnings are left as they are, because the text cannot be changed. Grammar beyond Глава 40 does not arise in a way that needs teaching; margin notes are kept for 19th-century usage, Tolstoy's syntax and the story context. Every token has a contextual popup in the gloss sidecar (seeded from the course's forms table and pymorphy3, then filled and checked in context by a model; see review questions)."
+  ],
+  "review_questions": [
+   {
+    "resolved": false,
+    "segment_id": "ru-mir-01-l53-s001",
+    "quote": "Иван Ильич видел, что он умирает…",
+    "question": "Glosses were made by a model from analyser seeds and checked by a second model pass and by the lead; no fluent Russian reader has checked them. Please spot-check the popups, especially the pronoun она/её = death and the particles."
+   }
+  ]
+ },
+ "learning_contract": {
+  "grammar_target_id": "G40",
+  "new_lexeme_ids": [],
+  "incidental": [
+   {
+    "form": "Ильич Ильичу — Ilyich, patronymic of Ivan Ilyich"
+   },
+   {
+    "form": "Кизеветера — Kiesewetter (J. G. K. Kiesewetter, German author of a logic textbook used in Russian schools)"
+   },
+   {
+    "form": "Кай Каю Кая Каем — Caius, the stock example of the syllogism in logic textbooks"
+   },
+   {
+    "form": "Кай-человек — Caius-the-man, i.e. the abstract \"man\" of the syllogism"
+   },
+   {
+    "form": "Митей — Mitya, a boy of Ivan Ilyich's childhood (probably a brother)"
+   },
+   {
+    "form": "Володей — Volodya, a boy of Ivan Ilyich's childhood (probably a brother)"
+   },
+   {
+    "form": "Катенькой — Katenka, a girl of his youth (diminutive of Катя/Екатерина)"
+   },
+   {
+    "form": "Правоведении — the Imperial School of Jurisprudence (Училище правоведения), which he attended"
+   },
+   {
+    "form": "établissement — French: arrangement, setup"
+   },
+   {
+    "form": "б — short form of the particle бы (если б = если бы)"
+   }
+  ]
+ },
+ "story": {
+  "sections": [
+   {
+    "id": "ru-mir-01-l53-sec1",
+    "title": "VI",
+    "segments": [
+     {
+      "id": "ru-mir-01-l53-s001",
+      "text": "Иван Ильич видел, что он умирает, и был в постоянном отчаянии.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s002",
+      "text": "В глубине души Иван Ильич знал, что он умирает, но он не только не привык к этому, но просто не понимал, никак не мог понять этого.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s003",
+      "text": "Тот пример силлогизма, которому он учился в логике Кизеветера: Кай — человек, люди смертны, потому Кай смертен, казался ему во всю его жизнь правильным только по отношению к Каю, но никак не к нему.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "в логике Кизеветера",
+        "gloss": "Кизеветер — автор учебника логики",
+        "gloss_kind": "define",
+        "reveal_en": "J. G. C. Kiesewetter (1766–1819), a German Kantian whose logic textbook, in Russian translation, was used in Russian schools. 'All men are mortal; Caius is a man; so Caius is mortal' is the classic textbook syllogism."
+       },
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "во всю его жизнь",
+        "gloss": "во всю жизнь = всю жизнь",
+        "gloss_kind": "form",
+        "reveal_en": "Older usage: во всю (его) жизнь 'all his life'; today simply всю жизнь."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s004",
+      "text": "То был Кай-человек, вообще человек, и это было совершенно справедливо; но он был не Кай и не вообще человек, а он всегда был совсем, совсем особенное от всех других существо; он был Ваня с мама, с папа, с Митей и Володей, с игрушками, кучером, с няней, потом с Катенькой, со всеми радостями, горестями, восторгами детства, юности, молодости.",
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "с мама, с папа",
+        "gloss": "мама, папа не склоняются",
+        "gloss_kind": "form",
+        "reveal_en": "In the gentry speech of the time мама and папа (stressed on the last syllable, after French maman, papa) were not declined: с мама, с папа 'with mama, with papa'."
+       },
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "особенное от всех других существо",
+        "gloss": "не такое, как все",
+        "gloss_kind": "form",
+        "reveal_en": "Tolstoy's syntax: the adjective with its phrase stands before the noun — 'a being (существо) quite distinct from all others'."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s005",
+      "text": "Разве для Кая был тот запах кожаного полосками мячика, который так любил Ваня?",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s006",
+      "text": "Разве Кай целовал так руку матери и разве для Кая так шуршал шёлк складок платья матери?",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s007",
+      "text": "Разве он бунтовал за пирожки в Правоведении?",
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "в Правоведении",
+        "gloss": "Правоведение = училище правоведения",
+        "gloss_kind": "define",
+        "reveal_en": "The Imperial School of Jurisprudence in St Petersburg, an elite boarding school for future officials, where Ivan Ilyich was educated. 'Rioted over pies': a schoolboy protest about food."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s008",
+      "text": "Разве Кай так был влюблён?",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s009",
+      "text": "Разве Кай так мог вести заседание?",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s010",
+      "text": "И Кай точно смертен, и ему правильно умирать, но мне, Ване, Ивану Ильичу, со всеми моими чувствами, мыслями, — мне это другое дело.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "ему правильно умирать",
+        "gloss": "ему умирать = он должен умереть",
+        "gloss_kind": "form",
+        "reveal_en": "Dative + infinitive expresses what is fated or proper for someone: ему правильно умирать 'it is right for him to die'. Compare s011 мне следовало умирать and s014 Если б и мне умирать 'if I too were to die'."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s011",
+      "text": "И не может быть, чтобы мне следовало умирать.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s012",
+      "text": "Это было бы слишком ужасно.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s013",
+      "text": "Так чувствовалось ему.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "Так чувствовалось ему",
+        "gloss": "чувствовалось ему = он так чувствовал",
+        "gloss_kind": "form",
+        "reveal_en": "Impersonal -ся verb with the dative: 'so it felt to him' — the feeling happens to him rather than being his act."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s014",
+      "text": "«Если б и мне умирать, как Каю, то я так бы и знал это, так бы и говорил мне внутренний голос; но ничего подобного не было во мне; и я и все мои друзья — мы понимали, что это совсем не так, как с Каем.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "pins": [
+       {
+        "start": 98,
+        "end": 104,
+        "token": "ничего",
+        "lemma": "ничто",
+        "lexeme_id": "ru-nichego"
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s015",
+      "text": "А теперь вот что! — говорил он себе. — Не может быть.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s016",
+      "text": "Не может быть, а есть.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s017",
+      "text": "Как же это?",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s018",
+      "text": "Как понять это?»",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s019",
+      "text": "И он не мог понять и старался отогнать эту мысль, как ложную, неправильную, болезненную, и вытеснить её другими правильными, здоровыми мыслями.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s020",
+      "text": "Но мысль эта не только мысль, но как будто действительность, приходила опять и становилась перед ним.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s021",
+      "text": "И он призывал по очереди на место этой мысли другие мысли, в надежде найти в них опору.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s022",
+      "text": "Он пытался возвратиться к прежним ходам мысли, которые заслоняли для него прежде мысль о смерти.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s023",
+      "text": "Но — странное дело — всё то, что прежде заслоняло, скрывало, уничтожало сознание смерти, теперь уже не могло производить этого действия.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s024",
+      "text": "Последнее время Иван Ильич большей частью проводил в этих попытках восстановить прежние ходы чувства, заслонявшего смерть.",
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "Последнее время",
+        "gloss": "последнее время = в последнее время",
+        "gloss_kind": "form",
+        "reveal_en": "Accusative of time without a preposition: 'all this recent time' (object of проводил 'spent')."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s025",
+      "text": "То он говорил себе: «займусь службой, ведь я жил же ею».",
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "ведь я жил же ею",
+        "gloss": "жил ею = жил для неё",
+        "gloss_kind": "form",
+        "reveal_en": "жить чем 'to live by/for something': 'after all, I did live for it (my work)'. Same idiom in English as 'to live for'."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s026",
+      "text": "И он шёл в суд, отгоняя от себя всякие сомнения; вступал в разговоры с товарищами и садился, по старой привычке, рассеянно, задумчивым взглядом окидывая толпу и обеими исхудавшими руками опираясь на ручки дубового кресла, так же, как обыкновенно, перегибаясь к товарищу, подвигая дело, перешёптываясь, и потом, вдруг вскидывая глаза и прямо усаживаясь, произносил известные слова и начинал дело.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s027",
+      "text": "Но вдруг в середине боль в боку, не обращая никакого внимания на период развития дела, начинала своё сосущее дело.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s028",
+      "text": "Иван Ильич прислушивался, отгонял мысль о ней, но она продолжала своё, и она приходила и становилась прямо перед ним и смотрела на него, и он столбенел, огонь тух в глазах, и он начинал опять спрашивать себя: «неужели только она правда?»",
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "и она приходила",
+        "gloss": "она = смерть",
+        "gloss_kind": "paraphrase",
+        "reveal_en": "In the printed text this она is in italics, as are the later она / её / нею that stand for death (s030–s048): Tolstoy never names it. The plain она just before (мысль о ней, она продолжала своё) is still the pain (боль). The italics are not reproduced here."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s029",
+      "text": "И товарищи и подчинённые с удивлением и огорчением видели, что он, такой блестящий, тонкий судья, путался, делал ошибки.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s030",
+      "text": "Он встряхивался, старался опомниться и кое-как доводил до конца заседание и возвращался домой с грустным сознанием, что не может по-старому судейское его дело скрыть от него то, что он хотел скрыть; что судейским делом он не может избавиться от неё.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s031",
+      "text": "И что было хуже всего — это то, что она отвлекала его к себе не за тем, чтобы он делал что-нибудь, а только для того, чтобы он смотрел на неё, прямо ей в глаза, смотрел на неё и, ничего не делая, невыразимо мучился.",
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "не за тем, чтобы",
+        "gloss": "= не для того, чтобы",
+        "gloss_kind": "form",
+        "reveal_en": "за тем, чтобы 'for the purpose of': 'not so that he would do something, but only so that he would look at it'. Modern spelling usually joins it: затем, чтобы."
+       }
+      ],
+      "pins": [
+       {
+        "start": 179,
+        "end": 185,
+        "token": "ничего",
+        "lemma": "ничто",
+        "lexeme_id": "ru-nichego"
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s032",
+      "text": "И, спасаясь от этого состояния, Иван Ильич искал утешения, других ширм, и другие ширмы являлись и на короткое время как будто спасали его, но тотчас же опять не столько разрушались, сколько просвечивали, как будто она проникала через всё, и ничто не могло заслонить её.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "других ширм",
+        "gloss": "ширма — экран, который закрывает",
+        "gloss_kind": "define",
+        "reveal_en": "ширмы 'folding screens' — the metaphor for the thoughts and occupations that used to hide death from him."
+       }
+      ],
+      "pins": [
+       {
+        "start": 241,
+        "end": 246,
+        "token": "ничто",
+        "lemma": "ничто",
+        "lexeme_id": "ru-nichego"
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s033",
+      "text": "Бывало, в это последнее время он войдёт в гостиную, убранную им, — в ту гостиную, где он упал, для которой он — как ему ядовито смешно было думать, — для устройства которой он пожертвовал жизнью, потому что он знал, что болезнь его началась с этого ушиба, — он входил и видел, что на лакированном столе был рубец, прорезанный чем-то.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "Бывало, в это последнее время он войдёт",
+        "gloss": "бывало… войдёт = обычно входил",
+        "gloss_kind": "form",
+        "reveal_en": "бывало + perfective future describes a repeated past scene: 'it would happen that he came in…'. The sentence then slides into the imperfective past (входил, видел)."
+       },
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "пожертвовал жизнью",
+        "gloss": "гостиная: он упал, когда вешал гардины",
+        "gloss_kind": "paraphrase",
+        "reveal_en": "In chapter III Ivan Ilyich, showing an upholsterer how to hang the curtains in this drawing room, slipped from a stepladder and struck his side against a window-frame handle; he believes his illness began with that bruise."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s034",
+      "text": "Он искал причину и находил её в бронзовом украшении альбома, отогнутом на краю.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s035",
+      "text": "Он брал альбом, дорогой, им составленный с любовью, и досадовал на неряшливость дочери и её друзей, — то разорвано, то карточки перевёрнуты.",
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "карточки",
+        "gloss": "карточки = фотографии",
+        "gloss_kind": "define",
+        "reveal_en": "карточки here = photographs (cartes de visite) kept in the album."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s036",
+      "text": "Он приводил это старательно в порядок, загибал опять украшение.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s037",
+      "text": "Потом ему приходила мысль весь этот établissement с альбомами переместить в другой угол, к цветам.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "établissement",
+        "gloss": "établissement (франц.) = устройство, всё это",
+        "gloss_kind": "form",
+        "reveal_en": "French établissement 'arrangement, set-up': educated Russians of the time mixed French words into speech, here with a touch of irony."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s038",
+      "text": "Он звал лакея: или дочь или жена приходили на помощь; они не соглашались, противоречили, он спорил, сердился; но всё было хорошо, потому что он не помнил о ней, её не видно было.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s039",
+      "text": "Но вот жена сказала, когда он сам передвигал: «позволь, люди сделают, ты опять себе сделаешь вред», и вдруг она мелькнула через ширмы, он увидал её.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "люди сделают",
+        "gloss": "люди = слуги",
+        "gloss_kind": "define",
+        "reveal_en": "люди in the old sense 'servants': 'let the servants do it'."
+       },
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "увидал",
+        "gloss": "увидал = увидел",
+        "gloss_kind": "form",
+        "reveal_en": "увидать, an older or colloquial synonym of увидеть 'to see, catch sight of'."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s040",
+      "text": "Она мелькнула, он ещё надеется, что она скроется, но невольно он прислушался к боку, — там сидит всё то же, всё так же ноет, и он уже не может забыть, и она явственно глядит на него из-за цветов.",
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "он ещё надеется",
+        "gloss": "надеется — настоящее время в рассказе",
+        "gloss_kind": "form",
+        "reveal_en": "Tolstoy switches to the present tense (надеется, сидит, ноет, может, глядит) to make the moment immediate."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s041",
+      "text": "К чему всё?",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s042",
+      "text": "«И правда, что здесь, на этой гардине, я, как на штурме, потерял жизнь.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "как на штурме",
+        "gloss": "штурм — атака на крепость",
+        "gloss_kind": "define",
+        "reveal_en": "как на штурме 'as in storming a fortress': he lost his life over a curtain as a soldier might in battle — bitter irony."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s043",
+      "text": "Неужели?",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s044",
+      "text": "Как ужасно и как глупо!",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s045",
+      "text": "Это не может быть!",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s046",
+      "text": "Не может быть, но есть».",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s047",
+      "text": "Он шёл в кабинет, ложился и оставался опять один с нею.",
+      "paragraph_start": true,
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     },
+     {
+      "id": "ru-mir-01-l53-s048",
+      "text": "С глазу на глаз с нею, а делать с нею нечего.",
+      "source_ref": "tolstoy-ivan-ilyich-vi",
+      "inference_aids": [
+       {
+        "type": "gloss",
+        "presentation": "margin_gloss",
+        "covers_lexeme_ids": [],
+        "anchor_text": "С глазу на глаз",
+        "gloss": "с глазу на глаз = вдвоём, наедине",
+        "gloss_kind": "define",
+        "reveal_en": "Idiom: 'face to face, alone together'."
+       }
+      ]
+     },
+     {
+      "id": "ru-mir-01-l53-s049",
+      "text": "Только смотреть на неё и холодеть.",
+      "source_ref": "tolstoy-ivan-ilyich-vi"
+     }
+    ]
+   }
+  ]
+ },
+ "vocabulary": [],
+ "reading": {
+  "after_chapter": 40,
+  "form": "annotated original",
+  "headnote_en": "Leo Tolstoy's «Смерть Ивана Ильича» (1886) follows a successful St Petersburg judge, Ivan Ilyich Golovin, from a fall while hanging curtains in his new drawing room to his death a few months later; the story opens at his funeral and then tells his life. By chapter VI the illness has turned hopeless and he knows he is dying, but cannot believe it: the textbook syllogism «Кай — человек, люди смертны, потому Кай смертен» seems true of Caius, never of him. The chapter is given whole and unaltered; from the middle on, «она» (italic in the original) means death, which he tries to hide behind «ширмы», screens of work and household business.",
+  "sources": [
+   {
+    "id": "tolstoy-ivan-ilyich-vi",
+    "work": "Л. Н. Толстой, «Смерть Ивана Ильича», глава VI (the whole chapter, unaltered)",
+    "first_published": "1886: «Сочинения гр. Л. Н. Толстого», ч. 12, «Произведения последних годов» (М.); dated by Tolstoy 25 марта 1886 г.",
+    "edition": "Text of record: Л. Н. Толстой, Полное собрание сочинений (Юбилейное издание), т. 26 (М.: Гослитиздат, 1936), pp. 92–95, read in the ru.wikisource transcription of the volume (Индекс:L. N. Tolstoy. All in 90 volumes. Volume 26.pdf; unproofread OCR) and checked against the page images wherever the sources disagreed. The text was extracted by script from Собрание сочинений в 22 тт., т. 12 (М.: Художественная литература, 1982, pp. 54–107; rvb.ru/tolstoy/01text/vol_12/01text/0280.htm) and compared word for word with the Jubilee volume and with ru.wikisource «Смерть Ивана Ильича (Толстой)» (from az.lib.ru, after Собр. соч. в 12 тт., т. 11, 1984); consulted 2026-12-26. Where they differ the Jubilee reading is followed (see provenance notes). Editorial changes: ё supplied throughout (the volume prints ё only in всё); the volume's stress mark on Ивану and its italics (Tolstoy's emphasis on она/её/нею = death, and on своё) are not reproduced; dashes spaced.",
+    "pages": "т. 26, pp. 92–95",
+    "rights_basis": "Public domain: Tolstoy died in 1910, and he renounced copyright in his works written after 1881; the Jubilee edition text itself is unprotected. Its editorial apparatus is not used; the 1982 edition's notes are not reproduced."
+   }
+  ]
+ }
+}
